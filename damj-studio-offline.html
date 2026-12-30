@@ -1,0 +1,5845 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>دمج ستوديو — محرر دمج الصور بدقة أصلية بدون ضغط</title>
+  <meta name="description" content="تطبيق ويب عربي احترافي لدمج صورتين بطبقات غير متلفة، قص، تحريك، قفل، وأداة مسح واستعادة بدقة الصور الأصلية الكاملة بدون أي ضغط أو تقليل للأبعاد." />
+  <meta name="theme-color" content="#111316" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="دمج ستوديو" />
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNTE4MWQiLz4KICA8cmVjdCB4PSIxLjUiIHk9IjEuNSIgd2lkdGg9IjYxIiBoZWlnaHQ9IjYxIiByeD0iMTIuNSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHJlY3QgeD0iMTAiIHk9IjI1IiB3aWR0aD0iMjkiIGhlaWdodD0iMjkiIHJ4PSI1LjUiIGZpbGw9IiMyZTM1NDAiIHN0cm9rZT0iIzg3OTRhOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICA8cmVjdCB4PSIyNSIgeT0iMTAiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjUuNSIgZmlsbD0iI2U1YTkzYiIgZmlsbC1vcGFjaXR5PSIwLjk0IiBzdHJva2U9IiNmZmUxYTAiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgPHJlY3QgeD0iMjUiIHk9IjI1IiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHJ4PSIzIiBmaWxsPSIjMmVjMjdlIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMiIgZmlsbD0iIzE1MTgxZCIvPgo8L3N2Zz4K" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+/* ==========================================================================
+   Damj Studio — Precision Dark Studio Design System (Arabic RTL)
+   Warm Graphite Surfaces • Studio Amber Accent • Tactile Touch & Desktop UI
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #0f1114;
+  --bg-surface: #171a1f;
+  --bg-elevated: #1f232a;
+  --bg-hover: #272c35;
+  --bg-active: #2e3440;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+
+  --text-primary: #f1f3f6;
+  --text-secondary: #a2abb8;
+  --text-muted: #6f7886;
+
+  --accent: #e5a93b;
+  --accent-hover: #f0b950;
+  --accent-soft: rgba(229, 169, 59, 0.14);
+  --accent-ink: #14120c;
+
+  --emerald: #2ec27e;
+  --emerald-soft: rgba(46, 194, 126, 0.14);
+
+  --danger: #ef5b5b;
+  --danger-soft: rgba(239, 91, 91, 0.15);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
+
+  --topbar-h: 54px;
+  --rail-w: 72px;
+  --inspector-w: 344px;
+
+  --font-sans: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.mono-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   App Shell & Topbar
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.topbar {
+  height: var(--topbar-h);
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 10px;
+  z-index: 30;
+}
+
+.topbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-brand {
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  flex-shrink: 0;
+  border-radius: 7px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.brand-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.lossless-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  border: 1px solid rgba(46, 194, 126, 0.25);
+  border-radius: var(--radius-pill);
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+
+.lossless-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+
+.action-cluster {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.pill-btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.pill-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.pill-btn.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: rgba(229, 169, 59, 0.35);
+}
+
+.pill-btn--accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+
+.pill-btn--accent:hover:not(:disabled) {
+  background: var(--accent-hover);
+  color: var(--accent-ink);
+}
+
+.compare-btn.is-holding {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border-color: rgba(46, 194, 126, 0.45);
+}
+
+.primary-btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.primary-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.primary-btn--sm {
+  height: 34px;
+  font-size: 13px;
+}
+
+.secondary-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.15s ease;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.danger-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  border: 1px solid rgba(239, 91, 91, 0.35);
+  color: #ff8080;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.15s ease;
+}
+
+.danger-btn:hover:not(:disabled) {
+  background: rgba(239, 91, 91, 0.24);
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Main Studio Body
+   ========================================================================== */
+
+.studio-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Tool Rail */
+.tool-rail {
+  width: var(--rail-w);
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 6px;
+  gap: 6px;
+  z-index: 20;
+}
+
+.tool-btn {
+  width: 58px;
+  height: 54px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.tool-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.tool-btn.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px rgba(229, 169, 59, 0.32);
+}
+
+/* Center Stage Area */
+.stage-area {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  background: var(--bg-canvas);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.studio-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: default;
+}
+
+/* Empty State Upload */
+.empty-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 35%, rgba(229, 169, 59, 0.06), transparent 62%);
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.empty-card {
+  width: 100%;
+  max-width: 640px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+}
+
+.empty-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.empty-mark {
+  display: inline-flex;
+  margin-bottom: 12px;
+}
+
+.empty-header h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.empty-header p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.empty-header code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--bg-elevated);
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--emerald);
+}
+
+.upload-slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.upload-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 16px;
+  background: var(--bg-elevated);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  gap: 8px;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.is-dragover {
+  border-color: var(--accent);
+  background: rgba(229, 169, 59, 0.08);
+  transform: translateY(-2px);
+}
+
+.upload-dropzone--accent {
+  border-color: rgba(229, 169, 59, 0.35);
+}
+
+.dropzone-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+
+.dropzone-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dropzone-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.empty-guarantees {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.empty-guarantees span {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* Stage HUD Overlays */
+.stage-hud-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  gap: 8px;
+  z-index: 8;
+}
+
+.hud-chip {
+  background: rgba(23, 26, 31, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.hud-chip--mode {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+}
+
+.hud-chip--compare {
+  font-family: var(--font-sans);
+  background: rgba(46, 194, 126, 0.22);
+  border-color: rgba(46, 194, 126, 0.5);
+  color: #79ebb4;
+}
+
+.stage-zoom-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(23, 26, 31, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 2px;
+  z-index: 8;
+  box-shadow: var(--shadow-sm);
+}
+
+.zoom-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.14s;
+}
+
+.zoom-btn:hover {
+  background: var(--bg-hover);
+}
+
+.zoom-btn--text {
+  width: auto;
+  padding: 0 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.zoom-readout {
+  min-width: 52px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.zoom-readout:hover {
+  background: var(--bg-hover);
+}
+
+.missing-layer-banner {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(23, 26, 31, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(229, 169, 59, 0.35);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  font-size: 13px;
+  box-shadow: var(--shadow-sm);
+  z-index: 9;
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 40;
+  pointer-events: none;
+  width: max-content;
+  max-width: calc(100% - 28px);
+}
+
+.toast {
+  background: rgba(28, 32, 39, 0.96);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  animation: toastIn 0.2s ease-out;
+}
+
+.toast--warn {
+  border-color: rgba(229, 169, 59, 0.5);
+  color: #ffd782;
+}
+
+.toast--success {
+  border-color: rgba(46, 194, 126, 0.5);
+  color: #82f0bb;
+}
+
+.toast--error {
+  border-color: rgba(239, 91, 91, 0.55);
+  color: #ff9a9a;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ==========================================================================
+   Inspector Sidebar (Layers & Tool Properties)
+   ========================================================================== */
+
+.inspector-panel {
+  width: var(--inspector-w);
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  z-index: 20;
+}
+
+.inspector-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.inspector-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.inspector-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 99px;
+}
+
+.panel-section {
+  padding: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.panel-section--grow {
+  flex: 1;
+  border-bottom: none;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: all 0.14s;
+}
+
+.mini-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.lock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--danger-soft);
+  color: #ff8a8a;
+  border: 1px solid rgba(239, 91, 91, 0.35);
+}
+
+/* Layer Cards */
+.layers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.layer-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  cursor: pointer;
+}
+
+.layer-card.is-active {
+  border-color: rgba(229, 169, 59, 0.65);
+  background: linear-gradient(180deg, rgba(229, 169, 59, 0.08), var(--bg-elevated));
+}
+
+.layer-card.is-locked {
+  border-color: rgba(239, 91, 91, 0.4);
+}
+
+.layer-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.layer-thumb {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background:
+    linear-gradient(45deg, #252930 25%, transparent 25%),
+    linear-gradient(-45deg, #252930 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #252930 75%),
+    linear-gradient(-45deg, transparent 75%, #252930 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+  background-color: #181b20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.layer-thumb canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.layer-thumb-empty {
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+.layer-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.layer-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.layer-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.layer-order-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-secondary);
+}
+
+.layer-meta {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.layer-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.layer-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  transition: all 0.14s;
+}
+
+.layer-icon-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.layer-icon-btn.is-locked {
+  color: #ff8080;
+  background: var(--danger-soft);
+  border-color: rgba(239, 91, 91, 0.35);
+}
+
+.layer-icon-btn.is-hidden {
+  color: var(--text-muted);
+  opacity: 0.65;
+}
+
+.layer-card-bottom {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.layer-opacity-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.layer-opacity-slider {
+  flex: 1;
+}
+
+.layer-upload-btn {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.layer-upload-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.base-res-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.field-label-sm {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.compact-select {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+/* Tool Panes & Controls */
+.tool-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.helper-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  line-height: 1.55;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.control-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Custom Range Inputs */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--bg-active);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #171a1f;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #171a1f;
+}
+
+.chip-btn {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.14s;
+}
+
+.chip-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.chip-btn.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: rgba(229, 169, 59, 0.45);
+}
+
+.btn-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.nudge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.ratio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+/* Segmented Control (Erase / Restore) */
+.segmented-control {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 3px;
+}
+
+.seg-btn {
+  height: 34px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+
+.seg-btn.is-active[data-brush-mode="erase"] {
+  background: var(--danger-soft);
+  color: #ff8686;
+  box-shadow: inset 0 0 0 1px rgba(239, 91, 91, 0.4);
+}
+
+.seg-btn.is-active[data-brush-mode="restore"] {
+  background: var(--emerald-soft);
+  color: #79ebb4;
+  box-shadow: inset 0 0 0 1px rgba(46, 194, 126, 0.4);
+}
+
+/* Brush Tip Preview */
+.brush-preview-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px;
+}
+
+#brush-tip-preview {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: #14171c;
+}
+
+.brush-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.brush-meta-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.brush-tip-hint {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Toggle Switch */
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+}
+
+.switch-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.switch-label small {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.toggle-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 99px;
+  background: var(--bg-active);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.18s;
+}
+
+.toggle-switch:checked {
+  background: var(--accent);
+}
+
+.toggle-switch:checked::after {
+  transform: translateX(-18px);
+}
+
+/* ==========================================================================
+   Modals (Export & Install)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 13, 0.76);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 60;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 500px;
+  max-height: 90dvh;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-card--sm {
+  max-width: 440px;
+}
+
+.modal-header {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.modal-body {
+  padding: 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-footer {
+  padding: 14px 18px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.export-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.summary-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.summary-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.summary-item strong {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.format-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.format-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.14s;
+}
+
+.format-card:hover {
+  border-color: var(--border-strong);
+}
+
+.format-card.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.format-card input[type="radio"] {
+  margin-top: 4px;
+  accent-color: var(--accent);
+}
+
+.format-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.format-card-body strong {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.format-card-body span {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-row input[type="color"] {
+  width: 42px;
+  height: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: none;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.alert-box {
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.alert-box--danger {
+  background: var(--danger-soft);
+  border: 1px solid rgba(239, 91, 91, 0.4);
+  color: #ffb0b0;
+}
+
+.alert-box--danger p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.alert-box--success {
+  background: var(--emerald-soft);
+  border: 1px solid rgba(46, 194, 126, 0.4);
+  color: #a6f7cf;
+}
+
+.result-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 3px;
+}
+
+.install-steps {
+  margin: 0;
+  padding-right: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.install-steps strong {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Responsive Mobile Touch Layout (< 900px)
+   ========================================================================== */
+
+.mobile-only {
+  display: none;
+}
+
+.chip-btn[dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@media (max-width: 900px) {
+  .mobile-only {
+    display: flex;
+  }
+
+  .hide-sm {
+    display: none;
+  }
+
+  .lossless-badge {
+    display: none;
+  }
+
+  .topbar {
+    padding: 0 8px;
+    height: 50px;
+    gap: 6px;
+  }
+
+  .topbar-group {
+    gap: 5px;
+  }
+
+  .brand-text {
+    display: none;
+  }
+
+  .pill-btn {
+    height: 32px;
+    padding: 0 9px;
+  }
+
+  .primary-btn {
+    height: 32px;
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .studio-body {
+    flex-direction: column-reverse;
+  }
+
+  .tool-rail {
+    width: 100%;
+    height: calc(62px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-items: center;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+    gap: 2px;
+    overflow: hidden;
+    position: relative;
+    z-index: 42;
+  }
+
+  .tool-btn {
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    padding: 2px 1px;
+    font-size: 9.5px;
+    gap: 3px;
+    border-radius: 8px;
+  }
+
+  .tool-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .tool-btn span {
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .inspector-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+    width: 100%;
+    max-height: 62dvh;
+    border-right: none;
+    border-top: 1px solid var(--border-strong);
+    border-radius: 18px 18px 0 0;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(calc(100% + 90px));
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
+    z-index: 35;
+  }
+
+  .inspector-panel.is-open {
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .mobile-sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px 8px;
+    border-bottom: 1px solid var(--border-subtle);
+    position: sticky;
+    top: 0;
+    background: var(--bg-surface);
+    z-index: 2;
+  }
+
+  .sheet-tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--bg-elevated);
+    padding: 3px;
+    border-radius: 8px;
+  }
+
+  .sheet-tab {
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  .sheet-tab.is-active {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .inspector-panel [data-panel-tab]:not(.is-tab-visible) {
+    display: none;
+  }
+
+  .upload-slots {
+    grid-template-columns: 1fr;
+  }
+
+  .empty-card {
+    padding: 20px 16px;
+  }
+
+  .stage-zoom-bar {
+    bottom: 10px;
+    left: 10px;
+  }
+
+  .missing-layer-banner {
+    bottom: 54px;
+    right: 10px;
+    left: 10px;
+    justify-content: space-between;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="topbar" role="banner">
+      <div class="topbar-group topbar-brand">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNTE4MWQiLz4KICA8cmVjdCB4PSIxLjUiIHk9IjEuNSIgd2lkdGg9IjYxIiBoZWlnaHQ9IjYxIiByeD0iMTIuNSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHJlY3QgeD0iMTAiIHk9IjI1IiB3aWR0aD0iMjkiIGhlaWdodD0iMjkiIHJ4PSI1LjUiIGZpbGw9IiMyZTM1NDAiIHN0cm9rZT0iIzg3OTRhOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICA8cmVjdCB4PSIyNSIgeT0iMTAiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjUuNSIgZmlsbD0iI2U1YTkzYiIgZmlsbC1vcGFjaXR5PSIwLjk0IiBzdHJva2U9IiNmZmUxYTAiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgPHJlY3QgeD0iMjUiIHk9IjI1IiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHJ4PSIzIiBmaWxsPSIjMmVjMjdlIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMiIgZmlsbD0iIzE1MTgxZCIvPgo8L3N2Zz4K" alt="" class="brand-logo" width="30" height="30" />
+        <div class="brand-text">
+          <h1 class="brand-title">دمج ستوديو</h1>
+          <span class="lossless-badge" title="معالجة وتصدير بدقة 1:1 بدون أي ضغط أو تقليص">
+            <span class="lossless-dot" aria-hidden="true"></span>
+            دقة أصلية 1:1
+          </span>
+        </div>
+      </div>
+
+      <div class="topbar-group topbar-center">
+        <div class="action-cluster" role="group" aria-label="سجل التراجع والإعادة">
+          <button type="button" id="btn-undo" class="icon-btn" title="تراجع (Ctrl+Z)" aria-label="تراجع" disabled>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+          </button>
+          <button type="button" id="btn-redo" class="icon-btn" title="إعادة (Ctrl+Y)" aria-label="إعادة" disabled>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></svg>
+          </button>
+        </div>
+
+        <button type="button" id="btn-compare" class="pill-btn compare-btn" title="اضغط مطولاً للمقارنة السريعة قبل وبعد المسح">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h4v10H5z"/><path d="M15 7h4v10h-4z"/></svg>
+          <span class="hide-sm">قبل / بعد</span>
+        </button>
+
+        <button type="button" id="btn-snap" class="pill-btn toggle-btn is-active" aria-pressed="true" title="تفعيل أو إلغاء المغناطيسية للمحاذاة">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></svg>
+          <span class="hide-sm">مغناطيسية</span>
+        </button>
+      </div>
+
+      <div class="topbar-group topbar-actions">
+        <button type="button" id="btn-install-pwa" class="pill-btn install-btn" title="تثبيت التطبيق على جهازك للعمل مباشرة بدون متصفح">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span class="hide-sm">تثبيت التطبيق</span>
+        </button>
+
+        <button type="button" id="btn-open-export" class="primary-btn" disabled>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>تصدير</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Studio Body -->
+    <div class="studio-body">
+      <!-- Primary Tool Rail (Right on RTL desktop, Bottom Dock on mobile) -->
+      <nav class="tool-rail" aria-label="أدوات التحرير">
+        <button type="button" class="tool-btn is-active" data-tool="transform" id="tool-transform" title="تحريك وتكبير وتدوير الطبقة النشطة (V)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+          <span>تحريك</span>
+        </button>
+
+        <button type="button" class="tool-btn" data-tool="layer-crop" id="tool-layer-crop" title="قص غير متلف للطبقة النشطة (C)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+          <span>قص طبقة</span>
+        </button>
+
+        <button type="button" class="tool-btn" data-tool="erase" id="tool-erase" title="مسح أجزاء من الطبقة النشطة بدقة أصلية (E)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          <span>مسح</span>
+        </button>
+
+        <button type="button" class="tool-btn" data-tool="restore" id="tool-restore" title="استعادة الأجزاء الممسوحة من الطبقة النشطة (R)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+          <span>استعادة</span>
+        </button>
+
+        <button type="button" class="tool-btn" data-tool="pan" id="tool-pan" title="تحريك وتكبير شاشة العمل لفحص التفاصيل (H)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          <span>اللوحة</span>
+        </button>
+
+        <button type="button" class="tool-btn" data-tool="canvas-crop" id="tool-canvas-crop" title="قص الإطار النهائي للتصميم قبل الحفظ بدون تقليص">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
+          <span>قص الإطار</span>
+        </button>
+
+        <!-- Mobile-only Drawer Trigger -->
+        <button type="button" class="tool-btn mobile-only" id="btn-mobile-inspector" title="فتح لوحة الطبقات والإعدادات">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>الطبقات</span>
+        </button>
+      </nav>
+
+      <!-- Center Canvas Viewport -->
+      <main class="stage-area" id="stage-area">
+        <canvas id="studio-canvas" class="studio-canvas" aria-label="لوحة دمج الصور"></canvas>
+
+        <!-- Empty State Upload Overlay (visible when no images loaded yet) -->
+        <section id="empty-state" class="empty-state" aria-label="رفع الصور">
+          <div class="empty-card">
+            <div class="empty-header">
+              <div class="empty-mark" aria-hidden="true">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNTE4MWQiLz4KICA8cmVjdCB4PSIxLjUiIHk9IjEuNSIgd2lkdGg9IjYxIiBoZWlnaHQ9IjYxIiByeD0iMTIuNSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHJlY3QgeD0iMTAiIHk9IjI1IiB3aWR0aD0iMjkiIGhlaWdodD0iMjkiIHJ4PSI1LjUiIGZpbGw9IiMyZTM1NDAiIHN0cm9rZT0iIzg3OTRhOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICA8cmVjdCB4PSIyNSIgeT0iMTAiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjUuNSIgZmlsbD0iI2U1YTkzYiIgZmlsbC1vcGFjaXR5PSIwLjk0IiBzdHJva2U9IiNmZmUxYTAiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgPHJlY3QgeD0iMjUiIHk9IjI1IiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHJ4PSIzIiBmaWxsPSIjMmVjMjdlIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMiIgZmlsbD0iIzE1MTgxZCIvPgo8L3N2Zz4K" alt="" width="48" height="48" />
+              </div>
+              <h2>ارفع صورتين للدمج بدقتهما الأصلية الكاملة</h2>
+              <p>يتم تحميل الصور مباشرة في الذاكرة عبر <code>ObjectURL</code> دون أي ضغط أو تقليل للأبعاد عند الإدخال أو التصدير.</p>
+            </div>
+
+            <div class="upload-slots">
+              <label class="upload-dropzone" id="dropzone-layer1" for="input-layer1">
+                <div class="dropzone-icon">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                </div>
+                <span class="dropzone-title">الصورة الأولى (الطبقة ١ — الأساسية)</span>
+                <span class="dropzone-hint">اضغط للاختيار أو اسحب الصورة هنا</span>
+              </label>
+
+              <label class="upload-dropzone upload-dropzone--accent" id="dropzone-layer2" for="input-layer2">
+                <div class="dropzone-icon">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </div>
+                <span class="dropzone-title">الصورة الثانية (الطبقة ٢ — العلوية)</span>
+                <span class="dropzone-hint">اضغط للاختيار أو اسحب الصورة هنا</span>
+              </label>
+            </div>
+
+            <div class="empty-guarantees">
+              <span>حفظ PNG غير مضغوط</span>
+              <span>قص وتحريك غير متلف</span>
+              <span>مسح واستعادة بفرشاة ناعمة</span>
+              <span>يعمل محلياً 100% دون رفع لخوادم</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Canvas Telemetry & Active Mode HUD -->
+        <div id="stage-hud-top" class="stage-hud-top" hidden>
+          <div class="hud-chip" id="hud-canvas-res" dir="ltr" title="الأبعاد النهائية للتصدير بالبكسل (1:1)">— × — px</div>
+          <div class="hud-chip hud-chip--mode" id="hud-active-info">الطبقة النشطة</div>
+          <div class="hud-chip hud-chip--compare" id="hud-compare-badge" hidden>عرض المقارنة (الأصل قبل المسح)</div>
+        </div>
+
+        <!-- Floating Bottom-Left Zoom Controls -->
+        <div id="stage-zoom-bar" class="stage-zoom-bar" hidden>
+          <button type="button" id="btn-zoom-out" class="zoom-btn" title="تصغير العرض" aria-label="تصغير العرض">−</button>
+          <button type="button" id="btn-zoom-fit" class="zoom-readout" dir="ltr" title="ملاءمة اللوحة للشاشة">100%</button>
+          <button type="button" id="btn-zoom-in" class="zoom-btn" title="تكبير العرض" aria-label="تكبير العرض">+</button>
+          <button type="button" id="btn-zoom-100" class="zoom-btn zoom-btn--text" dir="ltr" title="عرض بدقة البكسل الفعلية 1:1">1:1</button>
+        </div>
+
+        <!-- Floating Quick Upload Banner when only 1 image is uploaded -->
+        <div id="missing-layer-banner" class="missing-layer-banner" hidden>
+          <span id="missing-layer-text">أضف الصورة الثانية لبدء الدمج</span>
+          <button type="button" id="btn-add-missing-layer" class="pill-btn pill-btn--accent">رفع الصورة الثانية</button>
+        </div>
+
+        <!-- Toast Alert Container -->
+        <div id="toast-container" class="toast-container" aria-live="polite"></div>
+      </main>
+
+      <!-- Inspector Sidebar (Left on RTL desktop, Slide-up Sheet on mobile) -->
+      <aside id="inspector-panel" class="inspector-panel" aria-label="لوحة الطبقات والخصائص">
+        <div class="mobile-sheet-header mobile-only">
+          <div class="sheet-tabs" role="tablist">
+            <button type="button" class="sheet-tab is-active" data-tab="layers" role="tab" aria-selected="true">الطبقات</button>
+            <button type="button" class="sheet-tab" data-tab="tool" role="tab" aria-selected="false">أداة التحرير</button>
+          </div>
+          <button type="button" id="btn-close-inspector" class="icon-btn" aria-label="إغلاق اللوحة">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <!-- Layers Section -->
+        <section class="panel-section" id="section-layers" data-panel-tab="layers">
+          <div class="section-header">
+            <h2 class="section-title">الطبقات</h2>
+            <button type="button" id="btn-swap-layers" class="mini-btn" title="تبديل ترتيب الطبقتين (أعلى / أسفل)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+              <span>تبديل الترتيب</span>
+            </button>
+          </div>
+
+          <div id="layers-list" class="layers-list">
+            <!-- Dynamically ordered Layer Cards rendered by ui.js -->
+          </div>
+
+          <div class="base-res-row" id="base-res-row" hidden>
+            <label for="select-base-res" class="field-label-sm">دقة الإطار المرجعية:</label>
+            <select id="select-base-res" class="compact-select">
+              <option value="layer1">أبعاد الطبقة ١ الأصلية</option>
+              <option value="layer2">أبعاد الطبقة ٢ الأصلية</option>
+              <option value="max">الأكبر بين الصورتين</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Contextual Tool Properties Section -->
+        <section class="panel-section panel-section--grow" id="section-tool-props" data-panel-tab="tool">
+          <div class="section-header">
+            <h2 class="section-title" id="tool-panel-title">تحريك وتحويل الطبقة</h2>
+            <span id="tool-lock-pill" class="lock-pill" hidden>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              مقفلة
+            </span>
+          </div>
+
+          <!-- 1. Transform Controls -->
+          <div class="tool-pane" id="pane-transform">
+            <div class="control-group">
+              <div class="control-head">
+                <label for="range-scale">الحجم (التكبير / التصغير)</label>
+                <span class="mono-val" id="val-scale" dir="ltr">100%</span>
+              </div>
+              <input type="range" id="range-scale" min="5" max="400" step="1" value="100" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <label for="range-rotation">التدوير</label>
+                <span class="mono-val" id="val-rotation" dir="ltr">0°</span>
+              </div>
+              <input type="range" id="range-rotation" min="-180" max="180" step="0.5" value="0" />
+              <div class="btn-row-4">
+                <button type="button" class="chip-btn" id="btn-rot-m90" dir="ltr" title="تدوير 90 درجة يسار">-90°</button>
+                <button type="button" class="chip-btn" id="btn-rot-0" dir="ltr" title="تصفير الزاوية">0°</button>
+                <button type="button" class="chip-btn" id="btn-rot-p90" dir="ltr" title="تدوير 90 درجة يمين">+90°</button>
+                <button type="button" class="chip-btn" id="btn-center-layer" title="توسيط الطبقة في الإطار">توسيط</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <span>القلب والملاءمة</span>
+              </div>
+              <div class="btn-grid-2">
+                <button type="button" class="chip-btn" id="btn-flip-x">قلب أفقي</button>
+                <button type="button" class="chip-btn" id="btn-flip-y">قلب عمودي</button>
+                <button type="button" class="chip-btn" id="btn-fit-layer">ملاءمة الإطار</button>
+                <button type="button" class="chip-btn" id="btn-original-scale">الحجم الأصلي 1:1</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <span>تحريك دقيق (بكسل)</span>
+              </div>
+              <div class="nudge-grid">
+                <button type="button" class="chip-btn" data-nudge="0,-10" title="أعلى 10px">↑</button>
+                <button type="button" class="chip-btn" data-nudge="0,10" title="أسفل 10px">↓</button>
+                <button type="button" class="chip-btn" data-nudge="10,0" title="يمين 10px">→</button>
+                <button type="button" class="chip-btn" data-nudge="-10,0" title="يسار 10px">←</button>
+              </div>
+            </div>
+
+            <button type="button" class="secondary-btn full-width" id="btn-reset-transform">إعادة ضبط الموقع والحجم</button>
+          </div>
+
+          <!-- 2. Layer Crop Controls -->
+          <div class="tool-pane" id="pane-layer-crop" hidden>
+            <p class="helper-note">قص غير متلف محفوظ كإحداثيات على الصورة الأصلية — يمكنك تعديله أو إلغاؤه في أي وقت دون فقدان البكسلات.</p>
+
+            <div class="control-group">
+              <div class="control-head">
+                <span>نسبة الأبعاد</span>
+                <span class="mono-val" id="val-layer-crop-dims" dir="ltr">— × — px</span>
+              </div>
+              <div class="ratio-grid" id="layer-crop-ratios">
+                <button type="button" class="chip-btn is-active" data-ratio="free">حر</button>
+                <button type="button" class="chip-btn" data-ratio="1:1">1:1</button>
+                <button type="button" class="chip-btn" data-ratio="3:4">3:4</button>
+                <button type="button" class="chip-btn" data-ratio="4:5">4:5</button>
+                <button type="button" class="chip-btn" data-ratio="9:16">9:16</button>
+                <button type="button" class="chip-btn" data-ratio="16:9">16:9</button>
+              </div>
+            </div>
+
+            <div class="btn-grid-2">
+              <button type="button" class="secondary-btn" id="btn-reset-layer-crop">إلغاء القص</button>
+              <button type="button" class="primary-btn primary-btn--sm" id="btn-done-layer-crop">تم</button>
+            </div>
+          </div>
+
+          <!-- 3. Erase & Restore Brush Controls -->
+          <div class="tool-pane" id="pane-brush" hidden>
+            <div class="segmented-control" role="group" aria-label="وضع الفرشاة">
+              <button type="button" class="seg-btn is-active" id="btn-brush-erase" data-brush-mode="erase">مسح (Erase)</button>
+              <button type="button" class="seg-btn" id="btn-brush-restore" data-brush-mode="restore">استعادة (Restore)</button>
+            </div>
+
+            <div class="brush-preview-box">
+              <canvas id="brush-tip-preview" width="76" height="76" aria-label="معاينة طرف الفرشاة"></canvas>
+              <div class="brush-meta">
+                <div class="brush-meta-line">
+                  <span>عدد ضربات الطبقة:</span>
+                  <strong class="mono-val" id="val-stroke-count">0</strong>
+                </div>
+                <p class="brush-tip-hint">استخدم إصبعين على الجوال أو عجلة الماوس للتكبير وتحريك اللوحة أثناء المسح.</p>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <label for="range-brush-size">حجم الفرشاة</label>
+                <span class="mono-val" id="val-brush-size" dir="ltr">80 px</span>
+              </div>
+              <input type="range" id="range-brush-size" min="4" max="600" step="1" value="80" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <label for="range-brush-hardness">الصلابة / التلاشي (Hardness)</label>
+                <span class="mono-val" id="val-brush-hardness" dir="ltr">40%</span>
+              </div>
+              <input type="range" id="range-brush-hardness" min="0" max="100" step="1" value="40" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <label for="range-brush-opacity">الشفافية / القوة (Opacity)</label>
+                <span class="mono-val" id="val-brush-opacity" dir="ltr">100%</span>
+              </div>
+              <input type="range" id="range-brush-opacity" min="1" max="100" step="1" value="100" />
+            </div>
+
+            <div class="switch-row">
+              <label for="chk-touch-offset" class="switch-label">
+                <span>إزاحة مؤشر اللمس للأعلى (للجوال)</span>
+                <small>يرفع نقطة الفرشاة قليلاً فوق الإصبع لرؤية أوضح</small>
+              </label>
+              <input type="checkbox" id="chk-touch-offset" class="toggle-switch" checked />
+            </div>
+
+            <div class="control-group" id="group-touch-offset-px">
+              <div class="control-head">
+                <label for="range-touch-offset">مسافة الإزاحة</label>
+                <span class="mono-val" id="val-touch-offset" dir="ltr">56 px</span>
+              </div>
+              <input type="range" id="range-touch-offset" min="20" max="120" step="2" value="56" />
+            </div>
+
+            <div class="btn-grid-2">
+              <button type="button" class="secondary-btn" id="btn-compare-brush">مقارنة قبل/بعد</button>
+              <button type="button" class="danger-btn" id="btn-reset-erase">إعادة ضبط المسح</button>
+            </div>
+          </div>
+
+          <!-- 4. Canvas Pan & Zoom Controls -->
+          <div class="tool-pane" id="pane-pan" hidden>
+            <p class="helper-note">حرّك وكبّر شاشة العمل بحرية لفحص أدق تفاصيل الحواف دون التأثير على موقع أو دقة الصور.</p>
+
+            <div class="control-group">
+              <div class="control-head">
+                <label for="range-view-zoom">نسبة عرض اللوحة</label>
+                <span class="mono-val" id="val-view-zoom" dir="ltr">100%</span>
+              </div>
+              <input type="range" id="range-view-zoom" min="10" max="800" step="5" value="100" />
+            </div>
+
+            <div class="btn-grid-2">
+              <button type="button" class="chip-btn" id="btn-pan-fit">ملاءمة الشاشة</button>
+              <button type="button" class="chip-btn" id="btn-pan-100">دقة 1:1 (100%)</button>
+              <button type="button" class="chip-btn" id="btn-pan-200">تكبير 200%</button>
+              <button type="button" class="chip-btn" id="btn-pan-400">تكبير 400%</button>
+            </div>
+          </div>
+
+          <!-- 5. Canvas Final Crop Controls -->
+          <div class="tool-pane" id="pane-canvas-crop" hidden>
+            <p class="helper-note">قص اختياري لحدود التصميم النهائي قبل الحفظ — يتم التصدير بالدقة الحقيقية الكاملة (1:1) للجزء المقصوص دون أي تقليص.</p>
+
+            <div class="control-group">
+              <div class="control-head">
+                <span>الأبعاد النهائية للتصدير</span>
+                <span class="mono-val" id="val-canvas-crop-dims" dir="ltr">— × — px</span>
+              </div>
+              <div class="ratio-grid" id="canvas-crop-ratios">
+                <button type="button" class="chip-btn is-active" data-ratio="free">حر</button>
+                <button type="button" class="chip-btn" data-ratio="1:1">1:1</button>
+                <button type="button" class="chip-btn" data-ratio="3:4">3:4</button>
+                <button type="button" class="chip-btn" data-ratio="4:5">4:5</button>
+                <button type="button" class="chip-btn" data-ratio="9:16">9:16</button>
+                <button type="button" class="chip-btn" data-ratio="16:9">16:9</button>
+              </div>
+            </div>
+
+            <div class="btn-grid-2">
+              <button type="button" class="secondary-btn" id="btn-reset-canvas-crop">استعادة كامل الإطار</button>
+              <button type="button" class="primary-btn primary-btn--sm" id="btn-done-canvas-crop">تطبيق</button>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Hidden File Inputs (Zero Compression Raw File Access) -->
+    <input type="file" id="input-layer1" accept="image/*" hidden />
+    <input type="file" id="input-layer2" accept="image/*" hidden />
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="export-modal-title">تصدير الصورة بأعلى دقة أصلية</h2>
+          <button type="button" class="icon-btn" id="btn-close-export" aria-label="إغلاق">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="export-summary">
+            <div class="summary-item">
+              <span class="summary-label">الأبعاد النهائية (1:1 بدون تقليص)</span>
+              <strong class="mono-val" id="export-dims-text" dir="ltr">— × — px</strong>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">إجمالي البكسلات</span>
+              <strong class="mono-val" id="export-mp-text" dir="ltr">— MP</strong>
+            </div>
+          </div>
+
+          <div id="export-limit-warning" class="alert-box alert-box--danger" hidden>
+            <strong>تحذير تجاوز حد ذاكرة المتصفح</strong>
+            <p id="export-limit-warning-msg"></p>
+          </div>
+
+          <div class="control-group">
+            <label class="field-label">صيغة الحفظ:</label>
+            <div class="format-options" id="export-format-options">
+              <label class="format-card is-selected">
+                <input type="radio" name="export-format" value="image/png" checked />
+                <div class="format-card-body">
+                  <strong>PNG غير مضغوط (افتراضي)</strong>
+                  <span>جودة كاملة 100% بلا فقدان + حفظ الخلفية الشفافة للأجزاء الفارغة أو الممسوحة.</span>
+                </div>
+              </label>
+
+              <label class="format-card">
+                <input type="radio" name="export-format" value="image/webp" />
+                <div class="format-card-body">
+                  <strong>WebP بلا فقدان (جودة 1.0)</strong>
+                  <span>حجم أصغر مع جودة قصوى ودعم كامل للشفافية في المتصفحات الحديثة.</span>
+                </div>
+              </label>
+
+              <label class="format-card">
+                <input type="radio" name="export-format" value="image/jpeg" />
+                <div class="format-card-body">
+                  <strong>JPG بأقصى جودة (1.0)</strong>
+                  <span>مناسب للمشاركة السريعة (بدون شفافية — يتم تعبئة الفراغ بلون خلفية).</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group" id="export-jpg-bg-group" hidden>
+            <label for="export-jpg-bg" class="field-label">لون الخلفية لصيغة JPG:</label>
+            <div class="color-row">
+              <input type="color" id="export-jpg-bg" value="#ffffff" />
+              <button type="button" class="chip-btn" data-bg="#ffffff">أبيض</button>
+              <button type="button" class="chip-btn" data-bg="#000000">أسود</button>
+            </div>
+          </div>
+
+          <div id="export-result-box" class="alert-box alert-box--success" hidden>
+            <strong>تم إنشاء الملف بنجاح بدقته الأصلية</strong>
+            <div class="result-metrics">
+              <span>الأبعاد: <strong class="mono-val" id="export-result-dims" dir="ltr"></strong></span>
+              <span>حجم الملف: <strong class="mono-val" id="export-result-size" dir="ltr"></strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="secondary-btn" id="btn-cancel-export">إغلاق</button>
+          <button type="button" class="primary-btn" id="btn-run-export">
+            <span id="export-btn-label">حفظ وتنزيل الصورة</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PWA Install Guide Modal (Fallback when browser prompt is manual e.g. iOS Safari) -->
+    <div id="install-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+      <div class="modal-card modal-card--sm">
+        <div class="modal-header">
+          <h2 id="install-modal-title">تثبيت تطبيق دمج ستوديو</h2>
+          <button type="button" class="icon-btn" id="btn-close-install" aria-label="إغلاق">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="helper-note">يمكنك تثبيت التطبيق مباشرة على جوالك أو جهازك ليعمل كتطبيق مستقل وبدون إنترنت، دون الحاجة لأي رمز أو تسجيل دخول:</p>
+          <ul class="install-steps">
+            <li><strong>أندرويد (Chrome / Edge):</strong> اضغط قائمة المتصفح (⋮) ثم اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«الإضافة إلى الشاشة الرئيسية»</strong>.</li>
+            <li><strong>آيفون / آيباد (Safari):</strong> اضغط زر المشاركة في الأسفل ثم اختر <strong>«إضافة إلى الصفحة الرئيسية»</strong>.</li>
+            <li><strong>الكمبيوتر (Chrome / Edge):</strong> اضغط أيقونة التثبيت الموجودة في شريط العنوان بالأعلى.</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="primary-btn" id="btn-ok-install">حسناً</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(function() {
+'use strict';
+// ===== js/utils.js =====
+/**
+ * Damj Studio — Core Math, Geometry, Snapping, and Formatting Utilities
+ */
+function clamp(val, min, max) {
+  return Math.max(min, Math.min(max, val));
+}
+function formatBytes(bytes) {
+  if (!Number.isFinite(bytes) || bytes < 0) return '—';
+  if (bytes < 1024) return `${bytes} B`;
+  const kb = bytes / 1024;
+  if (kb < 1024) return `${kb.toFixed(1)} KB`;
+  const mb = kb / 1024;
+  if (mb < 1024) return `${mb.toFixed(2)} MB`;
+  return `${(mb / 1024).toFixed(2)} GB`;
+}
+function formatDims(w, h) {
+  if (!w || !h) return '— × — px';
+  return `${Math.round(w)} × ${Math.round(h)} px`;
+}
+function parseRatio(ratioStr) {
+  if (!ratioStr || ratioStr === 'free') return null;
+  const [rw, rh] = ratioStr.split(':').map(Number);
+  if (!rw || !rh) return null;
+  return rw / rh;
+}
+
+/**
+ * Forward transform: Original Image Pixel (px, py) -> Canvas Design Space (dx, dy)
+ */
+function imageToCanvas(layer, px, py) {
+  const { crop, transform } = layer;
+  const cropCx = crop.x + crop.w / 2;
+  const cropCy = crop.y + crop.h / 2;
+  const lx = (px - cropCx) * (transform.flipX ? -1 : 1) * transform.scale;
+  const ly = (py - cropCy) * (transform.flipY ? -1 : 1) * transform.scale;
+  const rad = (transform.rotation * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  return {
+    x: transform.x + lx * cos - ly * sin,
+    y: transform.y + lx * sin + ly * cos,
+  };
+}
+
+/**
+ * Inverse transform: Canvas Design Space (dx, dy) -> Original Image Pixel (px, py)
+ */
+function canvasToImage(layer, dx, dy) {
+  const { crop, transform } = layer;
+  const rx = dx - transform.x;
+  const ry = dy - transform.y;
+  const rad = (-transform.rotation * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  const fx = rx * cos - ry * sin;
+  const fy = rx * sin + ry * cos;
+  const sx = (transform.flipX ? -1 : 1) * transform.scale;
+  const sy = (transform.flipY ? -1 : 1) * transform.scale;
+  const lx = fx / sx;
+  const ly = fy / sy;
+  return {
+    x: lx + crop.x + crop.w / 2,
+    y: ly + crop.y + crop.h / 2,
+  };
+}
+
+/**
+ * Convert a delta in original image crop center into a delta in Canvas Design Space
+ * so resizing a crop rectangle keeps the uncropped content visually stationary.
+ */
+function cropCenterShiftToCanvasDelta(layer, dCropCx, dCropCy) {
+  const { transform } = layer;
+  const fx = dCropCx * (transform.flipX ? -1 : 1) * transform.scale;
+  const fy = dCropCy * (transform.flipY ? -1 : 1) * transform.scale;
+  const rad = (transform.rotation * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  return {
+    dx: fx * cos - fy * sin,
+    dy: fx * sin + fy * cos,
+  };
+}
+
+/**
+ * Returns the 4 corners of the layer's current cropped bounds in Canvas Design Space
+ * Order: [topLeft, topRight, bottomRight, bottomLeft]
+ */
+function getLayerCornersInCanvas(layer) {
+  const { x, y, w, h } = layer.crop;
+  return [
+    imageToCanvas(layer, x, y),
+    imageToCanvas(layer, x + w, y),
+    imageToCanvas(layer, x + w, y + h),
+    imageToCanvas(layer, x, y + h),
+  ];
+}
+
+/**
+ * Axis-aligned bounding box of the layer in Canvas Design Space
+ */
+function getLayerBoundsInCanvas(layer) {
+  const corners = getLayerCornersInCanvas(layer);
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const pt of corners) {
+    if (pt.x < minX) minX = pt.x;
+    if (pt.y < minY) minY = pt.y;
+    if (pt.x > maxX) maxX = pt.x;
+    if (pt.y > maxY) maxY = pt.y;
+  }
+  return {
+    left: minX,
+    top: minY,
+    right: maxX,
+    bottom: maxY,
+    cx: (minX + maxX) / 2,
+    cy: (minY + maxY) / 2,
+    width: maxX - minX,
+    height: maxY - minY,
+  };
+}
+
+/**
+ * Check if point (dx, dy) in Canvas Design Space lies inside a layer's cropped region
+ */
+function hitTestLayer(layer, dx, dy) {
+  if (!layer.img || !layer.visible) return false;
+  const pt = canvasToImage(layer, dx, dy);
+  const { x, y, w, h } = layer.crop;
+  return pt.x >= x && pt.x <= x + w && pt.y >= y && pt.y <= y + h;
+}
+
+/**
+ * Compute magnetic snapping adjustments (dx, dy) and visual guide lines
+ * against the canvas center/edges and the other visible layer's center/edges.
+ */
+function computeSnap(activeBounds, canvasCrop, otherBounds, threshold) {
+  const targetXs = [
+    canvasCrop.x,
+    canvasCrop.x + canvasCrop.w / 2,
+    canvasCrop.x + canvasCrop.w,
+  ];
+  const targetYs = [
+    canvasCrop.y,
+    canvasCrop.y + canvasCrop.h / 2,
+    canvasCrop.y + canvasCrop.h,
+  ];
+
+  if (otherBounds) {
+    targetXs.push(otherBounds.left, otherBounds.cx, otherBounds.right);
+    targetYs.push(otherBounds.top, otherBounds.cy, otherBounds.bottom);
+  }
+
+  const sourceXs = [activeBounds.left, activeBounds.cx, activeBounds.right];
+  const sourceYs = [activeBounds.top, activeBounds.cy, activeBounds.bottom];
+
+  let bestDx = 0;
+  let minAbsDx = threshold;
+  let snapXLine = null;
+
+  for (const sx of sourceXs) {
+    for (const tx of targetXs) {
+      const diff = tx - sx;
+      if (Math.abs(diff) < minAbsDx) {
+        minAbsDx = Math.abs(diff);
+        bestDx = diff;
+        snapXLine = tx;
+      }
+    }
+  }
+
+  let bestDy = 0;
+  let minAbsDy = threshold;
+  let snapYLine = null;
+
+  for (const sy of sourceYs) {
+    for (const ty of targetYs) {
+      const diff = ty - sy;
+      if (Math.abs(diff) < minAbsDy) {
+        minAbsDy = Math.abs(diff);
+        bestDy = diff;
+        snapYLine = ty;
+      }
+    }
+  }
+
+  return {
+    dx: bestDx,
+    dy: bestDy,
+    guides: {
+      x: snapXLine,
+      y: snapYLine,
+    },
+  };
+}
+
+/**
+ * Fit a crop rectangle to a target aspect ratio centered inside bounds (0..maxW, 0..maxH)
+ */
+function fitCropToRatio(currentCrop, maxW, maxH, ratio) {
+  if (!ratio) return { ...currentCrop };
+  const cx = currentCrop.x + currentCrop.w / 2;
+  const cy = currentCrop.y + currentCrop.h / 2;
+
+  let w = currentCrop.w;
+  let h = w / ratio;
+  if (h > currentCrop.h) {
+    h = currentCrop.h;
+    w = h * ratio;
+  }
+  if (w > maxW) {
+    w = maxW;
+    h = w / ratio;
+  }
+  if (h > maxH) {
+    h = maxH;
+    w = h * ratio;
+  }
+
+  w = Math.max(16, Math.min(maxW, w));
+  h = Math.max(16, Math.min(maxH, h));
+
+  const x = clamp(cx - w / 2, 0, maxW - w);
+  const y = clamp(cy - h / 2, 0, maxH - h);
+  return { x, y, w, h };
+}
+
+/**
+ * Detect browser hardware canvas limits conservatively and accurately
+ * so we can warn the user instead of silently downscaling.
+ */
+function detectCanvasLimits() {
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isMobile = isIOS || /Android/i.test(ua);
+
+  // Conservative browser specs (Safari iOS ~16.7M-67M px depending on device RAM; Chromium ~268M px & 16384 max side)
+  const maxDimension = isIOS ? 8192 : isMobile ? 12288 : 16384;
+  const maxArea = isIOS ? 16777216 * 2 : isMobile ? 67108864 : 268435456;
+
+  return {
+    maxDimension,
+    maxArea,
+    isIOS,
+    isMobile,
+  };
+}
+
+
+// ===== js/state.js =====
+/**
+ * Damj Studio — Centralized Reactive State, Zero-Downscale Import & Undo/Redo History
+ */
+
+const MAX_HISTORY = 60;
+
+function createEmptyLayer(id, defaultName) {
+  return {
+    id,
+    name: defaultName,
+    file: null,
+    objectUrl: null,
+    img: null,
+    naturalWidth: 0,
+    naturalHeight: 0,
+    fileSize: 0,
+    fileName: '',
+    mimeType: '',
+    visible: true,
+    locked: false,
+    opacity: 1,
+    crop: { x: 0, y: 0, w: 0, h: 0 },
+    transform: {
+      x: 0,
+      y: 0,
+      scale: 1,
+      rotation: 0,
+      flipX: false,
+      flipY: false,
+    },
+    strokes: [],
+  };
+}
+
+class StudioStore {
+  constructor() {
+    this.listeners = new Set();
+    this.layers = {
+      layer1: createEmptyLayer('layer1', 'الطبقة ١'),
+      layer2: createEmptyLayer('layer2', 'الطبقة ٢'),
+    };
+    // Drawing order: bottom -> top
+    this.layerOrder = ['layer1', 'layer2'];
+    this.activeLayerId = 'layer2';
+
+    // Canvas Design Space (always exact 1:1 original pixels)
+    this.baseResMode = 'layer1'; // 'layer1' | 'layer2' | 'max'
+    this.canvasWidth = 0;
+    this.canvasHeight = 0;
+    this.canvasCrop = { x: 0, y: 0, w: 0, h: 0 };
+    this.canvasCropRatio = 'free';
+    this.layerCropRatio = 'free';
+
+    // Active tool & editor settings
+    this.tool = 'transform'; // 'transform' | 'layer-crop' | 'erase' | 'restore' | 'pan' | 'canvas-crop'
+    this.snapEnabled = true;
+    this.compareMode = false;
+
+    // Brush settings (size is in original image pixels!)
+    this.brush = {
+      size: 80,
+      hardness: 0.4, // 0..1
+      opacity: 1.0,  // 0.01..1
+      touchOffsetEnabled: true,
+      touchOffsetPx: 56,
+    };
+
+    // Undo / Redo stacks (stores lightweight immutable snapshots; stroke objects are shared by reference)
+    this.history = [];
+    this.historyIndex = -1;
+  }
+
+  subscribe(fn) {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  emit(event = 'state', payload = null) {
+    for (const fn of this.listeners) {
+      fn(event, payload, this);
+    }
+  }
+
+  hasAnyImage() {
+    return Boolean(this.layers.layer1.img || this.layers.layer2.img);
+  }
+
+  hasBothImages() {
+    return Boolean(this.layers.layer1.img && this.layers.layer2.img);
+  }
+
+  getActiveLayer() {
+    return this.layers[this.activeLayerId];
+  }
+
+  getTopLayerId() {
+    return this.layerOrder[this.layerOrder.length - 1];
+  }
+
+  /**
+   * Zero-Downscale Image Import strictly via URL.createObjectURL
+   */
+  async loadLayerImage(layerId, file) {
+    if (!file || !file.type.startsWith('image/')) {
+      throw new Error('يرجى اختيار ملف صورة صالح.');
+    }
+
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.decoding = 'async';
+
+    try {
+      await new Promise((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error('تعذر قراءة ملف الصورة.'));
+        img.src = objectUrl;
+      });
+      if (typeof img.decode === 'function') {
+        await img.decode().catch(() => {});
+      }
+    } catch (err) {
+      URL.revokeObjectURL(objectUrl);
+      throw err;
+    }
+
+    const layer = this.layers[layerId];
+    const hadAnyBefore = this.hasAnyImage();
+    const prevUrl = layer.objectUrl;
+
+    layer.file = file;
+    layer.objectUrl = objectUrl;
+    layer.img = img;
+    layer.naturalWidth = img.naturalWidth;
+    layer.naturalHeight = img.naturalHeight;
+    layer.fileSize = file.size;
+    layer.fileName = file.name;
+    layer.mimeType = file.type;
+    layer.visible = true;
+    layer.locked = false;
+    layer.opacity = 1;
+    layer.crop = { x: 0, y: 0, w: img.naturalWidth, h: img.naturalHeight };
+    layer.strokes = [];
+
+    if (prevUrl) {
+      URL.revokeObjectURL(prevUrl);
+    }
+
+    // Resolve Design Space dimensions strictly at 1:1 naturalWidth × naturalHeight
+    this.recomputeBaseCanvasDimensions(!hadAnyBefore || (layerId === 'layer1' && this.baseResMode === 'layer1'));
+
+    // Position the newly uploaded layer centered nicely (non-destructive transform)
+    this.fitLayerToCanvas(layerId, false);
+
+    // Select the newly uploaded layer automatically
+    this.activeLayerId = layerId;
+
+    // Adjust default brush size sensibly relative to image resolution
+    const minSide = Math.min(layer.naturalWidth, layer.naturalHeight);
+    this.brush.size = clamp(Math.round(minSide * 0.06), 12, 400);
+
+    this.pushHistory('import');
+    this.emit('layer-loaded', { layerId });
+    this.emit('mask-dirty', { layerId });
+    this.emit('state');
+    if (!hadAnyBefore) {
+      this.emit('fit-view');
+    }
+  }
+
+  recomputeBaseCanvasDimensions(resetCrop = true) {
+    const l1 = this.layers.layer1;
+    const l2 = this.layers.layer2;
+    let targetW = 0;
+    let targetH = 0;
+
+    if (this.baseResMode === 'layer1') {
+      if (l1.img) {
+        targetW = l1.naturalWidth;
+        targetH = l1.naturalHeight;
+      } else if (l2.img) {
+        targetW = l2.naturalWidth;
+        targetH = l2.naturalHeight;
+      }
+    } else if (this.baseResMode === 'layer2') {
+      if (l2.img) {
+        targetW = l2.naturalWidth;
+        targetH = l2.naturalHeight;
+      } else if (l1.img) {
+        targetW = l1.naturalWidth;
+        targetH = l1.naturalHeight;
+      }
+    } else if (this.baseResMode === 'max') {
+      targetW = Math.max(l1.naturalWidth || 0, l2.naturalWidth || 0);
+      targetH = Math.max(l1.naturalHeight || 0, l2.naturalHeight || 0);
+    }
+
+    const oldW = this.canvasWidth;
+    const oldH = this.canvasHeight;
+    this.canvasWidth = targetW;
+    this.canvasHeight = targetH;
+
+    if (resetCrop || !oldW || !oldH || this.canvasCrop.w === 0) {
+      this.canvasCrop = { x: 0, y: 0, w: targetW, h: targetH };
+    } else {
+      // Clamp existing canvasCrop inside new bounds
+      const w = clamp(this.canvasCrop.w, 16, targetW);
+      const h = clamp(this.canvasCrop.h, 16, targetH);
+      const x = clamp(this.canvasCrop.x, 0, targetW - w);
+      const y = clamp(this.canvasCrop.y, 0, targetH - h);
+      this.canvasCrop = { x, y, w, h };
+    }
+
+    // If canvas size changed and another layer was already centered, keep it nicely inside frame
+    if (oldW && oldH && (oldW !== targetW || oldH !== targetH)) {
+      for (const id of ['layer1', 'layer2']) {
+        const ly = this.layers[id];
+        if (ly.img) {
+          ly.transform.x = targetW / 2;
+          ly.transform.y = targetH / 2;
+        }
+      }
+    }
+  }
+
+  setBaseResMode(mode) {
+    if (this.baseResMode === mode) return;
+    this.baseResMode = mode;
+    this.recomputeBaseCanvasDimensions(true);
+    this.pushHistory('base-res');
+    this.emit('state');
+    this.emit('fit-view');
+  }
+
+  setActiveLayer(layerId) {
+    if (!this.layers[layerId] || this.activeLayerId === layerId) return;
+    this.activeLayerId = layerId;
+    this.emit('state');
+  }
+
+  setTool(tool) {
+    if (this.tool === tool) return;
+    this.tool = tool;
+    this.emit('state');
+  }
+
+  toggleSnap() {
+    this.snapEnabled = !this.snapEnabled;
+    this.emit('state');
+  }
+
+  setCompareMode(active) {
+    if (this.compareMode === active) return;
+    this.compareMode = active;
+    this.emit('render');
+    this.emit('compare-change', active);
+  }
+
+  toggleLayerVisibility(layerId) {
+    const layer = this.layers[layerId];
+    if (!layer) return;
+    layer.visible = !layer.visible;
+    this.pushHistory('visibility');
+    this.emit('state');
+  }
+
+  toggleLayerLock(layerId) {
+    const layer = this.layers[layerId];
+    if (!layer) return;
+    layer.locked = !layer.locked;
+    this.emit('state');
+    this.emit('toast', {
+      type: layer.locked ? 'warn' : 'success',
+      message: layer.locked
+        ? `تم قفل ${layer.name} — محمية من أي تعديل`
+        : `تم فتح قفل ${layer.name}`,
+    });
+  }
+
+  setLayerOpacity(layerId, opacity, commit = false) {
+    const layer = this.layers[layerId];
+    if (!layer) return;
+    layer.opacity = clamp(opacity, 0, 1);
+    if (commit) this.pushHistory('opacity');
+    this.emit('render');
+    this.emit('state-light');
+  }
+
+  swapLayerOrder() {
+    this.layerOrder.reverse();
+    this.pushHistory('swap');
+    this.emit('state');
+    this.emit('toast', { type: 'info', message: 'تم تبديل ترتيب الطبقتين' });
+  }
+
+  /**
+   * Guard check for layer lock — returns true if editable, or triggers gentle toast warning if locked.
+   */
+  ensureEditable(layerId = this.activeLayerId) {
+    const layer = this.layers[layerId];
+    if (!layer || !layer.img) {
+      this.emit('toast', { type: 'warn', message: 'يرجى رفع صورة لهذه الطبقة أولاً' });
+      return false;
+    }
+    if (layer.locked) {
+      this.emit('toast', {
+        type: 'warn',
+        message: `${layer.name} مقفلة — افتح القفل من لوحة الطبقات لتعديلها`,
+      });
+      return false;
+    }
+    return true;
+  }
+
+  fitLayerToCanvas(layerId, recordHistory = true) {
+    const layer = this.layers[layerId];
+    if (!layer || !layer.img) return;
+    if (recordHistory && !this.ensureEditable(layerId)) return;
+
+    const scale = Math.min(
+      this.canvasWidth / layer.crop.w,
+      this.canvasHeight / layer.crop.h
+    );
+    layer.transform.x = this.canvasWidth / 2;
+    layer.transform.y = this.canvasHeight / 2;
+    layer.transform.scale = Number.isFinite(scale) && scale > 0 ? scale : 1;
+    layer.transform.rotation = 0;
+    if (recordHistory) this.pushHistory('fit');
+    this.emit('state');
+  }
+
+  setLayerOriginalScale(layerId) {
+    if (!this.ensureEditable(layerId)) return;
+    const layer = this.layers[layerId];
+    layer.transform.scale = 1;
+    this.pushHistory('scale-1:1');
+    this.emit('state');
+  }
+
+  resetLayerTransform(layerId) {
+    if (!this.ensureEditable(layerId)) return;
+    const layer = this.layers[layerId];
+    layer.transform.flipX = false;
+    layer.transform.flipY = false;
+    this.fitLayerToCanvas(layerId, false);
+    this.pushHistory('reset-transform');
+    this.emit('state');
+  }
+
+  centerLayer(layerId) {
+    if (!this.ensureEditable(layerId)) return;
+    const layer = this.layers[layerId];
+    layer.transform.x = this.canvasCrop.x + this.canvasCrop.w / 2;
+    layer.transform.y = this.canvasCrop.y + this.canvasCrop.h / 2;
+    this.pushHistory('center');
+    this.emit('state');
+  }
+
+  flipLayer(layerId, axis) {
+    if (!this.ensureEditable(layerId)) return;
+    const layer = this.layers[layerId];
+    if (axis === 'x') layer.transform.flipX = !layer.transform.flipX;
+    if (axis === 'y') layer.transform.flipY = !layer.transform.flipY;
+    this.pushHistory('flip');
+    this.emit('state');
+  }
+
+  nudgeLayer(layerId, dx, dy) {
+    if (!this.ensureEditable(layerId)) return;
+    const layer = this.layers[layerId];
+    layer.transform.x += dx;
+    layer.transform.y += dy;
+    this.pushHistory('nudge');
+    this.emit('state');
+  }
+
+  updateLayerTransform(layerId, patch, commit = false) {
+    const layer = this.layers[layerId];
+    if (!layer || !layer.img || layer.locked) return;
+    Object.assign(layer.transform, patch);
+    if (commit) this.pushHistory('transform');
+    this.emit('render');
+    this.emit('state-light');
+  }
+
+  /**
+   * Non-destructive Layer Crop update (keeps uncropped image pixels visually anchored!)
+   */
+  setLayerCrop(layerId, nextCrop, commit = false) {
+    const layer = this.layers[layerId];
+    if (!layer || !layer.img || layer.locked) return;
+
+    const minSize = 16;
+    const w = clamp(nextCrop.w, minSize, layer.naturalWidth);
+    const h = clamp(nextCrop.h, minSize, layer.naturalHeight);
+    const x = clamp(nextCrop.x, 0, layer.naturalWidth - w);
+    const y = clamp(nextCrop.y, 0, layer.naturalHeight - h);
+
+    const oldCx = layer.crop.x + layer.crop.w / 2;
+    const oldCy = layer.crop.y + layer.crop.h / 2;
+    const newCx = x + w / 2;
+    const newCy = y + h / 2;
+
+    const shift = cropCenterShiftToCanvasDelta(layer, newCx - oldCx, newCy - oldCy);
+    layer.crop = { x, y, w, h };
+    layer.transform.x += shift.dx;
+    layer.transform.y += shift.dy;
+
+    if (commit) this.pushHistory('layer-crop');
+    this.emit('render');
+    this.emit('state-light');
+  }
+
+  applyLayerCropRatio(layerId, ratioStr) {
+    this.layerCropRatio = ratioStr;
+    const layer = this.layers[layerId];
+    if (!layer || !layer.img) {
+      this.emit('state');
+      return;
+    }
+    if (!this.ensureEditable(layerId)) {
+      this.emit('state');
+      return;
+    }
+    const ratio = parseRatio(ratioStr);
+    if (ratio) {
+      const next = fitCropToRatio(layer.crop, layer.naturalWidth, layer.naturalHeight, ratio);
+      this.setLayerCrop(layerId, next, true);
+    }
+    this.emit('state');
+  }
+
+  resetLayerCrop(layerId) {
+    if (!this.ensureEditable(layerId)) return;
+    const layer = this.layers[layerId];
+    this.layerCropRatio = 'free';
+    this.setLayerCrop(layerId, { x: 0, y: 0, w: layer.naturalWidth, h: layer.naturalHeight }, true);
+    this.emit('state');
+    this.emit('toast', { type: 'info', message: 'تم إلغاء قص الطبقة واستعادة كامل أبعادها الأصلية' });
+  }
+
+  /**
+   * Optional Final Canvas Crop (1:1 Design Space coordinates, zero downscaling)
+   */
+  setCanvasCrop(nextCrop, commit = false) {
+    if (!this.canvasWidth || !this.canvasHeight) return;
+    const minSize = 32;
+    const w = clamp(nextCrop.w, minSize, this.canvasWidth);
+    const h = clamp(nextCrop.h, minSize, this.canvasHeight);
+    const x = clamp(nextCrop.x, 0, this.canvasWidth - w);
+    const y = clamp(nextCrop.y, 0, this.canvasHeight - h);
+    this.canvasCrop = { x, y, w, h };
+    if (commit) this.pushHistory('canvas-crop');
+    this.emit('render');
+    this.emit('state-light');
+  }
+
+  applyCanvasCropRatio(ratioStr) {
+    this.canvasCropRatio = ratioStr;
+    const ratio = parseRatio(ratioStr);
+    if (ratio && this.canvasWidth && this.canvasHeight) {
+      const next = fitCropToRatio(this.canvasCrop, this.canvasWidth, this.canvasHeight, ratio);
+      this.setCanvasCrop(next, true);
+    }
+    this.emit('state');
+  }
+
+  resetCanvasCrop() {
+    this.canvasCropRatio = 'free';
+    this.canvasCrop = { x: 0, y: 0, w: this.canvasWidth, h: this.canvasHeight };
+    this.pushHistory('reset-canvas-crop');
+    this.emit('state');
+    this.emit('toast', { type: 'info', message: 'تم استعادة كامل حدود الإطار الأصلي' });
+  }
+
+  /**
+   * Append a completed stroke (in original image pixel coordinates) to layer history
+   */
+  addStroke(layerId, stroke) {
+    const layer = this.layers[layerId];
+    if (!layer || !layer.img || layer.locked) return;
+    layer.strokes = [...layer.strokes, stroke];
+    this.pushHistory('stroke');
+    this.emit('state-light');
+  }
+
+  resetLayerErase(layerId) {
+    if (!this.ensureEditable(layerId)) return;
+    const layer = this.layers[layerId];
+    if (layer.strokes.length === 0) return;
+    layer.strokes = [];
+    this.pushHistory('reset-erase');
+    this.emit('mask-dirty', { layerId });
+    this.emit('state');
+    this.emit('toast', { type: 'info', message: `تم مسح سجل الفرشاة واستعادة ${layer.name} بالكامل` });
+  }
+
+  /**
+   * Immutable History Snapshots (cheap reference copy of strokes arrays)
+   */
+  createSnapshot() {
+    const snapLayer = (l) => ({
+      visible: l.visible,
+      opacity: l.opacity,
+      crop: { ...l.crop },
+      transform: { ...l.transform },
+      strokes: l.strokes.slice(),
+    });
+    return {
+      layerOrder: this.layerOrder.slice(),
+      baseResMode: this.baseResMode,
+      canvasWidth: this.canvasWidth,
+      canvasHeight: this.canvasHeight,
+      canvasCrop: { ...this.canvasCrop },
+      layers: {
+        layer1: snapLayer(this.layers.layer1),
+        layer2: snapLayer(this.layers.layer2),
+      },
+    };
+  }
+
+  applySnapshot(snap) {
+    this.layerOrder = snap.layerOrder.slice();
+    this.baseResMode = snap.baseResMode;
+    this.canvasWidth = snap.canvasWidth;
+    this.canvasHeight = snap.canvasHeight;
+    this.canvasCrop = { ...snap.canvasCrop };
+
+    for (const id of ['layer1', 'layer2']) {
+      const target = this.layers[id];
+      const src = snap.layers[id];
+      const strokesChanged = target.strokes.length !== src.strokes.length ||
+        target.strokes.some((s, i) => s !== src.strokes[i]);
+      target.visible = src.visible;
+      target.opacity = src.opacity;
+      target.crop = { ...src.crop };
+      target.transform = { ...src.transform };
+      target.strokes = src.strokes.slice();
+      if (strokesChanged) {
+        this.emit('mask-dirty', { layerId: id });
+      }
+    }
+    this.emit('state');
+  }
+
+  pushHistory(label = '') {
+    if (this.historyIndex < this.history.length - 1) {
+      this.history = this.history.slice(0, this.historyIndex + 1);
+    }
+    this.history.push({ label, snap: this.createSnapshot() });
+    if (this.history.length > MAX_HISTORY) {
+      this.history.shift();
+    }
+    this.historyIndex = this.history.length - 1;
+    this.emit('history');
+  }
+
+  canUndo() {
+    return this.historyIndex > 0;
+  }
+
+  canRedo() {
+    return this.historyIndex >= 0 && this.historyIndex < this.history.length - 1;
+  }
+
+  undo() {
+    if (!this.canUndo()) return;
+    this.historyIndex -= 1;
+    this.applySnapshot(this.history[this.historyIndex].snap);
+    this.emit('history');
+  }
+
+  redo() {
+    if (!this.canRedo()) return;
+    this.historyIndex += 1;
+    this.applySnapshot(this.history[this.historyIndex].snap);
+    this.emit('history');
+  }
+}
+const store = new StudioStore();
+
+
+// ===== js/brush-engine.js =====
+/**
+ * Damj Studio — Full-Resolution-Compatible Radial Gradient Brush & Mask Engine
+ *
+ * All brush strokes are stored in original image pixel coordinates (naturalWidth × naturalHeight).
+ * - Interactive preview renders smoothly onto a dedicated preview mask canvas + incremental stroke buffer.
+ * - Final Export replays the exact same stroke vector history at 1:1 full original image resolution!
+ */
+
+const PREVIEW_MAX_SIDE = 2048;
+
+function createCanvas(width, height) {
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(width));
+  c.height = Math.max(1, Math.round(height));
+  return c;
+}
+
+/**
+ * Draw a single feathered radial gradient brush dab at (cx, cy) with given radius and hardness (0..1)
+ */
+function drawBrushDab(ctx, cx, cy, radius, hardness) {
+  const r = Math.max(0.5, radius);
+  const h = Math.max(0, Math.min(0.995, hardness));
+
+  if (h >= 0.99) {
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    return;
+  }
+
+  const innerR = r * h;
+  const grad = ctx.createRadialGradient(cx, cy, innerR, cx, cy, r);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  // Smooth cosine-like midpoint falloff for organic PicsArt-style feathering
+  grad.addColorStop(0.5, 'rgba(255,255,255,0.45)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+/**
+ * Stamp interpolated dabs between two points onto a stroke accumulator canvas
+ */
+function stampSegment(ctx, p0, p1, radius, hardness, scaleX, scaleY) {
+  const x0 = p0.x * scaleX;
+  const y0 = p0.y * scaleY;
+  const x1 = p1.x * scaleX;
+  const y1 = p1.y * scaleY;
+  const rScaled = Math.max(0.5, radius * ((scaleX + scaleY) / 2));
+
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  const dist = Math.hypot(dx, dy);
+  const step = Math.max(0.8, rScaled * 0.18);
+
+  if (dist < 0.001) {
+    drawBrushDab(ctx, x0, y0, rScaled, hardness);
+    return;
+  }
+
+  const steps = Math.ceil(dist / step);
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    drawBrushDab(ctx, x0 + dx * t, y0 + dy * t, rScaled, hardness);
+  }
+}
+
+/**
+ * Apply a complete stroke object onto a mask canvas via an intermediate stroke accumulator
+ * so semi-transparent strokes (<100% opacity) apply uniformly without overlapping beads!
+ */
+function applyStrokeToMask(maskCtx, tempCanvas, tempCtx, stroke, scaleX, scaleY) {
+  const { points, size, hardness, opacity, mode } = stroke;
+  if (!points || points.length === 0) return;
+
+  const radius = size / 2;
+  tempCtx.clearRect(0, 0, tempCanvas.width, tempCanvas.height);
+
+  if (points.length === 1) {
+    const p = points[0];
+    drawBrushDab(tempCtx, p.x * scaleX, p.y * scaleY, Math.max(0.5, radius * ((scaleX + scaleY) / 2)), hardness);
+  } else {
+    for (let i = 1; i < points.length; i++) {
+      stampSegment(tempCtx, points[i - 1], points[i], radius, hardness, scaleX, scaleY);
+    }
+  }
+
+  maskCtx.save();
+  maskCtx.globalAlpha = Math.max(0.01, Math.min(1, opacity));
+  maskCtx.globalCompositeOperation = mode === 'erase' ? 'destination-out' : 'source-over';
+  maskCtx.drawImage(tempCanvas, 0, 0);
+  maskCtx.restore();
+}
+
+/**
+ * Render the exact 1:1 FULL-RESOLUTION mask for a layer (used during Lossless Full-Res Export).
+ * Only allocates full-res canvases when the layer actually has strokes.
+ */
+function renderFullResLayerMask(layer) {
+  if (!layer.strokes || layer.strokes.length === 0) return null;
+
+  const w = layer.naturalWidth;
+  const h = layer.naturalHeight;
+
+  const maskCanvas = createCanvas(w, h);
+  const maskCtx = maskCanvas.getContext('2d');
+  // Start fully opaque (visible)
+  maskCtx.fillStyle = '#ffffff';
+  maskCtx.fillRect(0, 0, w, h);
+
+  const tempCanvas = createCanvas(w, h);
+  const tempCtx = tempCanvas.getContext('2d');
+
+  for (const stroke of layer.strokes) {
+    applyStrokeToMask(maskCtx, tempCanvas, tempCtx, stroke, 1, 1);
+  }
+
+  // Release temp canvas memory immediately
+  tempCanvas.width = 1;
+  tempCanvas.height = 1;
+
+  return maskCanvas;
+}
+
+/**
+ * Interactive Preview Mask Manager (maintains fast 60fps per-layer preview masks + live active stroke buffer)
+ */
+class BrushMaskManager {
+  constructor() {
+    this.cache = new Map(); // layerId -> { maskCanvas, maskCtx, compositeCanvas, compositeCtx, tempCanvas, tempCtx, scaleX, scaleY, w, h }
+    this.activeDraw = null; // { layerId, stroke, lastPoint }
+  }
+
+  ensureEntry(layer) {
+    if (!layer.img) return null;
+    const natW = layer.naturalWidth;
+    const natH = layer.naturalHeight;
+    const maxDim = Math.max(natW, natH);
+    const scale = maxDim > PREVIEW_MAX_SIDE ? PREVIEW_MAX_SIDE / maxDim : 1;
+    const w = Math.max(1, Math.round(natW * scale));
+    const h = Math.max(1, Math.round(natH * scale));
+
+    let entry = this.cache.get(layer.id);
+    if (!entry || entry.w !== w || entry.h !== h || entry.natW !== natW || entry.natH !== natH) {
+      const maskCanvas = createCanvas(w, h);
+      const maskCtx = maskCanvas.getContext('2d');
+      const liveMaskCanvas = createCanvas(w, h);
+      const liveMaskCtx = liveMaskCanvas.getContext('2d');
+      const tempCanvas = createCanvas(w, h);
+      const tempCtx = tempCanvas.getContext('2d');
+      const layerBuf = createCanvas(w, h);
+      const layerBufCtx = layerBuf.getContext('2d');
+
+      entry = {
+        w,
+        h,
+        natW,
+        natH,
+        scaleX: w / natW,
+        scaleY: h / natH,
+        maskCanvas,
+        maskCtx,
+        liveMaskCanvas,
+        liveMaskCtx,
+        tempCanvas,
+        tempCtx,
+        layerBuf,
+        layerBufCtx,
+        dirty: true,
+      };
+      this.cache.set(layer.id, entry);
+    }
+    return entry;
+  }
+
+  markDirty(layerId) {
+    const entry = this.cache.get(layerId);
+    if (entry) entry.dirty = true;
+  }
+
+  rebuildMask(layer) {
+    const entry = this.ensureEntry(layer);
+    if (!entry) return null;
+
+    const { maskCtx, tempCanvas, tempCtx, w, h, scaleX, scaleY } = entry;
+    maskCtx.globalCompositeOperation = 'source-over';
+    maskCtx.globalAlpha = 1;
+    maskCtx.clearRect(0, 0, w, h);
+    maskCtx.fillStyle = '#ffffff';
+    maskCtx.fillRect(0, 0, w, h);
+
+    for (const stroke of layer.strokes) {
+      applyStrokeToMask(maskCtx, tempCanvas, tempCtx, stroke, scaleX, scaleY);
+    }
+
+    entry.dirty = false;
+    return entry;
+  }
+
+  beginStroke(layer, mode, size, hardness, opacity, startPoint) {
+    const entry = this.ensureEntry(layer);
+    if (!entry) return;
+    if (entry.dirty) this.rebuildMask(layer);
+
+    const stroke = {
+      mode,
+      size,
+      hardness,
+      opacity,
+      points: [{ x: startPoint.x, y: startPoint.y }],
+    };
+
+    entry.tempCtx.clearRect(0, 0, entry.w, entry.h);
+    const rScaled = Math.max(0.5, (size / 2) * ((entry.scaleX + entry.scaleY) / 2));
+    drawBrushDab(entry.tempCtx, startPoint.x * entry.scaleX, startPoint.y * entry.scaleY, rScaled, hardness);
+
+    this.activeDraw = {
+      layerId: layer.id,
+      stroke,
+      lastPoint: startPoint,
+    };
+    this.updateLiveMask(entry);
+  }
+
+  appendPoint(layer, pt) {
+    if (!this.activeDraw || this.activeDraw.layerId !== layer.id) return;
+    const entry = this.cache.get(layer.id);
+    if (!entry) return;
+
+    const { stroke, lastPoint } = this.activeDraw;
+    // Skip ultra-tiny jitter (< 0.5px in image space)
+    if (Math.hypot(pt.x - lastPoint.x, pt.y - lastPoint.y) < 0.5) return;
+
+    stroke.points.push({ x: pt.x, y: pt.y });
+    stampSegment(
+      entry.tempCtx,
+      lastPoint,
+      pt,
+      stroke.size / 2,
+      stroke.hardness,
+      entry.scaleX,
+      entry.scaleY
+    );
+    this.activeDraw.lastPoint = pt;
+    this.updateLiveMask(entry);
+  }
+
+  updateLiveMask(entry) {
+    if (!this.activeDraw) return;
+    const { stroke } = this.activeDraw;
+    const { liveMaskCtx, maskCanvas, tempCanvas, w, h } = entry;
+
+    liveMaskCtx.globalCompositeOperation = 'source-over';
+    liveMaskCtx.globalAlpha = 1;
+    liveMaskCtx.clearRect(0, 0, w, h);
+    liveMaskCtx.drawImage(maskCanvas, 0, 0);
+
+    liveMaskCtx.save();
+    liveMaskCtx.globalAlpha = Math.max(0.01, Math.min(1, stroke.opacity));
+    liveMaskCtx.globalCompositeOperation = stroke.mode === 'erase' ? 'destination-out' : 'source-over';
+    liveMaskCtx.drawImage(tempCanvas, 0, 0);
+    liveMaskCtx.restore();
+  }
+
+  endStroke(layer) {
+    if (!this.activeDraw || this.activeDraw.layerId !== layer.id) return null;
+    const entry = this.cache.get(layer.id);
+    const { stroke } = this.activeDraw;
+
+    if (entry) {
+      // Commit liveMaskCanvas directly into maskCanvas in O(1)
+      entry.maskCtx.globalCompositeOperation = 'source-over';
+      entry.maskCtx.globalAlpha = 1;
+      entry.maskCtx.clearRect(0, 0, entry.w, entry.h);
+      entry.maskCtx.drawImage(entry.liveMaskCanvas, 0, 0);
+    }
+
+    this.activeDraw = null;
+    return stroke;
+  }
+
+  /**
+   * Returns a masked preview canvas ready to draw the layer's cropped region
+   */
+  getMaskedLayerBuffer(layer, ignoreMask = false) {
+    if (!layer.img) return null;
+    const hasStrokes = layer.strokes.length > 0 || (this.activeDraw && this.activeDraw.layerId === layer.id);
+    if (ignoreMask || !hasStrokes) {
+      return null; // Caller can draw layer.img directly at zero extra cost
+    }
+
+    const entry = this.ensureEntry(layer);
+    if (!entry) return null;
+    if (entry.dirty) this.rebuildMask(layer);
+
+    const activeMask = (this.activeDraw && this.activeDraw.layerId === layer.id)
+      ? entry.liveMaskCanvas
+      : entry.maskCanvas;
+
+    const { layerBuf, layerBufCtx, w, h } = entry;
+    layerBufCtx.globalCompositeOperation = 'source-over';
+    layerBufCtx.globalAlpha = 1;
+    layerBufCtx.clearRect(0, 0, w, h);
+    layerBufCtx.imageSmoothingEnabled = true;
+    layerBufCtx.imageSmoothingQuality = 'high';
+    layerBufCtx.drawImage(layer.img, 0, 0, w, h);
+
+    layerBufCtx.globalCompositeOperation = 'destination-in';
+    layerBufCtx.drawImage(activeMask, 0, 0);
+    layerBufCtx.globalCompositeOperation = 'source-over';
+
+    return {
+      canvas: layerBuf,
+      scaleX: entry.scaleX,
+      scaleY: entry.scaleY,
+    };
+  }
+}
+const maskManager = new BrushMaskManager();
+
+
+// ===== js/canvas-engine.js =====
+/**
+ * Damj Studio — High-DPI Interactive Canvas Engine & Unified Touch/Mouse Controller
+ */
+
+
+
+const HANDLE_HIT_RADIUS = 18; // Generous touch-friendly hit radius in CSS pixels
+const ROTATE_HANDLE_OFFSET = 32;
+class StudioCanvasEngine {
+  constructor(canvasEl, stageEl) {
+    this.canvas = canvasEl;
+    this.stage = stageEl;
+    this.ctx = canvasEl.getContext('2d');
+
+    this.dpr = window.devicePixelRatio || 1;
+    this.viewW = 1;
+    this.viewH = 1;
+
+    // Viewport transform: screenX = canvasX * zoom + panX
+    this.view = {
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+    };
+
+    // Cached checkerboard pattern
+    this.checkerPattern = this.createCheckerPattern();
+
+    // Pointer tracking
+    this.pointers = new Map(); // pointerId -> { x, y, pointerType }
+    this.interaction = null;
+    this.spaceDown = false;
+    this.snapGuides = { x: null, y: null };
+    this.hoverCursor = null; // { sx, sy, pointerType, isDown, touchSx, touchSy }
+
+    this.rafId = null;
+    this.needsRender = true;
+
+    this.bindEvents();
+    this.resize();
+
+    store.subscribe((event, payload) => {
+      if (event === 'mask-dirty' && payload?.layerId) {
+        maskManager.markDirty(payload.layerId);
+      }
+      if (event === 'fit-view') {
+        this.fitToViewport();
+      }
+      this.requestRender();
+    });
+  }
+
+  createCheckerPattern() {
+    const tile = document.createElement('canvas');
+    tile.width = 20;
+    tile.height = 20;
+    const tctx = tile.getContext('2d');
+    tctx.fillStyle = '#1b1f25';
+    tctx.fillRect(0, 0, 20, 20);
+    tctx.fillStyle = '#252a32';
+    tctx.fillRect(0, 0, 10, 10);
+    tctx.fillRect(10, 10, 10, 10);
+    return this.ctx.createPattern(tile, 'repeat');
+  }
+
+  bindEvents() {
+    const ro = new ResizeObserver(() => this.resize());
+    ro.observe(this.stage);
+
+    this.canvas.addEventListener('pointerdown', (e) => this.onPointerDown(e));
+    window.addEventListener('pointermove', (e) => this.onPointerMove(e));
+    window.addEventListener('pointerup', (e) => this.onPointerUp(e));
+    window.addEventListener('pointercancel', (e) => this.onPointerUp(e));
+    this.canvas.addEventListener('pointerleave', () => {
+      if (!this.interaction) {
+        this.hoverCursor = null;
+        this.requestRender();
+      }
+    });
+
+    this.canvas.addEventListener('wheel', (e) => this.onWheel(e), { passive: false });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && !e.repeat && !this.isFormInput(e.target)) {
+        this.spaceDown = true;
+        this.updateCursorStyle();
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'Space') {
+        this.spaceDown = false;
+        this.updateCursorStyle();
+      }
+    });
+  }
+
+  isFormInput(el) {
+    return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT');
+  }
+
+  resize() {
+    const rect = this.stage.getBoundingClientRect();
+    const prevW = this.viewW;
+    const prevH = this.viewH;
+    this.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    this.viewW = Math.max(1, rect.width);
+    this.viewH = Math.max(1, rect.height);
+    this.canvas.width = Math.round(this.viewW * this.dpr);
+    this.canvas.height = Math.round(this.viewH * this.dpr);
+    if (store.hasAnyImage() && (Math.abs(this.viewW - prevW) > 40 || Math.abs(this.viewH - prevH) > 40)) {
+      this.fitToViewport();
+    } else {
+      this.requestRender();
+    }
+  }
+
+  screenToCanvas(sx, sy) {
+    return {
+      x: (sx - this.view.panX) / this.view.zoom,
+      y: (sy - this.view.panY) / this.view.zoom,
+    };
+  }
+
+  canvasToScreen(dx, dy) {
+    return {
+      x: dx * this.view.zoom + this.view.panX,
+      y: dy * this.view.zoom + this.view.panY,
+    };
+  }
+
+  getLocalCoords(e) {
+    const rect = this.canvas.getBoundingClientRect();
+    return {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    };
+  }
+
+  fitToViewport() {
+    if (!store.canvasWidth || !store.canvasHeight) return;
+    const frame = store.tool === 'canvas-crop'
+      ? { x: 0, y: 0, w: store.canvasWidth, h: store.canvasHeight }
+      : store.canvasCrop;
+    const pad = Math.min(this.viewW, this.viewH) < 520 ? 28 : 56;
+    const availW = Math.max(60, this.viewW - pad * 2);
+    const availH = Math.max(60, this.viewH - pad * 2);
+    const zoom = clamp(Math.min(availW / frame.w, availH / frame.h), 0.04, 8);
+    this.view.zoom = zoom;
+    this.view.panX = this.viewW / 2 - (frame.x + frame.w / 2) * zoom;
+    this.view.panY = this.viewH / 2 - (frame.y + frame.h / 2) * zoom;
+    store.emit('view-change', this.view);
+    this.requestRender();
+  }
+
+  setZoom(nextZoom, anchorSx = this.viewW / 2, anchorSy = this.viewH / 2) {
+    const z = clamp(nextZoom, 0.05, 8);
+    const before = this.screenToCanvas(anchorSx, anchorSy);
+    this.view.zoom = z;
+    this.view.panX = anchorSx - before.x * z;
+    this.view.panY = anchorSy - before.y * z;
+    store.emit('view-change', this.view);
+    this.requestRender();
+  }
+
+  onWheel(e) {
+    if (!store.hasAnyImage()) return;
+    e.preventDefault();
+    const pt = this.getLocalCoords(e);
+    const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+    this.setZoom(this.view.zoom * factor, pt.x, pt.y);
+  }
+
+  updateCursorStyle() {
+    if (this.spaceDown || store.tool === 'pan') {
+      this.canvas.style.cursor = this.interaction?.type === 'pan' ? 'grabbing' : 'grab';
+    } else if (store.tool === 'erase' || store.tool === 'restore') {
+      this.canvas.style.cursor = 'none';
+    } else if (store.tool === 'transform') {
+      this.canvas.style.cursor = 'move';
+    } else {
+      this.canvas.style.cursor = 'crosshair';
+    }
+  }
+
+  // =========================================================================
+  // Pointer & Multi-Touch Handling
+  // =========================================================================
+
+  onPointerDown(e) {
+    if (!store.hasAnyImage()) return;
+    if (e.button === 2) return; // Ignore right click
+
+    const pt = this.getLocalCoords(e);
+    this.canvas.setPointerCapture(e.pointerId);
+    this.pointers.set(e.pointerId, { x: pt.x, y: pt.y, pointerType: e.pointerType });
+
+    // Multi-touch (2 fingers)
+    if (this.pointers.size === 2) {
+      this.cancelActiveInteraction();
+      this.startTwoFingerGesture();
+      return;
+    }
+
+    if (this.pointers.size > 2) return;
+
+    // Middle mouse button or Spacebar or Pan tool -> Viewport Pan
+    if (e.button === 1 || this.spaceDown || store.tool === 'pan') {
+      this.interaction = {
+        type: 'pan',
+        startX: pt.x,
+        startY: pt.y,
+        origPanX: this.view.panX,
+        origPanY: this.view.panY,
+      };
+      this.updateCursorStyle();
+      return;
+    }
+
+    const tool = store.tool;
+    if (tool === 'transform') {
+      this.beginTransformInteraction(pt);
+    } else if (tool === 'layer-crop') {
+      this.beginLayerCropInteraction(pt);
+    } else if (tool === 'canvas-crop') {
+      this.beginCanvasCropInteraction(pt);
+    } else if (tool === 'erase' || tool === 'restore') {
+      this.beginBrushInteraction(pt, e.pointerType);
+    }
+  }
+
+  onPointerMove(e) {
+    const pt = this.getLocalCoords(e);
+
+    if (this.pointers.has(e.pointerId)) {
+      this.pointers.set(e.pointerId, { x: pt.x, y: pt.y, pointerType: e.pointerType });
+    }
+
+    // Track hover brush cursor
+    if ((store.tool === 'erase' || store.tool === 'restore') && this.pointers.size <= 1) {
+      const offsetY = (e.pointerType === 'touch' && store.brush.touchOffsetEnabled)
+        ? store.brush.touchOffsetPx
+        : 0;
+      this.hoverCursor = {
+        sx: pt.x,
+        sy: pt.y - offsetY,
+        touchSx: pt.x,
+        touchSy: pt.y,
+        pointerType: e.pointerType,
+        isDown: Boolean(this.interaction && this.interaction.type === 'brush'),
+      };
+      this.requestRender();
+    } else if (this.hoverCursor) {
+      this.hoverCursor = null;
+      this.requestRender();
+    }
+
+    if (!this.interaction) return;
+
+    if (this.interaction.type === 'pinch-viewport') {
+      this.updateTwoFingerViewport();
+      return;
+    }
+    if (this.interaction.type === 'pinch-layer') {
+      this.updateTwoFingerLayer();
+      return;
+    }
+    if (this.interaction.type === 'pan') {
+      this.view.panX = this.interaction.origPanX + (pt.x - this.interaction.startX);
+      this.view.panY = this.interaction.origPanY + (pt.y - this.interaction.startY);
+      this.requestRender();
+      return;
+    }
+    if (this.interaction.type === 'transform-move') {
+      this.updateTransformMove(pt);
+      return;
+    }
+    if (this.interaction.type === 'transform-scale') {
+      this.updateTransformScale(pt);
+      return;
+    }
+    if (this.interaction.type === 'transform-rotate') {
+      this.updateTransformRotate(pt);
+      return;
+    }
+    if (this.interaction.type === 'layer-crop') {
+      this.updateLayerCrop(pt);
+      return;
+    }
+    if (this.interaction.type === 'canvas-crop') {
+      this.updateCanvasCrop(pt);
+      return;
+    }
+    if (this.interaction.type === 'brush') {
+      this.updateBrushStroke(pt, e.pointerType);
+    }
+  }
+
+  onPointerUp(e) {
+    this.pointers.delete(e.pointerId);
+
+    if (!this.interaction) return;
+
+    if (this.interaction.type === 'pinch-layer') {
+      if (this.pointers.size < 2) {
+        store.pushHistory('pinch-transform');
+        this.interaction = null;
+        this.snapGuides = { x: null, y: null };
+        store.emit('state-light');
+        this.requestRender();
+      }
+      return;
+    }
+
+    if (this.interaction.type === 'pinch-viewport') {
+      if (this.pointers.size < 2) {
+        this.interaction = null;
+      }
+      return;
+    }
+
+    if (this.pointers.size > 0) return;
+
+    const it = this.interaction;
+    this.interaction = null;
+    this.snapGuides = { x: null, y: null };
+
+    if (it.type === 'brush') {
+      const layer = store.layers[it.layerId];
+      const stroke = maskManager.endStroke(layer);
+      if (stroke && stroke.points.length > 0) {
+        store.addStroke(it.layerId, stroke);
+      }
+      if (this.hoverCursor) {
+        this.hoverCursor.isDown = false;
+        if (this.hoverCursor.pointerType === 'touch') {
+          this.hoverCursor = null;
+        }
+      }
+    } else if (
+      (it.type === 'transform-move' || it.type === 'transform-scale' || it.type === 'transform-rotate') &&
+      it.changed
+    ) {
+      store.pushHistory('transform');
+      store.emit('state-light');
+    } else if (it.type === 'layer-crop' && it.changed) {
+      store.pushHistory('layer-crop');
+      store.emit('state-light');
+    } else if (it.type === 'canvas-crop' && it.changed) {
+      store.pushHistory('canvas-crop');
+      store.emit('state-light');
+    }
+
+    this.updateCursorStyle();
+    this.requestRender();
+  }
+
+  cancelActiveInteraction() {
+    if (!this.interaction) return;
+    if (this.interaction.type === 'brush') {
+      // Cancel partial accidental single-finger touch when user puts down 2nd finger to pinch-zoom!
+      const layerId = this.interaction.layerId;
+      maskManager.activeDraw = null;
+      maskManager.markDirty(layerId);
+      this.hoverCursor = null;
+    }
+    this.interaction = null;
+    this.snapGuides = { x: null, y: null };
+    this.requestRender();
+  }
+
+  // ---- Two-Finger Gestures ----
+
+  getTwoPointerMetrics() {
+    const arr = Array.from(this.pointers.values());
+    const p1 = arr[0];
+    const p2 = arr[1];
+    const midX = (p1.x + p2.x) / 2;
+    const midY = (p1.y + p2.y) / 2;
+    const dist = Math.max(1, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+    const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI);
+    return { midX, midY, dist, angle };
+  }
+
+  startTwoFingerGesture() {
+    const m = this.getTwoPointerMetrics();
+    const active = store.getActiveLayer();
+
+    // In transform mode, 2 fingers directly scale, rotate, and move the active unlocked layer!
+    if (store.tool === 'transform' && active && active.img && !active.locked) {
+      this.interaction = {
+        type: 'pinch-layer',
+        layerId: active.id,
+        startDist: m.dist,
+        startAngle: m.angle,
+        startMid: this.screenToCanvas(m.midX, m.midY),
+        origX: active.transform.x,
+        origY: active.transform.y,
+        origScale: active.transform.scale,
+        origRotation: active.transform.rotation,
+      };
+      return;
+    }
+
+    // In all other modes (Erase, Restore, Pan, Crop), 2 fingers pan & zoom the canvas viewport!
+    const anchorCanvas = this.screenToCanvas(m.midX, m.midY);
+    this.interaction = {
+      type: 'pinch-viewport',
+      startDist: m.dist,
+      origZoom: this.view.zoom,
+      anchorCanvas,
+    };
+  }
+
+  updateTwoFingerViewport() {
+    if (this.pointers.size < 2) return;
+    const m = this.getTwoPointerMetrics();
+    const it = this.interaction;
+    const nextZoom = clamp(it.origZoom * (m.dist / it.startDist), 0.05, 8);
+    this.view.zoom = nextZoom;
+    this.view.panX = m.midX - it.anchorCanvas.x * nextZoom;
+    this.view.panY = m.midY - it.anchorCanvas.y * nextZoom;
+    store.emit('view-change', this.view);
+    this.requestRender();
+  }
+
+  updateTwoFingerLayer() {
+    if (this.pointers.size < 2) return;
+    const m = this.getTwoPointerMetrics();
+    const it = this.interaction;
+    const layer = store.layers[it.layerId];
+    if (!layer || layer.locked) return;
+
+    const curMid = this.screenToCanvas(m.midX, m.midY);
+    const scaleRatio = m.dist / it.startDist;
+    const nextScale = clamp(it.origScale * scaleRatio, 0.03, 12);
+    let nextRot = it.origRotation + (m.angle - it.startAngle);
+    while (nextRot > 180) nextRot -= 360;
+    while (nextRot < -180) nextRot += 360;
+
+    layer.transform.scale = nextScale;
+    layer.transform.rotation = nextRot;
+    layer.transform.x = it.origX + (curMid.x - it.startMid.x);
+    layer.transform.y = it.origY + (curMid.y - it.startMid.y);
+
+    store.emit('state-light');
+    this.requestRender();
+  }
+
+  // ---- Transform Mode (Move / Scale Handle / Rotate Handle) ----
+
+  getTransformHandles(layer) {
+    const cornersCanvas = getLayerCornersInCanvas(layer);
+    const cornersScreen = cornersCanvas.map((c) => this.canvasToScreen(c.x, c.y));
+    const topMidScreen = {
+      x: (cornersScreen[0].x + cornersScreen[1].x) / 2,
+      y: (cornersScreen[0].y + cornersScreen[1].y) / 2,
+    };
+    const centerScreen = this.canvasToScreen(layer.transform.x, layer.transform.y);
+    // Outward normal along top edge
+    const edgeDx = cornersScreen[1].x - cornersScreen[0].x;
+    const edgeDy = cornersScreen[1].y - cornersScreen[0].y;
+    const edgeLen = Math.max(1, Math.hypot(edgeDx, edgeDy));
+    // Perpendicular pointing outward from top edge
+    let nx = edgeDy / edgeLen;
+    let ny = -edgeDx / edgeLen;
+    // Verify outward from center
+    if ((topMidScreen.x + nx - centerScreen.x) * (topMidScreen.x - centerScreen.x) +
+        (topMidScreen.y + ny - centerScreen.y) * (topMidScreen.y - centerScreen.y) <
+        Math.hypot(topMidScreen.x - centerScreen.x, topMidScreen.y - centerScreen.y) ** 2) {
+      nx = -nx;
+      ny = -ny;
+    }
+
+    const rotateScreen = {
+      x: topMidScreen.x + nx * ROTATE_HANDLE_OFFSET,
+      y: topMidScreen.y + ny * ROTATE_HANDLE_OFFSET,
+    };
+
+    return { cornersScreen, topMidScreen, rotateScreen, centerScreen };
+  }
+
+  beginTransformInteraction(pt) {
+    if (!store.ensureEditable()) return;
+    const layer = store.getActiveLayer();
+    const handles = this.getTransformHandles(layer);
+
+    // 1. Check Rotate handle
+    if (Math.hypot(pt.x - handles.rotateScreen.x, pt.y - handles.rotateScreen.y) <= HANDLE_HIT_RADIUS) {
+      const startAngle = Math.atan2(pt.y - handles.centerScreen.y, pt.x - handles.centerScreen.x) * (180 / Math.PI);
+      this.interaction = {
+        type: 'transform-rotate',
+        layerId: layer.id,
+        centerScreen: handles.centerScreen,
+        startAngle,
+        origRotation: layer.transform.rotation,
+        changed: false,
+      };
+      return;
+    }
+
+    // 2. Check Corner Scale handles
+    for (let i = 0; i < 4; i++) {
+      const c = handles.cornersScreen[i];
+      if (Math.hypot(pt.x - c.x, pt.y - c.y) <= HANDLE_HIT_RADIUS) {
+        const startDist = Math.max(8, Math.hypot(pt.x - handles.centerScreen.x, pt.y - handles.centerScreen.y));
+        this.interaction = {
+          type: 'transform-scale',
+          layerId: layer.id,
+          centerScreen: handles.centerScreen,
+          startDist,
+          origScale: layer.transform.scale,
+          changed: false,
+        };
+        return;
+      }
+    }
+
+    // 3. Move active layer
+    const startCanvas = this.screenToCanvas(pt.x, pt.y);
+    this.interaction = {
+      type: 'transform-move',
+      layerId: layer.id,
+      startCanvas,
+      origX: layer.transform.x,
+      origY: layer.transform.y,
+      changed: false,
+    };
+  }
+
+  updateTransformMove(pt) {
+    const it = this.interaction;
+    const layer = store.layers[it.layerId];
+    if (!layer || layer.locked) return;
+
+    const curCanvas = this.screenToCanvas(pt.x, pt.y);
+    const rawX = it.origX + (curCanvas.x - it.startCanvas.x);
+    const rawY = it.origY + (curCanvas.y - it.startCanvas.y);
+    layer.transform.x = rawX;
+    layer.transform.y = rawY;
+    it.changed = true;
+
+    if (store.snapEnabled) {
+      const activeBounds = getLayerBoundsInCanvas(layer);
+      const otherId = layer.id === 'layer1' ? 'layer2' : 'layer1';
+      const otherLayer = store.layers[otherId];
+      const otherBounds = (otherLayer && otherLayer.img && otherLayer.visible)
+        ? getLayerBoundsInCanvas(otherLayer)
+        : null;
+      const threshold = 10 / this.view.zoom;
+      const snap = computeSnap(activeBounds, store.canvasCrop, otherBounds, threshold);
+      layer.transform.x += snap.dx;
+      layer.transform.y += snap.dy;
+      this.snapGuides = snap.guides;
+    } else {
+      this.snapGuides = { x: null, y: null };
+    }
+
+    store.emit('state-light');
+    this.requestRender();
+  }
+
+  updateTransformScale(pt) {
+    const it = this.interaction;
+    const layer = store.layers[it.layerId];
+    if (!layer || layer.locked) return;
+
+    const curDist = Math.max(4, Math.hypot(pt.x - it.centerScreen.x, pt.y - it.centerScreen.y));
+    layer.transform.scale = clamp(it.origScale * (curDist / it.startDist), 0.03, 12);
+    it.changed = true;
+    store.emit('state-light');
+    this.requestRender();
+  }
+
+  updateTransformRotate(pt) {
+    const it = this.interaction;
+    const layer = store.layers[it.layerId];
+    if (!layer || layer.locked) return;
+
+    const curAngle = Math.atan2(pt.y - it.centerScreen.y, pt.x - it.centerScreen.x) * (180 / Math.PI);
+    let nextRot = it.origRotation + (curAngle - it.startAngle);
+    while (nextRot > 180) nextRot -= 360;
+    while (nextRot < -180) nextRot += 360;
+
+    // Gentle snap to cardinal angles (0, ±90, ±180) when snapEnabled
+    if (store.snapEnabled) {
+      for (const target of [-180, -90, 0, 90, 180]) {
+        if (Math.abs(nextRot - target) < 3.5) {
+          nextRot = target === 180 ? 180 : target;
+          break;
+        }
+      }
+    }
+
+    layer.transform.rotation = nextRot;
+    it.changed = true;
+    store.emit('state-light');
+    this.requestRender();
+  }
+
+  // ---- Layer Crop Mode (Non-Destructive in Original Image Coordinates) ----
+
+  getRectHandles(rect, toScreenFn) {
+    const { x, y, w, h } = rect;
+    const defs = [
+      { id: 'nw', px: x, py: y },
+      { id: 'n', px: x + w / 2, py: y },
+      { id: 'ne', px: x + w, py: y },
+      { id: 'e', px: x + w, py: y + h / 2 },
+      { id: 'se', px: x + w, py: y + h },
+      { id: 's', px: x + w / 2, py: y + h },
+      { id: 'sw', px: x, py: y + h },
+      { id: 'w', px: x, py: y + h / 2 },
+    ];
+    return defs.map((d) => ({ id: d.id, ...toScreenFn(d.px, d.py) }));
+  }
+
+  beginLayerCropInteraction(pt) {
+    if (!store.ensureEditable()) return;
+    const layer = store.getActiveLayer();
+
+    const handles = this.getRectHandles(layer.crop, (px, py) => {
+      const c = imageToCanvas(layer, px, py);
+      return this.canvasToScreen(c.x, c.y);
+    });
+
+    let mode = null;
+    for (const h of handles) {
+      if (Math.hypot(pt.x - h.x, pt.y - h.y) <= HANDLE_HIT_RADIUS) {
+        mode = h.id;
+        break;
+      }
+    }
+
+    const startCanvas = this.screenToCanvas(pt.x, pt.y);
+    const startImg = canvasToImage(layer, startCanvas.x, startCanvas.y);
+
+    if (!mode) {
+      const { x, y, w, h } = layer.crop;
+      if (startImg.x >= x && startImg.x <= x + w && startImg.y >= y && startImg.y <= y + h) {
+        mode = 'move';
+      } else {
+        return;
+      }
+    }
+
+    this.interaction = {
+      type: 'layer-crop',
+      layerId: layer.id,
+      handle: mode,
+      startImg,
+      origCrop: { ...layer.crop },
+      changed: false,
+    };
+  }
+
+  updateLayerCrop(pt) {
+    const it = this.interaction;
+    const layer = store.layers[it.layerId];
+    if (!layer || layer.locked) return;
+
+    const curCanvas = this.screenToCanvas(pt.x, pt.y);
+    const curImg = canvasToImage(layer, curCanvas.x, curCanvas.y);
+    const dx = curImg.x - it.startImg.x;
+    const dy = curImg.y - it.startImg.y;
+
+    const next = this.computeResizedRect(
+      it.origCrop,
+      it.handle,
+      dx,
+      dy,
+      layer.naturalWidth,
+      layer.naturalHeight,
+      parseRatio(store.layerCropRatio),
+      24
+    );
+
+    store.setLayerCrop(layer.id, next, false);
+    it.changed = true;
+  }
+
+  // ---- Canvas Crop Mode (1:1 Design Space Final Frame Crop) ----
+
+  beginCanvasCropInteraction(pt) {
+    if (!store.canvasWidth || !store.canvasHeight) return;
+    const handles = this.getRectHandles(store.canvasCrop, (x, y) => this.canvasToScreen(x, y));
+
+    let mode = null;
+    for (const h of handles) {
+      if (Math.hypot(pt.x - h.x, pt.y - h.y) <= HANDLE_HIT_RADIUS) {
+        mode = h.id;
+        break;
+      }
+    }
+
+    const startCanvas = this.screenToCanvas(pt.x, pt.y);
+    if (!mode) {
+      const { x, y, w, h } = store.canvasCrop;
+      if (startCanvas.x >= x && startCanvas.x <= x + w && startCanvas.y >= y && startCanvas.y <= y + h) {
+        mode = 'move';
+      } else {
+        return;
+      }
+    }
+
+    this.interaction = {
+      type: 'canvas-crop',
+      handle: mode,
+      startCanvas,
+      origCrop: { ...store.canvasCrop },
+      changed: false,
+    };
+  }
+
+  updateCanvasCrop(pt) {
+    const it = this.interaction;
+    const curCanvas = this.screenToCanvas(pt.x, pt.y);
+    const dx = curCanvas.x - it.startCanvas.x;
+    const dy = curCanvas.y - it.startCanvas.y;
+
+    const next = this.computeResizedRect(
+      it.origCrop,
+      it.handle,
+      dx,
+      dy,
+      store.canvasWidth,
+      store.canvasHeight,
+      parseRatio(store.canvasCropRatio),
+      32
+    );
+
+    store.setCanvasCrop(next, false);
+    it.changed = true;
+  }
+
+  computeResizedRect(orig, handle, dx, dy, maxW, maxH, ratio, minSize) {
+    let { x, y, w, h } = orig;
+
+    if (handle === 'move') {
+      return {
+        x: clamp(x + dx, 0, maxW - w),
+        y: clamp(y + dy, 0, maxH - h),
+        w,
+        h,
+      };
+    }
+
+    let left = x;
+    let top = y;
+    let right = x + w;
+    let bottom = y + h;
+
+    if (handle.includes('w')) left = clamp(orig.x + dx, 0, right - minSize);
+    if (handle.includes('e')) right = clamp(orig.x + orig.w + dx, left + minSize, maxW);
+    if (handle.includes('n')) top = clamp(orig.y + dy, 0, bottom - minSize);
+    if (handle.includes('s')) bottom = clamp(orig.y + orig.h + dy, top + minSize, maxH);
+
+    w = right - left;
+    h = bottom - top;
+
+    if (ratio) {
+      if (handle === 'n' || handle === 's') {
+        const targetW = clamp(h * ratio, minSize, maxW);
+        const cx = orig.x + orig.w / 2;
+        left = clamp(cx - targetW / 2, 0, maxW - targetW);
+        w = targetW;
+        h = w / ratio;
+        if (handle === 'n') top = bottom - h;
+      } else if (handle === 'e' || handle === 'w') {
+        const targetH = clamp(w / ratio, minSize, maxH);
+        const cy = orig.y + orig.h / 2;
+        top = clamp(cy - targetH / 2, 0, maxH - targetH);
+        h = targetH;
+        w = h * ratio;
+        if (handle === 'w') left = right - w;
+      } else {
+        // Corner drag keeping opposite corner anchored
+        const anchorX = handle.includes('w') ? right : left;
+        const anchorY = handle.includes('n') ? bottom : top;
+        const availW = handle.includes('w') ? anchorX : maxW - anchorX;
+        const availH = handle.includes('n') ? anchorY : maxH - anchorY;
+
+        let newW = w;
+        let newH = newW / ratio;
+        if (newH > h) {
+          newH = h;
+          newW = newH * ratio;
+        }
+        if (newW > availW) {
+          newW = availW;
+          newH = newW / ratio;
+        }
+        if (newH > availH) {
+          newH = availH;
+          newW = newH * ratio;
+        }
+        newW = Math.max(minSize, newW);
+        newH = Math.max(minSize / ratio, newH);
+
+        left = handle.includes('w') ? anchorX - newW : anchorX;
+        top = handle.includes('n') ? anchorY - newH : anchorY;
+        w = newW;
+        h = newH;
+      }
+    }
+
+    return {
+      x: clamp(left, 0, maxW - minSize),
+      y: clamp(top, 0, maxH - minSize),
+      w: clamp(w, minSize, maxW),
+      h: clamp(h, minSize, maxH),
+    };
+  }
+
+  // ---- Erase & Restore Brush Mode ----
+
+  getBrushPointInImage(layer, pt, pointerType) {
+    const offsetY = (pointerType === 'touch' && store.brush.touchOffsetEnabled)
+      ? store.brush.touchOffsetPx
+      : 0;
+    const canvasPt = this.screenToCanvas(pt.x, pt.y - offsetY);
+    return {
+      imgPt: canvasToImage(layer, canvasPt.x, canvasPt.y),
+      sx: pt.x,
+      sy: pt.y - offsetY,
+    };
+  }
+
+  beginBrushInteraction(pt, pointerType) {
+    if (!store.ensureEditable()) return;
+    const layer = store.getActiveLayer();
+    if (!layer.visible) {
+      store.emit('toast', { type: 'warn', message: 'الطبقة النشطة مخفية حالياً — أظهرها للمسح عليها' });
+      return;
+    }
+
+    const { imgPt, sx, sy } = this.getBrushPointInImage(layer, pt, pointerType);
+    const mode = store.tool === 'restore' ? 'restore' : 'erase';
+    maskManager.beginStroke(
+      layer,
+      mode,
+      store.brush.size,
+      store.brush.hardness,
+      store.brush.opacity,
+      imgPt
+    );
+
+    this.interaction = {
+      type: 'brush',
+      layerId: layer.id,
+      mode,
+    };
+
+    this.hoverCursor = {
+      sx,
+      sy,
+      touchSx: pt.x,
+      touchSy: pt.y,
+      pointerType,
+      isDown: true,
+    };
+    this.requestRender();
+  }
+
+  updateBrushStroke(pt, pointerType) {
+    const it = this.interaction;
+    const layer = store.layers[it.layerId];
+    if (!layer || layer.locked) return;
+
+    const { imgPt } = this.getBrushPointInImage(layer, pt, pointerType);
+    maskManager.appendPoint(layer, imgPt);
+    this.requestRender();
+  }
+
+  // =========================================================================
+  // Rendering Pipeline
+  // =========================================================================
+
+  requestRender() {
+    this.needsRender = true;
+    if (!this.rafId) {
+      this.rafId = requestAnimationFrame(() => {
+        this.rafId = null;
+        if (this.needsRender) {
+          this.needsRender = false;
+          this.render();
+        }
+      });
+    }
+  }
+
+  render() {
+    const ctx = this.ctx;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, this.viewW, this.viewH);
+
+    if (!store.hasAnyImage() || !store.canvasWidth || !store.canvasHeight) return;
+
+    const isCanvasCropMode = store.tool === 'canvas-crop';
+    const artboard = isCanvasCropMode
+      ? { x: 0, y: 0, w: store.canvasWidth, h: store.canvasHeight }
+      : store.canvasCrop;
+
+    // 1. Draw artboard shadow & transparency checkerboard
+    const abTopLeft = this.canvasToScreen(artboard.x, artboard.y);
+    const abW = artboard.w * this.view.zoom;
+    const abH = artboard.h * this.view.zoom;
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.55)';
+    ctx.shadowBlur = 28;
+    ctx.shadowOffsetY = 8;
+    ctx.fillStyle = '#181b20';
+    ctx.fillRect(abTopLeft.x, abTopLeft.y, abW, abH);
+    ctx.restore();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(abTopLeft.x, abTopLeft.y, abW, abH);
+    ctx.clip();
+
+    // Checkerboard pattern in screen space so squares stay crisp at any zoom
+    if (this.checkerPattern) {
+      ctx.fillStyle = this.checkerPattern;
+      ctx.fillRect(abTopLeft.x, abTopLeft.y, abW, abH);
+    }
+
+    // 2. Transform into Design Space and render layers in z-order
+    ctx.save();
+    ctx.translate(this.view.panX, this.view.panY);
+    ctx.scale(this.view.zoom, this.view.zoom);
+
+    for (const layerId of store.layerOrder) {
+      const layer = store.layers[layerId];
+      if (!layer.img || !layer.visible || layer.opacity <= 0) continue;
+
+      const isActiveLayerCrop = store.tool === 'layer-crop' && store.activeLayerId === layerId;
+      this.drawLayer(ctx, layer, isActiveLayerCrop);
+    }
+
+    ctx.restore();
+    ctx.restore(); // end artboard clip
+
+    // Subtle crisp border around artboard
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(abTopLeft.x + 0.5, abTopLeft.y + 0.5, abW - 1, abH - 1);
+    ctx.restore();
+
+    // 3. Mode-specific interactive overlays
+    if (store.tool === 'transform') {
+      this.drawTransformOverlay(ctx);
+      this.drawSnapGuides(ctx, artboard);
+    } else if (store.tool === 'layer-crop') {
+      this.drawLayerCropOverlay(ctx);
+    } else if (store.tool === 'canvas-crop') {
+      this.drawCanvasCropOverlay(ctx);
+    } else if (store.tool === 'erase' || store.tool === 'restore') {
+      this.drawBrushCursorOverlay(ctx);
+    }
+  }
+
+  drawLayer(ctx, layer, showFullDimmedForCrop = false) {
+    const { crop, transform, opacity, img } = layer;
+    const masked = maskManager.getMaskedLayerBuffer(layer, store.compareMode);
+    const source = masked ? masked.canvas : img;
+    const sxMul = masked ? masked.scaleX : 1;
+    const syMul = masked ? masked.scaleY : 1;
+
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    ctx.translate(transform.x, transform.y);
+    ctx.rotate((transform.rotation * Math.PI) / 180);
+    ctx.scale(
+      (transform.flipX ? -1 : 1) * transform.scale,
+      (transform.flipY ? -1 : 1) * transform.scale
+    );
+
+    const cropCx = crop.x + crop.w / 2;
+    const cropCy = crop.y + crop.h / 2;
+
+    if (showFullDimmedForCrop) {
+      // Show full uncropped pixels dimly underneath to highlight non-destructive crop!
+      ctx.save();
+      ctx.globalAlpha = opacity * 0.28;
+      ctx.drawImage(
+        source,
+        0,
+        0,
+        source.width,
+        source.height,
+        -cropCx,
+        -cropCy,
+        layer.naturalWidth,
+        layer.naturalHeight
+      );
+      ctx.restore();
+    }
+
+    // Draw exact cropped region centered at (0,0)
+    ctx.drawImage(
+      source,
+      crop.x * sxMul,
+      crop.y * syMul,
+      crop.w * sxMul,
+      crop.h * syMul,
+      -crop.w / 2,
+      -crop.h / 2,
+      crop.w,
+      crop.h
+    );
+
+    ctx.restore();
+  }
+
+  drawTransformOverlay(ctx) {
+    const layer = store.getActiveLayer();
+    if (!layer || !layer.img || !layer.visible) return;
+
+    const { cornersScreen, topMidScreen, rotateScreen } = this.getTransformHandles(layer);
+    const locked = layer.locked;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cornersScreen[0].x, cornersScreen[0].y);
+    for (let i = 1; i < 4; i++) ctx.lineTo(cornersScreen[i].x, cornersScreen[i].y);
+    ctx.closePath();
+
+    ctx.strokeStyle = locked ? '#ef5b5b' : '#e5a93b';
+    ctx.lineWidth = 1.6;
+    if (locked) ctx.setLineDash([6, 5]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    if (!locked) {
+      // Rotation stem & handle
+      ctx.beginPath();
+      ctx.moveTo(topMidScreen.x, topMidScreen.y);
+      ctx.lineTo(rotateScreen.x, rotateScreen.y);
+      ctx.strokeStyle = '#e5a93b';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(rotateScreen.x, rotateScreen.y, 7.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#171a1f';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#e5a93b';
+      ctx.stroke();
+
+      // Corner scale handles
+      for (const c of cornersScreen) {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#e5a93b';
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  drawSnapGuides(ctx, artboard) {
+    const { x, y } = this.snapGuides;
+    if (x === null && y === null) return;
+
+    const tl = this.canvasToScreen(artboard.x, artboard.y);
+    const br = this.canvasToScreen(artboard.x + artboard.w, artboard.y + artboard.h);
+
+    ctx.save();
+    ctx.strokeStyle = '#e5a93b';
+    ctx.lineWidth = 1.25;
+    ctx.setLineDash([5, 4]);
+
+    if (x !== null) {
+      const sx = this.canvasToScreen(x, 0).x;
+      ctx.beginPath();
+      ctx.moveTo(sx, Math.min(0, tl.y));
+      ctx.lineTo(sx, Math.max(this.viewH, br.y));
+      ctx.stroke();
+    }
+    if (y !== null) {
+      const sy = this.canvasToScreen(0, y).y;
+      ctx.beginPath();
+      ctx.moveTo(Math.min(0, tl.x), sy);
+      ctx.lineTo(Math.max(this.viewW, br.x), sy);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  drawLayerCropOverlay(ctx) {
+    const layer = store.getActiveLayer();
+    if (!layer || !layer.img) return;
+
+    const toScreen = (px, py) => {
+      const c = imageToCanvas(layer, px, py);
+      return this.canvasToScreen(c.x, c.y);
+    };
+
+    const { x, y, w, h } = layer.crop;
+    const tl = toScreen(x, y);
+    const tr = toScreen(x + w, y);
+    const br = toScreen(x + w, y + h);
+    const bl = toScreen(x, y + h);
+
+    ctx.save();
+    // Rule of thirds lines inside crop
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 1;
+    for (const f of [1 / 3, 2 / 3]) {
+      const p1 = toScreen(x + w * f, y);
+      const p2 = toScreen(x + w * f, y + h);
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+
+      const p3 = toScreen(x, y + h * f);
+      const p4 = toScreen(x + w, y + h * f);
+      ctx.beginPath();
+      ctx.moveTo(p3.x, p3.y);
+      ctx.lineTo(p4.x, p4.y);
+      ctx.stroke();
+    }
+
+    // Crop outline
+    ctx.beginPath();
+    ctx.moveTo(tl.x, tl.y);
+    ctx.lineTo(tr.x, tr.y);
+    ctx.lineTo(br.x, br.y);
+    ctx.lineTo(bl.x, bl.y);
+    ctx.closePath();
+    ctx.strokeStyle = layer.locked ? '#ef5b5b' : '#e5a93b';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 8 Drag handles
+    if (!layer.locked) {
+      const handles = this.getRectHandles(layer.crop, toScreen);
+      for (const hPt of handles) {
+        ctx.beginPath();
+        ctx.arc(hPt.x, hPt.y, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#e5a93b';
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  drawCanvasCropOverlay(ctx) {
+    const { x, y, w, h } = store.canvasCrop;
+    const fullTL = this.canvasToScreen(0, 0);
+    const fullBR = this.canvasToScreen(store.canvasWidth, store.canvasHeight);
+    const cTL = this.canvasToScreen(x, y);
+    const cW = w * this.view.zoom;
+    const cH = h * this.view.zoom;
+
+    ctx.save();
+    // Darken cropped-out area of the full canvas
+    ctx.fillStyle = 'rgba(8, 10, 14, 0.68)';
+    ctx.beginPath();
+    ctx.rect(fullTL.x, fullTL.y, fullBR.x - fullTL.x, fullBR.y - fullTL.y);
+    ctx.rect(cTL.x, cTL.y, cW, cH);
+    ctx.fill('evenodd');
+
+    // Rule of thirds
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 1;
+    for (const f of [1 / 3, 2 / 3]) {
+      ctx.beginPath();
+      ctx.moveTo(cTL.x + cW * f, cTL.y);
+      ctx.lineTo(cTL.x + cW * f, cTL.y + cH);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cTL.x, cTL.y + cH * f);
+      ctx.lineTo(cTL.x + cW, cTL.y + cH * f);
+      ctx.stroke();
+    }
+
+    // Crisp crop border
+    ctx.strokeStyle = '#2ec27e';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(cTL.x, cTL.y, cW, cH);
+
+    // 8 handles
+    const handles = this.getRectHandles(store.canvasCrop, (cx, cy) => this.canvasToScreen(cx, cy));
+    for (const hPt of handles) {
+      ctx.beginPath();
+      ctx.arc(hPt.x, hPt.y, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#2ec27e';
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  drawBrushCursorOverlay(ctx) {
+    if (!this.hoverCursor) return;
+    const layer = store.getActiveLayer();
+    if (!layer || !layer.img) return;
+
+    const { sx, sy, touchSx, touchSy, pointerType } = this.hoverCursor;
+    const radiusScreen = Math.max(
+      2,
+      (store.brush.size / 2) * layer.transform.scale * this.view.zoom
+    );
+    const innerR = radiusScreen * store.brush.hardness;
+    const isRestore = store.tool === 'restore';
+    const ringColor = layer.locked ? '#ef5b5b' : isRestore ? '#2ec27e' : '#ff6b6b';
+
+    ctx.save();
+    // Touch offset tether indicator (mobile precision aid)
+    if (pointerType === 'touch' && store.brush.touchOffsetEnabled) {
+      ctx.beginPath();
+      ctx.moveTo(touchSx, touchSy);
+      ctx.lineTo(sx, sy);
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.lineWidth = 1.25;
+      ctx.setLineDash([3, 3]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      ctx.arc(touchSx, touchSy, 5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.fill();
+    }
+
+    // Outer dark halo for high contrast on bright images
+    ctx.beginPath();
+    ctx.arc(sx, sy, radiusScreen, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(0,0,0,0.7)';
+    ctx.lineWidth = 2.8;
+    ctx.stroke();
+
+    // Colored brush outer edge
+    ctx.beginPath();
+    ctx.arc(sx, sy, radiusScreen, 0, Math.PI * 2);
+    ctx.strokeStyle = ringColor;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Inner hardness indicator ring
+    if (innerR > 2 && innerR < radiusScreen - 2) {
+      ctx.beginPath();
+      ctx.arc(sx, sy, innerR, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Tiny center crosshair dot
+    ctx.beginPath();
+    ctx.arc(sx, sy, 1.8, 0, Math.PI * 2);
+    ctx.fillStyle = ringColor;
+    ctx.fill();
+
+    ctx.restore();
+  }
+}
+
+
+// ===== js/export-engine.js =====
+/**
+ * Damj Studio — Lossless Full-Resolution Export Engine
+ *
+ * Guarantees:
+ * - Zero downscaling: exports strictly at 1:1 original resolution (canvasCrop.w × canvasCrop.h).
+ * - Uses OffscreenCanvas (with HTMLCanvasElement fallback) and convertToBlob / canvas.toBlob ONLY.
+ * - Strictly NEVER calls toDataURL.
+ * - Replays erase/restore brush stroke history at full 1:1 original image dimensions.
+ * - Detects browser canvas dimension & memory limits and warns explicitly instead of downscaling.
+ */
+function getExportDimensions() {
+  if (!store.hasAnyImage() || !store.canvasWidth || !store.canvasHeight) {
+    return { width: 0, height: 0, megapixels: 0 };
+  }
+  const width = Math.max(1, Math.round(store.canvasCrop.w));
+  const height = Math.max(1, Math.round(store.canvasCrop.h));
+  const megapixels = (width * height) / 1_000_000;
+  return { width, height, megapixels };
+}
+function checkExportMemoryLimits(width, height) {
+  const limits = detectCanvasLimits();
+  const area = width * height;
+  const maxLayerSide = Math.max(
+    store.layers.layer1.naturalWidth || 0,
+    store.layers.layer1.naturalHeight || 0,
+    store.layers.layer2.naturalWidth || 0,
+    store.layers.layer2.naturalHeight || 0
+  );
+
+  if (width > limits.maxDimension || height > limits.maxDimension) {
+    return {
+      ok: false,
+      reason: `الأبعاد النهائية (${width} × ${height} بكسل) تتجاوز الحد الأقصى للبعد الواحد في متصفح هذا الجهاز (${limits.maxDimension} بكسل). لن يتم تصغير الصورة تلقائياً حفاظاً على الدقة الأصلية — يمكنك استخدام أداة «قص الإطار» أو التصدير من متصفح سطح مكتب بذاكرة أعلى.`,
+    };
+  }
+
+  if (area > limits.maxArea) {
+    const mp = (area / 1_000_000).toFixed(1);
+    const maxMp = (limits.maxArea / 1_000_000).toFixed(1);
+    return {
+      ok: false,
+      reason: `المساحة الكلية للتصميم (${mp} ميجابكسل، ${width} × ${height} بكسل) تتجاوز حد الذاكرة المتاح للرسم في متصفح هذا الجهاز (~${maxMp} ميجابكسل). لن نقوم بضغط أو تصغير الصورة تلقائياً.`,
+    };
+  }
+
+  if (maxLayerSide > limits.maxDimension) {
+    return {
+      ok: true,
+      warning: `إحدى الصور المرفوعة ذات بُعد كبير جداً (${maxLayerSide} بكسل)؛ قد يستغرق التصدير بدقة 1:1 بضع ثوانٍ على هذا الجهاز.`,
+    };
+  }
+
+  return { ok: true, warning: null };
+}
+
+function createExportCanvas(width, height) {
+  if (typeof OffscreenCanvas !== 'undefined') {
+    try {
+      const off = new OffscreenCanvas(width, height);
+      const ctx = off.getContext('2d');
+      if (ctx) return { canvas: off, ctx, isOffscreen: true };
+    } catch {
+      // Fallback to standard HTMLCanvasElement
+    }
+  }
+  const el = document.createElement('canvas');
+  el.width = width;
+  el.height = height;
+  const ctx = el.getContext('2d');
+  return { canvas: el, ctx, isOffscreen: false };
+}
+
+/**
+ * Probe-test whether the browser actually allocated backing memory for this full-res canvas.
+ * Browsers silently allocate 0-byte backing stores when memory is exhausted!
+ */
+function verifyCanvasAllocation(ctx, width, height) {
+  try {
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = 'rgba(123, 45, 67, 1)';
+    ctx.fillRect(0, 0, 1, 1);
+    const probe = ctx.getImageData(0, 0, 1, 1).data;
+    ctx.clearRect(0, 0, 1, 1);
+    return probe[0] > 0 && probe[3] > 0 && width > 0 && height > 0;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Compose a single layer at 1:1 full original image resolution with its full-res replayed stroke mask.
+ */
+function prepareFullResLayerSource(layer) {
+  if (!layer.strokes || layer.strokes.length === 0) {
+    return { source: layer.img, cleanup: () => {} };
+  }
+
+  const maskCanvas = renderFullResLayerMask(layer);
+  if (!maskCanvas) {
+    return { source: layer.img, cleanup: () => {} };
+  }
+
+  const comp = document.createElement('canvas');
+  comp.width = layer.naturalWidth;
+  comp.height = layer.naturalHeight;
+  const cctx = comp.getContext('2d');
+
+  if (!verifyCanvasAllocation(cctx, comp.width, comp.height)) {
+    maskCanvas.width = 1;
+    maskCanvas.height = 1;
+    comp.width = 1;
+    comp.height = 1;
+    throw new Error(
+      `فشل حجز ذاكرة كافية في المتصفح لمعالجة قناع المسح بدقة الطبقة الكاملة (${layer.naturalWidth} × ${layer.naturalHeight} بكسل). لم يتم تقليل الدقة تلقائياً.`
+    );
+  }
+
+  cctx.imageSmoothingEnabled = true;
+  cctx.imageSmoothingQuality = 'high';
+  cctx.drawImage(layer.img, 0, 0, layer.naturalWidth, layer.naturalHeight);
+  cctx.globalCompositeOperation = 'destination-in';
+  cctx.drawImage(maskCanvas, 0, 0);
+  cctx.globalCompositeOperation = 'source-over';
+
+  // Free mask immediately
+  maskCanvas.width = 1;
+  maskCanvas.height = 1;
+
+  return {
+    source: comp,
+    cleanup: () => {
+      comp.width = 1;
+      comp.height = 1;
+    },
+  };
+}
+
+/**
+ * Export full-resolution lossless Blob via OffscreenCanvas.convertToBlob or canvas.toBlob
+ */
+async function exportFullResolution({
+  mimeType = 'image/png',
+  jpgBackground = '#ffffff',
+} = {}) {
+  const { width, height } = getExportDimensions();
+  if (!width || !height) {
+    throw new Error('لا توجد صور جاهزة للتصدير.');
+  }
+
+  const limitCheck = checkExportMemoryLimits(width, height);
+  if (!limitCheck.ok) {
+    throw new Error(limitCheck.reason);
+  }
+
+  const { canvas, ctx, isOffscreen } = createExportCanvas(width, height);
+  if (!ctx || !verifyCanvasAllocation(ctx, width, height)) {
+    throw new Error(
+      `تعذّر إنشاء لوحة التصدير بالدقة الكاملة (${width} × ${height} بكسل) بسبب قيود ذاكرة المتصفح. تم إيقاف العملية بدلاً من تقليل أبعاد الصورة.`
+    );
+  }
+
+  // Fill background ONLY for opaque JPEG; preserve full alpha transparency for PNG & WebP!
+  if (mimeType === 'image/jpeg') {
+    ctx.fillStyle = jpgBackground || '#ffffff';
+    ctx.fillRect(0, 0, width, height);
+  } else {
+    ctx.clearRect(0, 0, width, height);
+  }
+
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+
+  const cropOffsetX = store.canvasCrop.x;
+  const cropOffsetY = store.canvasCrop.y;
+
+  // Render visible layers in exact z-order at full 1:1 original resolution
+  for (const layerId of store.layerOrder) {
+    const layer = store.layers[layerId];
+    if (!layer.img || !layer.visible || layer.opacity <= 0) continue;
+
+    const { source, cleanup } = prepareFullResLayerSource(layer);
+    try {
+      const { crop, transform, opacity } = layer;
+      ctx.save();
+      ctx.globalAlpha = opacity;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      ctx.translate(transform.x - cropOffsetX, transform.y - cropOffsetY);
+      ctx.rotate((transform.rotation * Math.PI) / 180);
+      ctx.scale(
+        (transform.flipX ? -1 : 1) * transform.scale,
+        (transform.flipY ? -1 : 1) * transform.scale
+      );
+
+      ctx.drawImage(
+        source,
+        crop.x,
+        crop.y,
+        crop.w,
+        crop.h,
+        -crop.w / 2,
+        -crop.h / 2,
+        crop.w,
+        crop.h
+      );
+      ctx.restore();
+    } finally {
+      cleanup();
+    }
+  }
+
+  // Quality 1.0 for JPEG / WebP; PNG is strictly lossless uncompressed/deflate
+  const quality = mimeType === 'image/png' ? undefined : 1.0;
+
+  let blob;
+  if (isOffscreen && typeof canvas.convertToBlob === 'function') {
+    blob = await canvas.convertToBlob(quality !== undefined ? { type: mimeType, quality } : { type: mimeType });
+  } else {
+    blob = await new Promise((resolve, reject) => {
+      canvas.toBlob(
+        (result) => {
+          if (result) resolve(result);
+          else reject(new Error('فشل المتصفح في توليد ملف الصورة بالدقة الكاملة بسبب قيود الذاكرة.'));
+        },
+        mimeType,
+        quality
+      );
+    });
+  }
+
+  // Release export backing store
+  if (!isOffscreen) {
+    canvas.width = 1;
+    canvas.height = 1;
+  }
+
+  if (!blob || blob.size === 0) {
+    throw new Error('لم يتمكن المتصفح من إنتاج الملف بهذه الأبعاد.');
+  }
+
+  const extMap = {
+    'image/png': 'png',
+    'image/webp': 'webp',
+    'image/jpeg': 'jpg',
+  };
+  const actualMime = blob.type || mimeType;
+  const ext = extMap[actualMime] || extMap[mimeType] || 'png';
+  const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+  const fileName = `damj-studio-${width}x${height}-${timestamp}.${ext}`;
+
+  // Download strictly via URL.createObjectURL (zero toDataURL)
+  const downloadUrl = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = downloadUrl;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  // Clean up object URL safely after download begins
+  setTimeout(() => URL.revokeObjectURL(downloadUrl), 60_000);
+
+  return {
+    blob,
+    width,
+    height,
+    size: blob.size,
+    fileName,
+    actualMime,
+    requestedMime: mimeType,
+  };
+}
+
+
+// ===== js/ui.js =====
+/**
+ * Damj Studio — UI Controller, Layers Panel, Tool Controls, Export Dialog & Shortcuts
+ */
+
+
+
+
+const TOOL_TITLES = {
+  transform: 'تحريك وتحويل الطبقة',
+  'layer-crop': 'قص الطبقة (غير متلف)',
+  erase: 'أداة المسح والاستعادة',
+  restore: 'أداة المسح والاستعادة',
+  pan: 'تحريك وتكبير اللوحة',
+  'canvas-crop': 'قص الإطار النهائي (1:1)',
+};
+
+const TOOL_LABELS = {
+  transform: 'تحريك وتحويل',
+  'layer-crop': 'قص الطبقة',
+  erase: 'مسح (Erase)',
+  restore: 'استعادة (Restore)',
+  pan: 'تحريك اللوحة',
+  'canvas-crop': 'قص الإطار النهائي',
+};
+function initUI(canvasEngine) {
+  const $ = (id) => document.getElementById(id);
+
+  // Core DOM refs
+  const inputLayer1 = $('input-layer1');
+  const inputLayer2 = $('input-layer2');
+  const emptyState = $('empty-state');
+  const stageHudTop = $('stage-hud-top');
+  const stageZoomBar = $('stage-zoom-bar');
+  const hudCanvasRes = $('hud-canvas-res');
+  const hudActiveInfo = $('hud-active-info');
+  const hudCompareBadge = $('hud-compare-badge');
+  const missingLayerBanner = $('missing-layer-banner');
+  const missingLayerText = $('missing-layer-text');
+  const btnAddMissingLayer = $('btn-add-missing-layer');
+  const toastContainer = $('toast-container');
+
+  // Topbar controls
+  const btnUndo = $('btn-undo');
+  const btnRedo = $('btn-redo');
+  const btnCompare = $('btn-compare');
+  const btnSnap = $('btn-snap');
+  const btnOpenExport = $('btn-open-export');
+
+  // Zoom controls
+  const btnZoomOut = $('btn-zoom-out');
+  const btnZoomIn = $('btn-zoom-in');
+  const btnZoomFit = $('btn-zoom-fit');
+  const btnZoom100 = $('btn-zoom-100');
+
+  // Inspector & Mobile sheet
+  const inspectorPanel = $('inspector-panel');
+  const btnMobileInspector = $('btn-mobile-inspector');
+  const btnCloseInspector = $('btn-close-inspector');
+  const sheetTabs = document.querySelectorAll('.sheet-tab');
+  const panelTabSections = document.querySelectorAll('[data-panel-tab]');
+
+  // Layers section
+  const layersList = $('layers-list');
+  const btnSwapLayers = $('btn-swap-layers');
+  const baseResRow = $('base-res-row');
+  const selectBaseRes = $('select-base-res');
+
+  // Tool panes
+  const toolButtons = document.querySelectorAll('.tool-btn[data-tool]');
+  const toolPanelTitle = $('tool-panel-title');
+  const toolLockPill = $('tool-lock-pill');
+  const paneTransform = $('pane-transform');
+  const paneLayerCrop = $('pane-layer-crop');
+  const paneBrush = $('pane-brush');
+  const panePan = $('pane-pan');
+  const paneCanvasCrop = $('pane-canvas-crop');
+
+  // Transform controls
+  const rangeScale = $('range-scale');
+  const valScale = $('val-scale');
+  const rangeRotation = $('range-rotation');
+  const valRotation = $('val-rotation');
+
+  // Layer crop controls
+  const valLayerCropDims = $('val-layer-crop-dims');
+  const layerCropRatios = $('layer-crop-ratios');
+
+  // Brush controls
+  const brushTipCanvas = $('brush-tip-preview');
+  const brushTipCtx = brushTipCanvas.getContext('2d');
+  const valStrokeCount = $('val-stroke-count');
+  const rangeBrushSize = $('range-brush-size');
+  const valBrushSize = $('val-brush-size');
+  const rangeBrushHardness = $('range-brush-hardness');
+  const valBrushHardness = $('val-brush-hardness');
+  const rangeBrushOpacity = $('range-brush-opacity');
+  const valBrushOpacity = $('val-brush-opacity');
+  const chkTouchOffset = $('chk-touch-offset');
+  const groupTouchOffsetPx = $('group-touch-offset-px');
+  const rangeTouchOffset = $('range-touch-offset');
+  const valTouchOffset = $('val-touch-offset');
+  const btnBrushErase = $('btn-brush-erase');
+  const btnBrushRestore = $('btn-brush-restore');
+  const btnCompareBrush = $('btn-compare-brush');
+  const btnResetErase = $('btn-reset-erase');
+
+  // Pan controls
+  const rangeViewZoom = $('range-view-zoom');
+  const valViewZoom = $('val-view-zoom');
+
+  // Canvas crop controls
+  const valCanvasCropDims = $('val-canvas-crop-dims');
+  const canvasCropRatios = $('canvas-crop-ratios');
+
+  // Export modal
+  const exportModal = $('export-modal');
+  const exportDimsText = $('export-dims-text');
+  const exportMpText = $('export-mp-text');
+  const exportLimitWarning = $('export-limit-warning');
+  const exportLimitWarningMsg = $('export-limit-warning-msg');
+  const exportFormatRadios = document.querySelectorAll('input[name="export-format"]');
+  const exportJpgBgGroup = $('export-jpg-bg-group');
+  const exportJpgBg = $('export-jpg-bg');
+  const exportResultBox = $('export-result-box');
+  const exportResultDims = $('export-result-dims');
+  const exportResultSize = $('export-result-size');
+  const btnRunExport = $('btn-run-export');
+  const exportBtnLabel = $('export-btn-label');
+
+  // =========================================================================
+  // Toast Notifications
+  // =========================================================================
+
+  let lastToastMsg = '';
+  let lastToastTime = 0;
+
+  function showToast(message, type = 'info') {
+    const now = Date.now();
+    if (message === lastToastMsg && now - lastToastTime < 1400) return;
+    lastToastMsg = message;
+    lastToastTime = now;
+
+    const el = document.createElement('div');
+    el.className = `toast toast--${type}`;
+    el.textContent = message;
+    toastContainer.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.25s ease';
+      setTimeout(() => el.remove(), 260);
+    }, 2600);
+  }
+
+  // =========================================================================
+  // Zero-Downscale File Upload (Click & Drag-Drop)
+  // =========================================================================
+
+  async function handleFileSelect(layerId, file) {
+    if (!file) return;
+    try {
+      await store.loadLayerImage(layerId, file);
+      const l = store.layers[layerId];
+      showToast(
+        `تم تحميل ${l.name} بدقتها الأصلية (${l.naturalWidth} × ${l.naturalHeight})`,
+        'success'
+      );
+    } catch (err) {
+      showToast(err.message || 'تعذر تحميل الصورة', 'error');
+    }
+  }
+
+  inputLayer1.addEventListener('change', (e) => {
+    handleFileSelect('layer1', e.target.files?.[0]);
+    inputLayer1.value = '';
+  });
+
+  inputLayer2.addEventListener('change', (e) => {
+    handleFileSelect('layer2', e.target.files?.[0]);
+    inputLayer2.value = '';
+  });
+
+  function wireDropzone(el, layerId) {
+    el.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      el.classList.add('is-dragover');
+    });
+    el.addEventListener('dragleave', () => el.classList.remove('is-dragover'));
+    el.addEventListener('drop', (e) => {
+      e.preventDefault();
+      el.classList.remove('is-dragover');
+      const file = e.dataTransfer?.files?.[0];
+      if (file) handleFileSelect(layerId, file);
+    });
+  }
+
+  wireDropzone($('dropzone-layer1'), 'layer1');
+  wireDropzone($('dropzone-layer2'), 'layer2');
+
+  btnAddMissingLayer.addEventListener('click', () => {
+    if (!store.layers.layer1.img) inputLayer1.click();
+    else inputLayer2.click();
+  });
+
+  // =========================================================================
+  // Mobile Inspector Drawer & Tabs
+  // =========================================================================
+
+  function setMobileTab(tabName) {
+    sheetTabs.forEach((t) => {
+      const active = t.dataset.tab === tabName;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    panelTabSections.forEach((sec) => {
+      sec.classList.toggle('is-tab-visible', sec.dataset.panelTab === tabName);
+    });
+  }
+  setMobileTab('layers');
+
+  sheetTabs.forEach((tab) => {
+    tab.addEventListener('click', () => setMobileTab(tab.dataset.tab));
+  });
+
+  btnMobileInspector.addEventListener('click', () => {
+    const opening = !inspectorPanel.classList.contains('is-open');
+    inspectorPanel.classList.toggle('is-open', opening);
+    if (opening) setMobileTab('layers');
+  });
+
+  btnCloseInspector.addEventListener('click', () => {
+    inspectorPanel.classList.remove('is-open');
+  });
+
+  // =========================================================================
+  // Tool Rail & Topbar Controls
+  // =========================================================================
+
+  toolButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextTool = btn.dataset.tool;
+      store.setTool(nextTool);
+      canvasEngine.updateCursorStyle();
+      if (nextTool === 'canvas-crop') {
+        canvasEngine.fitToViewport();
+      }
+      // On mobile, tapping the already-active tool opens its settings tab for quick access
+      if (window.innerWidth <= 900 && (nextTool === 'erase' || nextTool === 'restore' || nextTool === 'layer-crop' || nextTool === 'canvas-crop')) {
+        setMobileTab('tool');
+        inspectorPanel.classList.add('is-open');
+      }
+    });
+  });
+
+  btnUndo.addEventListener('click', () => store.undo());
+  btnRedo.addEventListener('click', () => store.redo());
+  btnSnap.addEventListener('click', () => {
+    store.toggleSnap();
+    showToast(store.snapEnabled ? 'تم تفعيل المغناطيسية للمحاذاة' : 'تم إلغاء المغناطيسية', 'info');
+  });
+
+  // Press-and-hold Compare (Before / After)
+  function wireCompareHold(el) {
+    const startHold = (e) => {
+      e.preventDefault();
+      el.classList.add('is-holding');
+      store.setCompareMode(true);
+    };
+    const endHold = () => {
+      el.classList.remove('is-holding');
+      store.setCompareMode(false);
+    };
+    el.addEventListener('pointerdown', startHold);
+    window.addEventListener('pointerup', endHold);
+    window.addEventListener('pointercancel', endHold);
+    el.addEventListener('pointerleave', () => {
+      if (store.compareMode) endHold();
+    });
+  }
+  wireCompareHold(btnCompare);
+  wireCompareHold(btnCompareBrush);
+
+  // Zoom Controls
+  btnZoomIn.addEventListener('click', () => canvasEngine.setZoom(canvasEngine.view.zoom * 1.25));
+  btnZoomOut.addEventListener('click', () => canvasEngine.setZoom(canvasEngine.view.zoom / 1.25));
+  btnZoomFit.addEventListener('click', () => canvasEngine.fitToViewport());
+  btnZoom100.addEventListener('click', () => canvasEngine.setZoom(1));
+
+  // =========================================================================
+  // Layers Panel Rendering (Zero toDataURL — uses direct <canvas> thumbnails)
+  // =========================================================================
+
+  btnSwapLayers.addEventListener('click', () => store.swapLayerOrder());
+  selectBaseRes.addEventListener('change', (e) => store.setBaseResMode(e.target.value));
+
+  function drawLayerThumbnail(canvas, layer) {
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!layer.img) return;
+    const scale = Math.max(canvas.width / layer.naturalWidth, canvas.height / layer.naturalHeight);
+    const dw = layer.naturalWidth * scale;
+    const dh = layer.naturalHeight * scale;
+    const dx = (canvas.width - dw) / 2;
+    const dy = (canvas.height - dh) / 2;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(layer.img, dx, dy, dw, dh);
+  }
+
+  function renderLayersPanel() {
+    // Display top layer first (reverse of bottom->top draw order)
+    const visualOrder = [...store.layerOrder].reverse();
+    layersList.innerHTML = '';
+
+    visualOrder.forEach((layerId, idx) => {
+      const layer = store.layers[layerId];
+      const isTop = idx === 0;
+      const isActive = store.activeLayerId === layerId;
+
+      const card = document.createElement('div');
+      card.className = `layer-card${isActive ? ' is-active' : ''}${layer.locked ? ' is-locked' : ''}`;
+      card.dataset.layerId = layerId;
+
+      // Top row
+      const topRow = document.createElement('div');
+      topRow.className = 'layer-card-top';
+
+      // Thumbnail
+      const thumbBox = document.createElement('div');
+      thumbBox.className = 'layer-thumb';
+      if (layer.img) {
+        const thumbCanvas = document.createElement('canvas');
+        thumbCanvas.width = 92;
+        thumbCanvas.height = 92;
+        drawLayerThumbnail(thumbCanvas, layer);
+        thumbBox.appendChild(thumbCanvas);
+      } else {
+        thumbBox.innerHTML = '<span class="layer-thumb-empty">+</span>';
+      }
+
+      // Layer info
+      const info = document.createElement('div');
+      info.className = 'layer-info';
+      const metaText = layer.img
+        ? `${layer.naturalWidth} × ${layer.naturalHeight} px · ${formatBytes(layer.fileSize)}`
+        : 'لم يتم رفع صورة بعد';
+      info.innerHTML = `
+        <div class="layer-name-row">
+          <span class="layer-name">${layer.name}</span>
+          <span class="layer-order-tag">${isTop ? 'أعلى' : 'أسفل'}</span>
+        </div>
+        <div class="layer-meta" dir="ltr">${metaText}</div>
+      `;
+
+      // Lock & Visibility buttons
+      const actions = document.createElement('div');
+      actions.className = 'layer-actions';
+
+      const btnLock = document.createElement('button');
+      btnLock.type = 'button';
+      btnLock.id = `btn-lock-${layerId}`;
+      btnLock.className = `layer-icon-btn${layer.locked ? ' is-locked' : ''}`;
+      btnLock.title = layer.locked ? 'فتح قفل الطبقة' : 'قفل الطبقة (منع أي تعديل)';
+      btnLock.setAttribute('aria-label', btnLock.title);
+      btnLock.innerHTML = layer.locked
+        ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
+      btnLock.addEventListener('click', (e) => {
+        e.stopPropagation();
+        store.toggleLayerLock(layerId);
+      });
+
+      const btnVis = document.createElement('button');
+      btnVis.type = 'button';
+      btnVis.id = `btn-vis-${layerId}`;
+      btnVis.className = `layer-icon-btn${!layer.visible ? ' is-hidden' : ''}`;
+      btnVis.title = layer.visible ? 'إخفاء الطبقة' : 'إظهار الطبقة';
+      btnVis.setAttribute('aria-label', btnVis.title);
+      btnVis.innerHTML = layer.visible
+        ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
+      btnVis.addEventListener('click', (e) => {
+        e.stopPropagation();
+        store.toggleLayerVisibility(layerId);
+      });
+
+      actions.appendChild(btnLock);
+      actions.appendChild(btnVis);
+
+      topRow.appendChild(thumbBox);
+      topRow.appendChild(info);
+      topRow.appendChild(actions);
+
+      // Bottom row (Opacity slider + Upload/Replace)
+      const bottomRow = document.createElement('div');
+      bottomRow.className = 'layer-card-bottom';
+
+      const opLabel = document.createElement('span');
+      opLabel.className = 'layer-opacity-label';
+      opLabel.textContent = 'الشفافية';
+
+      const opSlider = document.createElement('input');
+      opSlider.type = 'range';
+      opSlider.id = `opacity-${layerId}`;
+      opSlider.className = 'layer-opacity-slider';
+      opSlider.min = '0';
+      opSlider.max = '100';
+      opSlider.value = String(Math.round(layer.opacity * 100));
+      opSlider.addEventListener('click', (e) => e.stopPropagation());
+      opSlider.addEventListener('input', (e) => {
+        const pct = Number(e.target.value);
+        opVal.textContent = `${pct}%`;
+        store.setLayerOpacity(layerId, pct / 100, false);
+      });
+      opSlider.addEventListener('change', (e) => {
+        store.setLayerOpacity(layerId, Number(e.target.value) / 100, true);
+      });
+
+      const opVal = document.createElement('span');
+      opVal.className = 'mono-val';
+      opVal.dir = 'ltr';
+      opVal.textContent = `${Math.round(layer.opacity * 100)}%`;
+
+      const uploadBtn = document.createElement('button');
+      uploadBtn.type = 'button';
+      uploadBtn.id = `btn-upload-${layerId}`;
+      uploadBtn.className = 'layer-upload-btn';
+      uploadBtn.textContent = layer.img ? 'استبدال' : 'رفع صورة';
+      uploadBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        (layerId === 'layer1' ? inputLayer1 : inputLayer2).click();
+      });
+
+      bottomRow.appendChild(opLabel);
+      bottomRow.appendChild(opSlider);
+      bottomRow.appendChild(opVal);
+      bottomRow.appendChild(uploadBtn);
+
+      card.appendChild(topRow);
+      card.appendChild(bottomRow);
+
+      card.addEventListener('click', () => {
+        store.setActiveLayer(layerId);
+      });
+
+      layersList.appendChild(card);
+    });
+
+    baseResRow.hidden = !store.hasBothImages();
+    selectBaseRes.value = store.baseResMode;
+  }
+
+  // =========================================================================
+  // Transform Controls
+  // =========================================================================
+
+  rangeScale.addEventListener('input', (e) => {
+    if (!store.ensureEditable()) {
+      syncToolValues();
+      return;
+    }
+    const pct = Number(e.target.value);
+    valScale.textContent = `${pct}%`;
+    store.updateLayerTransform(store.activeLayerId, { scale: pct / 100 }, false);
+  });
+  rangeScale.addEventListener('change', (e) => {
+    const l = store.getActiveLayer();
+    if (l && l.img && !l.locked) {
+      store.updateLayerTransform(store.activeLayerId, { scale: Number(e.target.value) / 100 }, true);
+    }
+  });
+
+  rangeRotation.addEventListener('input', (e) => {
+    if (!store.ensureEditable()) {
+      syncToolValues();
+      return;
+    }
+    const deg = Number(e.target.value);
+    valRotation.textContent = `${deg}°`;
+    store.updateLayerTransform(store.activeLayerId, { rotation: deg }, false);
+  });
+  rangeRotation.addEventListener('change', (e) => {
+    const l = store.getActiveLayer();
+    if (l && l.img && !l.locked) {
+      store.updateLayerTransform(store.activeLayerId, { rotation: Number(e.target.value) }, true);
+    }
+  });
+
+  $('btn-rot-m90').addEventListener('click', () => {
+    if (!store.ensureEditable()) return;
+    const l = store.getActiveLayer();
+    let deg = l.transform.rotation - 90;
+    if (deg < -180) deg += 360;
+    store.updateLayerTransform(l.id, { rotation: deg }, true);
+  });
+  $('btn-rot-0').addEventListener('click', () => {
+    if (!store.ensureEditable()) return;
+    store.updateLayerTransform(store.activeLayerId, { rotation: 0 }, true);
+  });
+  $('btn-rot-p90').addEventListener('click', () => {
+    if (!store.ensureEditable()) return;
+    const l = store.getActiveLayer();
+    let deg = l.transform.rotation + 90;
+    if (deg > 180) deg -= 360;
+    store.updateLayerTransform(l.id, { rotation: deg }, true);
+  });
+  $('btn-center-layer').addEventListener('click', () => store.centerLayer(store.activeLayerId));
+  $('btn-flip-x').addEventListener('click', () => store.flipLayer(store.activeLayerId, 'x'));
+  $('btn-flip-y').addEventListener('click', () => store.flipLayer(store.activeLayerId, 'y'));
+  $('btn-fit-layer').addEventListener('click', () => store.fitLayerToCanvas(store.activeLayerId, true));
+  $('btn-original-scale').addEventListener('click', () => store.setLayerOriginalScale(store.activeLayerId));
+  $('btn-reset-transform').addEventListener('click', () => store.resetLayerTransform(store.activeLayerId));
+
+  document.querySelectorAll('[data-nudge]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [dx, dy] = btn.dataset.nudge.split(',').map(Number);
+      store.nudgeLayer(store.activeLayerId, dx, dy);
+    });
+  });
+
+  // =========================================================================
+  // Layer Crop & Canvas Crop Controls
+  // =========================================================================
+
+  layerCropRatios.querySelectorAll('[data-ratio]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      store.applyLayerCropRatio(store.activeLayerId, btn.dataset.ratio);
+    });
+  });
+
+  $('btn-reset-layer-crop').addEventListener('click', () => {
+    store.resetLayerCrop(store.activeLayerId);
+  });
+  $('btn-done-layer-crop').addEventListener('click', () => {
+    store.setTool('transform');
+    canvasEngine.updateCursorStyle();
+  });
+
+  canvasCropRatios.querySelectorAll('[data-ratio]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      store.applyCanvasCropRatio(btn.dataset.ratio);
+    });
+  });
+
+  $('btn-reset-canvas-crop').addEventListener('click', () => {
+    store.resetCanvasCrop();
+  });
+  $('btn-done-canvas-crop').addEventListener('click', () => {
+    store.setTool('transform');
+    canvasEngine.updateCursorStyle();
+    canvasEngine.fitToViewport();
+  });
+
+  // =========================================================================
+  // Brush Controls & Feathered Tip Preview
+  // =========================================================================
+
+  function renderBrushTipPreview() {
+    const w = brushTipCanvas.width;
+    const h = brushTipCanvas.height;
+    brushTipCtx.clearRect(0, 0, w, h);
+
+    // Subtle dark checkerboard inside brush preview
+    const sq = 8;
+    for (let y = 0; y < h; y += sq) {
+      for (let x = 0; x < w; x += sq) {
+        brushTipCtx.fillStyle = ((x / sq + y / sq) % 2 === 0) ? '#1c2026' : '#252a32';
+        brushTipCtx.fillRect(x, y, sq, sq);
+      }
+    }
+
+    const r = Math.max(6, Math.min(28, 6 + (store.brush.size / 600) * 22));
+    brushTipCtx.save();
+    brushTipCtx.globalAlpha = store.brush.opacity;
+    drawBrushDab(brushTipCtx, w / 2, h / 2, r, store.brush.hardness);
+    brushTipCtx.restore();
+
+    // Subtle colored ring matching Erase vs Restore
+    brushTipCtx.beginPath();
+    brushTipCtx.arc(w / 2, h / 2, r, 0, Math.PI * 2);
+    brushTipCtx.strokeStyle = store.tool === 'restore' ? '#2ec27e' : '#ef5b5b';
+    brushTipCtx.lineWidth = 1.4;
+    brushTipCtx.stroke();
+  }
+
+  btnBrushErase.addEventListener('click', () => {
+    store.setTool('erase');
+    canvasEngine.updateCursorStyle();
+  });
+  btnBrushRestore.addEventListener('click', () => {
+    store.setTool('restore');
+    canvasEngine.updateCursorStyle();
+  });
+
+  rangeBrushSize.addEventListener('input', (e) => {
+    store.brush.size = Number(e.target.value);
+    valBrushSize.textContent = `${store.brush.size} px`;
+    renderBrushTipPreview();
+    canvasEngine.requestRender();
+  });
+
+  rangeBrushHardness.addEventListener('input', (e) => {
+    const pct = Number(e.target.value);
+    store.brush.hardness = pct / 100;
+    valBrushHardness.textContent = `${pct}%`;
+    renderBrushTipPreview();
+    canvasEngine.requestRender();
+  });
+
+  rangeBrushOpacity.addEventListener('input', (e) => {
+    const pct = Number(e.target.value);
+    store.brush.opacity = pct / 100;
+    valBrushOpacity.textContent = `${pct}%`;
+    renderBrushTipPreview();
+  });
+
+  chkTouchOffset.addEventListener('change', (e) => {
+    store.brush.touchOffsetEnabled = e.target.checked;
+    groupTouchOffsetPx.hidden = !e.target.checked;
+  });
+
+  rangeTouchOffset.addEventListener('input', (e) => {
+    store.brush.touchOffsetPx = Number(e.target.value);
+    valTouchOffset.textContent = `${store.brush.touchOffsetPx} px`;
+  });
+
+  btnResetErase.addEventListener('click', () => {
+    store.resetLayerErase(store.activeLayerId);
+  });
+
+  // =========================================================================
+  // Pan & Zoom Panel Controls
+  // =========================================================================
+
+  rangeViewZoom.addEventListener('input', (e) => {
+    const pct = Number(e.target.value);
+    valViewZoom.textContent = `${pct}%`;
+    canvasEngine.setZoom(pct / 100);
+  });
+  $('btn-pan-fit').addEventListener('click', () => canvasEngine.fitToViewport());
+  $('btn-pan-100').addEventListener('click', () => canvasEngine.setZoom(1));
+  $('btn-pan-200').addEventListener('click', () => canvasEngine.setZoom(2));
+  $('btn-pan-400').addEventListener('click', () => canvasEngine.setZoom(4));
+
+  // =========================================================================
+  // Export Modal & Lossless Full-Resolution Export
+  // =========================================================================
+
+  function getSelectedExportFormat() {
+    for (const r of exportFormatRadios) {
+      if (r.checked) return r.value;
+    }
+    return 'image/png';
+  }
+
+  function updateExportModalSummary() {
+    const { width, height, megapixels } = getExportDimensions();
+    exportDimsText.textContent = formatDims(width, height);
+    exportMpText.textContent = `${megapixels.toFixed(2)} MP`;
+
+    const check = checkExportMemoryLimits(width, height);
+    if (!check.ok) {
+      exportLimitWarning.hidden = false;
+      exportLimitWarningMsg.textContent = check.reason;
+      btnRunExport.disabled = true;
+    } else if (check.warning) {
+      exportLimitWarning.hidden = false;
+      exportLimitWarningMsg.textContent = check.warning;
+      btnRunExport.disabled = false;
+    } else {
+      exportLimitWarning.hidden = true;
+      btnRunExport.disabled = false;
+    }
+
+    const fmt = getSelectedExportFormat();
+    exportJpgBgGroup.hidden = fmt !== 'image/jpeg';
+    document.querySelectorAll('.format-card').forEach((card) => {
+      const radio = card.querySelector('input[type="radio"]');
+      card.classList.toggle('is-selected', Boolean(radio && radio.checked));
+    });
+  }
+
+  exportFormatRadios.forEach((r) => {
+    r.addEventListener('change', () => {
+      exportResultBox.hidden = true;
+      updateExportModalSummary();
+    });
+  });
+
+  exportJpgBgGroup.querySelectorAll('[data-bg]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      exportJpgBg.value = btn.dataset.bg;
+    });
+  });
+
+  btnOpenExport.addEventListener('click', () => {
+    if (!store.hasAnyImage()) return;
+    exportResultBox.hidden = true;
+    updateExportModalSummary();
+    exportModal.hidden = false;
+  });
+
+  const closeExportModal = () => {
+    exportModal.hidden = true;
+  };
+  $('btn-close-export').addEventListener('click', closeExportModal);
+  $('btn-cancel-export').addEventListener('click', closeExportModal);
+  exportModal.addEventListener('click', (e) => {
+    if (e.target === exportModal) closeExportModal();
+  });
+
+  btnRunExport.addEventListener('click', async () => {
+    const mimeType = getSelectedExportFormat();
+    btnRunExport.disabled = true;
+    exportBtnLabel.textContent = 'جارٍ التصدير بدقة 1:1...';
+    exportResultBox.hidden = true;
+
+    try {
+      // Allow UI button label to paint before heavy full-res canvas work
+      await new Promise((r) => requestAnimationFrame(r));
+      const res = await exportFullResolution({
+        mimeType,
+        jpgBackground: exportJpgBg.value,
+      });
+
+      exportResultDims.textContent = `${res.width} × ${res.height} px`;
+      exportResultSize.textContent = formatBytes(res.size);
+      exportResultBox.hidden = false;
+      showToast(`تم تنزيل الصورة (${res.width} × ${res.height} px — ${formatBytes(res.size)})`, 'success');
+    } catch (err) {
+      exportLimitWarning.hidden = false;
+      exportLimitWarningMsg.textContent = err.message || 'تعذر تصدير الصورة.';
+      showToast(err.message || 'فشل التصدير', 'error');
+    } finally {
+      exportBtnLabel.textContent = 'حفظ وتنزيل الصورة';
+      updateExportModalSummary();
+    }
+  });
+
+  // =========================================================================
+  // Keyboard Shortcuts (Desktop)
+  // =========================================================================
+
+  window.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) {
+      return;
+    }
+
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      if (e.shiftKey) store.redo();
+      else store.undo();
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+      e.preventDefault();
+      store.redo();
+      return;
+    }
+
+    const k = e.key.toLowerCase();
+    if (k === 'v') { store.setTool('transform'); canvasEngine.updateCursorStyle(); }
+    else if (k === 'c') { store.setTool('layer-crop'); canvasEngine.updateCursorStyle(); }
+    else if (k === 'e') { store.setTool('erase'); canvasEngine.updateCursorStyle(); }
+    else if (k === 'r') { store.setTool('restore'); canvasEngine.updateCursorStyle(); }
+    else if (k === 'h') { store.setTool('pan'); canvasEngine.updateCursorStyle(); }
+    else if (k === '[') {
+      store.brush.size = Math.max(4, store.brush.size - 10);
+      syncToolValues();
+      canvasEngine.requestRender();
+    } else if (k === ']') {
+      store.brush.size = Math.min(600, store.brush.size + 10);
+      syncToolValues();
+      canvasEngine.requestRender();
+    }
+  });
+
+  // =========================================================================
+  // Reactive UI Sync
+  // =========================================================================
+
+  function syncToolValues() {
+    const active = store.getActiveLayer();
+
+    // Update HUD
+    const hasAny = store.hasAnyImage();
+    emptyState.hidden = hasAny;
+    stageHudTop.hidden = !hasAny;
+    stageZoomBar.hidden = !hasAny;
+    btnOpenExport.disabled = !hasAny;
+
+    if (hasAny) {
+      const { width, height } = getExportDimensions();
+      hudCanvasRes.textContent = formatDims(width, height);
+      const lockMark = active?.locked ? ' 🔒 مقفلة' : '';
+      hudActiveInfo.textContent = `${active?.name || ''} · ${TOOL_LABELS[store.tool] || ''}${lockMark}`;
+    }
+
+    // Show gentle prompt banner if only 1 of 2 images uploaded
+    if (hasAny && !store.hasBothImages()) {
+      const missingName = !store.layers.layer1.img ? 'الصورة الأولى (الطبقة ١)' : 'الصورة الثانية (الطبقة ٢)';
+      missingLayerText.textContent = `أضف ${missingName} لإكمال الدمج`;
+      btnAddMissingLayer.textContent = `رفع ${missingName}`;
+      missingLayerBanner.hidden = false;
+    } else {
+      missingLayerBanner.hidden = true;
+    }
+
+    // Active tool button highlights
+    toolButtons.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.tool === store.tool);
+    });
+
+    // Snap button state
+    btnSnap.classList.toggle('is-active', store.snapEnabled);
+    btnSnap.setAttribute('aria-pressed', String(store.snapEnabled));
+
+    // History buttons
+    btnUndo.disabled = !store.canUndo();
+    btnRedo.disabled = !store.canRedo();
+
+    // Tool panel title & lock indicator
+    toolPanelTitle.textContent = TOOL_TITLES[store.tool] || '';
+    toolLockPill.hidden = !(active && active.locked && store.tool !== 'pan' && store.tool !== 'canvas-crop');
+
+    // Toggle contextual panes
+    paneTransform.hidden = store.tool !== 'transform';
+    paneLayerCrop.hidden = store.tool !== 'layer-crop';
+    paneBrush.hidden = store.tool !== 'erase' && store.tool !== 'restore';
+    panePan.hidden = store.tool !== 'pan';
+    paneCanvasCrop.hidden = store.tool !== 'canvas-crop';
+
+    // Sync transform sliders
+    if (active && active.img) {
+      const scalePct = Math.round(active.transform.scale * 100);
+      rangeScale.value = String(Math.min(400, Math.max(5, scalePct)));
+      valScale.textContent = `${scalePct}%`;
+
+      const rot = Math.round(active.transform.rotation * 10) / 10;
+      rangeRotation.value = String(rot);
+      valRotation.textContent = `${rot}°`;
+
+      valLayerCropDims.textContent = formatDims(active.crop.w, active.crop.h);
+      valStrokeCount.textContent = String(active.strokes.length);
+    } else {
+      valLayerCropDims.textContent = '— × — px';
+      valStrokeCount.textContent = '0';
+    }
+
+    // Crop ratio chips
+    layerCropRatios.querySelectorAll('[data-ratio]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.ratio === store.layerCropRatio);
+    });
+    canvasCropRatios.querySelectorAll('[data-ratio]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.ratio === store.canvasCropRatio);
+    });
+    valCanvasCropDims.textContent = formatDims(store.canvasCrop.w, store.canvasCrop.h);
+
+    // Brush controls
+    btnBrushErase.classList.toggle('is-active', store.tool !== 'restore');
+    btnBrushRestore.classList.toggle('is-active', store.tool === 'restore');
+    rangeBrushSize.value = String(store.brush.size);
+    valBrushSize.textContent = `${store.brush.size} px`;
+    const hardPct = Math.round(store.brush.hardness * 100);
+    rangeBrushHardness.value = String(hardPct);
+    valBrushHardness.textContent = `${hardPct}%`;
+    const opPct = Math.round(store.brush.opacity * 100);
+    rangeBrushOpacity.value = String(opPct);
+    valBrushOpacity.textContent = `${opPct}%`;
+    chkTouchOffset.checked = store.brush.touchOffsetEnabled;
+    groupTouchOffsetPx.hidden = !store.brush.touchOffsetEnabled;
+    rangeTouchOffset.value = String(store.brush.touchOffsetPx);
+    valTouchOffset.textContent = `${store.brush.touchOffsetPx} px`;
+    renderBrushTipPreview();
+  }
+
+  function syncZoomReadout(view) {
+    const pct = Math.round(view.zoom * 100);
+    btnZoomFit.textContent = `${pct}%`;
+    rangeViewZoom.value = String(Math.min(800, Math.max(10, pct)));
+    valViewZoom.textContent = `${pct}%`;
+  }
+
+  store.subscribe((event, payload) => {
+    if (event === 'state') {
+      renderLayersPanel();
+      syncToolValues();
+    } else if (event === 'state-light' || event === 'history') {
+      syncToolValues();
+    } else if (event === 'view-change' && payload) {
+      syncZoomReadout(payload);
+    } else if (event === 'compare-change') {
+      hudCompareBadge.hidden = !payload;
+    } else if (event === 'toast' && payload) {
+      showToast(payload.message, payload.type || 'info');
+    }
+  });
+
+  // Initial paint
+  renderLayersPanel();
+  syncToolValues();
+  canvasEngine.updateCursorStyle();
+}
+
+
+// ===== js/pwa.js =====
+/**
+ * Damj Studio — PWA Registration & One-Tap Install Flow (Zero Code / Zero Login)
+ */
+function initPWA() {
+  const btnInstall = document.getElementById('btn-install-pwa');
+  const installModal = document.getElementById('install-modal');
+  const btnCloseInstall = document.getElementById('btn-close-install');
+  const btnOkInstall = document.getElementById('btn-ok-install');
+
+  let deferredPrompt = null;
+
+  // Detect if already running as installed standalone PWA
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  if (isStandalone && btnInstall) {
+    btnInstall.hidden = true;
+  }
+
+  // Register Service Worker for instant offline launch
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        // Silent fallback if opened via file:// or restricted origin
+      });
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (btnInstall) {
+      btnInstall.hidden = false;
+      btnInstall.classList.add('is-active');
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    if (btnInstall) btnInstall.hidden = true;
+  });
+
+  if (btnInstall) {
+    btnInstall.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          deferredPrompt = null;
+        }
+      } else if (installModal) {
+        installModal.hidden = false;
+      }
+    });
+  }
+
+  const closeModal = () => {
+    if (installModal) installModal.hidden = true;
+  };
+  btnCloseInstall?.addEventListener('click', closeModal);
+  btnOkInstall?.addEventListener('click', closeModal);
+  installModal?.addEventListener('click', (e) => {
+    if (e.target === installModal) closeModal();
+  });
+}
+
+
+// ===== js/app.js =====
+/**
+ * Damj Studio — Main Entrypoint
+ */
+
+
+
+function bootstrap() {
+  const canvasEl = document.getElementById('studio-canvas');
+  const stageEl = document.getElementById('stage-area');
+
+  const engine = new StudioCanvasEngine(canvasEl, stageEl);
+  initUI(engine);
+  initPWA();
+
+  // Expose cleanly for debugging/inspection if needed
+  window.__damjStudio = { engine };
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrap);
+} else {
+  bootstrap();
+}
+
+})();
+
+</script>
+</body>
+</html>
