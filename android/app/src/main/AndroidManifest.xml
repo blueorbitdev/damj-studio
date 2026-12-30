@@ -27,5 +27,11 @@
             </intent-filter>
         </activity>
 
+        <provider
+            android:name=".DamjCacheProvider"
+            android:authorities="com.blueorbitdev.damjstudio.cache"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
     </application>
 </manifest>

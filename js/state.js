@@ -103,8 +103,10 @@ class StudioStore {
    * Zero-Downscale Image Import strictly via URL.createObjectURL
    */
   async loadLayerImage(layerId, file) {
-    if (!file || !file.type.startsWith('image/')) {
-      throw new Error('يرجى اختيار ملف صورة صالح.');
+    const isImageMime = Boolean(file && file.type && file.type.startsWith('image/'));
+    const isImageExt = Boolean(file && file.name && /\.(heic|heif|png|jpe?g|webp|gif|bmp|avif)$/i.test(file.name));
+    if (!file || (!isImageMime && !isImageExt)) {
+      throw new Error('يرجى اختيار ملف صورة صالح (PNG / JPG / WebP / HEIC).');
     }
 
     const objectUrl = URL.createObjectURL(file);
@@ -114,7 +116,14 @@ class StudioStore {
     try {
       await new Promise((resolve, reject) => {
         img.onload = () => resolve();
-        img.onerror = () => reject(new Error('تعذر قراءة ملف الصورة.'));
+        img.onerror = () => {
+          const isHeic = /\.(heic|heif)$/i.test(file.name || '') || /heic|heif/i.test(file.type || '');
+          reject(new Error(
+            isHeic
+              ? 'تعذّر فك ترميز صورة HEIC على هذا الجهاز. يرجى التأكد من تثبيت الإصدار v1.2.0 أو أن إصدار أندرويد يدعم HEIF (أندرويد 9 فأحدث).'
+              : 'تعذر قراءة ملف الصورة.'
+          ));
+        };
         img.src = objectUrl;
       });
       if (typeof img.decode === 'function') {

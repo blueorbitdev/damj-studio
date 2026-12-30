@@ -142,9 +142,9 @@
 
             <div class="empty-guarantees">
               <span>حفظ PNG غير مضغوط</span>
+              <span>دعم صور HEIC بدقة أصلية</span>
               <span>قص وتحريك غير متلف</span>
               <span>مسح واستعادة بفرشاة ناعمة</span>
-              <span>يعمل محلياً 100% دون رفع لخوادم</span>
             </div>
           </div>
         </section>
@@ -408,9 +408,9 @@
       </aside>
     </div>
 
-    <!-- Hidden File Inputs (Zero Compression Raw File Access) -->
-    <input type="file" id="input-layer1" accept="image/*" hidden />
-    <input type="file" id="input-layer2" accept="image/*" hidden />
+    <!-- Hidden File Inputs (Zero Compression Raw File Access, including HEIC/HEIF) -->
+    <input type="file" id="input-layer1" accept="image/*,.heic,.heif,image/heic,image/heif" hidden />
+    <input type="file" id="input-layer2" accept="image/*,.heic,.heif,image/heic,image/heif" hidden />
 
     <!-- Export Modal -->
     <div id="export-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="export-modal-title">

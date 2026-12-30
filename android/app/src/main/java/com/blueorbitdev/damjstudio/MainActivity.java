@@ -117,22 +117,27 @@ public class MainActivity extends Activity {
                 filePathCallback = callback;
 
                 // ACTION_OPEN_DOCUMENT delivers original raw image files with ZERO gallery compression
+                // Include application/octet-stream so .HEIC files from Downloads/Chats with missing MIME remain selectable
                 Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
-                intent.setType("image/*");
+                intent.setType("*/*");
                 intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{
-                        "image/png", "image/jpeg", "image/webp", "image/heic", "image/heif", "image/*"
+                        "image/*",
+                        "image/heic",
+                        "image/heif",
+                        "image/heic-sequence",
+                        "image/heif-sequence",
+                        "application/octet-stream"
                 });
 
                 try {
                     startActivityForResult(intent, FILE_CHOOSER_REQ);
                     return true;
                 } catch (Exception e) {
-                    // Fallback to standard ACTION_GET_CONTENT if device lacks document provider
                     try {
                         Intent fallback = new Intent(Intent.ACTION_GET_CONTENT);
                         fallback.addCategory(Intent.CATEGORY_OPENABLE);
-                        fallback.setType("image/*");
+                        fallback.setType("*/*");
                         startActivityForResult(Intent.createChooser(fallback, "اختر صورة"), FILE_CHOOSER_REQ);
                         return true;
                     } catch (Exception ex) {
@@ -194,24 +199,77 @@ public class MainActivity extends Activity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == FILE_CHOOSER_REQ) {
-            if (filePathCallback == null) return;
-            Uri[] results = null;
+            final ValueCallback<Uri[]> callback = filePathCallback;
+            filePathCallback = null;
+            if (callback == null) return;
+
+            Uri[] rawResults = null;
             if (resultCode == RESULT_OK && data != null) {
                 Uri singleUri = data.getData();
                 if (singleUri != null) {
-                    results = new Uri[]{singleUri};
+                    rawResults = new Uri[]{singleUri};
                 } else {
                     ClipData clip = data.getClipData();
                     if (clip != null && clip.getItemCount() > 0) {
-                        results = new Uri[clip.getItemCount()];
+                        rawResults = new Uri[clip.getItemCount()];
                         for (int i = 0; i < clip.getItemCount(); i++) {
-                            results[i] = clip.getItemAt(i).getUri();
+                            rawResults[i] = clip.getItemAt(i).getUri();
                         }
                     }
                 }
             }
-            filePathCallback.onReceiveValue(results);
-            filePathCallback = null;
+
+            if (rawResults == null || rawResults.length == 0) {
+                callback.onReceiveValue(null);
+                return;
+            }
+
+            boolean needsHeicDecode = false;
+            for (Uri u : rawResults) {
+                if (HeicDecoder.isHeicOrHeif(this, u)) {
+                    needsHeicDecode = true;
+                    break;
+                }
+            }
+
+            if (!needsHeicDecode) {
+                callback.onReceiveValue(rawResults);
+                return;
+            }
+
+            final Uri[] inputUris = rawResults;
+            Toast.makeText(this, "جارٍ قراءة صورة HEIC بدقتها الأصلية الكاملة...", Toast.LENGTH_SHORT).show();
+
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    final Uri[] resolved = new Uri[inputUris.length];
+                    boolean failed = false;
+                    for (int i = 0; i < inputUris.length; i++) {
+                        Uri u = inputUris[i];
+                        if (HeicDecoder.isHeicOrHeif(MainActivity.this, u)) {
+                            try {
+                                resolved[i] = HeicDecoder.decodeToLosslessPngUri(MainActivity.this, u);
+                            } catch (Exception e) {
+                                failed = true;
+                                resolved[i] = u;
+                            }
+                        } else {
+                            resolved[i] = u;
+                        }
+                    }
+                    final boolean hadError = failed;
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (hadError) {
+                                Toast.makeText(MainActivity.this, "تعذّر فك ترميز ملف HEIC على هذا الجهاز", Toast.LENGTH_LONG).show();
+                            }
+                            callback.onReceiveValue(resolved);
+                        }
+                    });
+                }
+            }).start();
         }
     }
 

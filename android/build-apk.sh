@@ -26,13 +26,14 @@ gradle --no-daemon clean assembleRelease
 
 APK_SRC="$ANDROID_DIR/app/build/outputs/apk/release/app-release.apk"
 mkdir -p "$ROOT_DIR/releases"
-cp "$APK_SRC" "$ROOT_DIR/releases/DamjStudio-v1.1.1.apk"
+OUT_APK="$ROOT_DIR/releases/DamjStudio-v1.2.0.apk"
+cp "$APK_SRC" "$OUT_APK"
 
 # Remove unsigned AGP app-metadata.properties if AGP still injected it, then re-align & re-sign cleanly with apksigner
-if unzip -l "$ROOT_DIR/releases/DamjStudio-v1.1.1.apk" | grep -q "app-metadata.properties"; then
+if unzip -l "$OUT_APK" | grep -q "app-metadata.properties"; then
   WORK_TMP="$(mktemp -d)"
-  cp "$ROOT_DIR/releases/DamjStudio-v1.1.1.apk" "$WORK_TMP/raw.apk"
-  zip -q -d "$WORK_TMP/raw.apk" "META-INF/*" || true
+  cp "$OUT_APK" "$WORK_TMP/raw.apk"
+  zip -q -d "$WORK_TMP/raw.apk" "META-INF/*" "META-INF/com/android/build/gradle/app-metadata.properties" || true
   /opt/android-sdk/build-tools/35.0.0/zipalign -f -p 4 "$WORK_TMP/raw.apk" "$WORK_TMP/aligned.apk"
   /opt/android-sdk/build-tools/35.0.0/apksigner sign \
     --ks "$KEYSTORE" \
@@ -43,12 +44,13 @@ if unzip -l "$ROOT_DIR/releases/DamjStudio-v1.1.1.apk" | grep -q "app-metadata.p
     --v1-signing-enabled true \
     --v2-signing-enabled true \
     --v3-signing-enabled true \
-    --out "$ROOT_DIR/releases/DamjStudio-v1.1.1.apk" \
+    --v4-signing-enabled false \
+    --out "$OUT_APK" \
     "$WORK_TMP/aligned.apk"
   rm -rf "$WORK_TMP"
 fi
 
-/opt/android-sdk/build-tools/35.0.0/apksigner verify --min-sdk-version 21 --verbose --print-certs "$ROOT_DIR/releases/DamjStudio-v1.1.1.apk"
-/opt/android-sdk/build-tools/35.0.0/zipalign -c -p 4 "$ROOT_DIR/releases/DamjStudio-v1.1.1.apk"
-keytool -printcert -jarfile "$ROOT_DIR/releases/DamjStudio-v1.1.1.apk" | grep -E "Valid from|Signature algorithm"
-echo "SUCCESS: Zero-warning APK ready -> $ROOT_DIR/releases/DamjStudio-v1.1.1.apk ($(du -h "$ROOT_DIR/releases/DamjStudio-v1.1.1.apk" | cut -f1))"
+/opt/android-sdk/build-tools/35.0.0/apksigner verify --min-sdk-version 21 --verbose --print-certs "$OUT_APK"
+/opt/android-sdk/build-tools/35.0.0/zipalign -c -p 4 "$OUT_APK"
+keytool -printcert -jarfile "$OUT_APK" | grep -E "Valid from|Signature algorithm"
+echo "SUCCESS: Zero-warning APK ready -> $OUT_APK ($(du -h "$OUT_APK" | cut -f1))"
