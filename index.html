@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>دمج ستوديو — محرر دمج الصور بدقة أصلية بدون ضغط</title>
+  <meta name="description" content="تطبيق ويب عربي احترافي لدمج صورتين بطبقات غير متلفة، قص، تحريك، قفل، وأداة مسح واستعادة بدقة الصور الأصلية الكاملة بدون أي ضغط أو تقليل للأبعاد." />
+  <meta name="theme-color" content="#111316" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="دمج ستوديو" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="topbar" role="banner">
+      <div class="topbar-group topbar-brand">
+        <img src="./icons/icon.svg" alt="" class="brand-logo" width="30" height="30" />
+        <div class="brand-text">
+          <h1 class="brand-title">دمج ستوديو</h1>
+          <span class="lossless-badge" title="معالجة وتصدير بدقة 1:1 بدون أي ضغط أو تقليص">
+            <span class="lossless-dot" aria-hidden="true"></span>
+            دقة أصلية 1:1
+          </span>
+        </div>
+      </div>
+
+      <div class="topbar-group topbar-center">
+        <div class="action-cluster" role="group" aria-label="سجل التراجع والإعادة">
+          <button type="button" id="btn-undo" class="icon-btn" title="تراجع (Ctrl+Z)" aria-label="تراجع" disabled>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+          </button>
+          <button type="button" id="btn-redo" class="icon-btn" title="إعادة (Ctrl+Y)" aria-label="إعادة" disabled>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></svg>
+          </button>
+        </div>
+
+        <button type="button" id="btn-compare" class="pill-btn compare-btn" title="اضغط مطولاً للمقارنة السريعة قبل وبعد المسح">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h4v10H5z"/><path d="M15 7h4v10h-4z"/></svg>
+          <span class="hide-sm">قبل / بعد</span>
+        </button>
+
+        <button type="button" id="btn-snap" class="pill-btn toggle-btn is-active" aria-pressed="true" title="تفعيل أو إلغاء المغناطيسية للمحاذاة">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></svg>
+          <span class="hide-sm">مغناطيسية</span>
+        </button>
+      </div>
+
+      <div class="topbar-group topbar-actions">
+        <button type="button" id="btn-install-pwa" class="pill-btn install-btn" title="تثبيت التطبيق على جهازك للعمل مباشرة بدون متصفح">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span class="hide-sm">تثبيت التطبيق</span>
+        </button>
+
+        <button type="button" id="btn-open-export" class="primary-btn" disabled>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>تصدير</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Studio Body -->
+    <div class="studio-body">
+      <!-- Primary Tool Rail (Right on RTL desktop, Bottom Dock on mobile) -->
+      <nav class="tool-rail" aria-label="أدوات التحرير">
+        <button type="button" class="tool-btn is-active" data-tool="transform" id="tool-transform" title="تحريك وتكبير وتدوير الطبقة النشطة (V)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+          <span>تحريك</span>
+        </button>
+
+        <button type="button" class="tool-btn" data-tool="layer-crop" id="tool-layer-crop" title="قص غير متلف للطبقة النشطة (C)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+          <span>قص طبقة</span>
+        </button>
+
+        <button type="button" class="tool-btn" data-tool="erase" id="tool-erase" title="مسح أجزاء من الطبقة النشطة بدقة أصلية (E)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          <span>مسح</span>
+        </button>
+
+        <button type="button" class="tool-btn" data-tool="restore" id="tool-restore" title="استعادة الأجزاء الممسوحة من الطبقة النشطة (R)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+          <span>استعادة</span>
+        </button>
+
+        <button type="button" class="tool-btn" data-tool="pan" id="tool-pan" title="تحريك وتكبير شاشة العمل لفحص التفاصيل (H)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          <span>اللوحة</span>
+        </button>
+
+        <button type="button" class="tool-btn" data-tool="canvas-crop" id="tool-canvas-crop" title="قص الإطار النهائي للتصميم قبل الحفظ بدون تقليص">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
+          <span>قص الإطار</span>
+        </button>
+
+        <!-- Mobile-only Drawer Trigger -->
+        <button type="button" class="tool-btn mobile-only" id="btn-mobile-inspector" title="فتح لوحة الطبقات والإعدادات">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>الطبقات</span>
+        </button>
+      </nav>
+
+      <!-- Center Canvas Viewport -->
+      <main class="stage-area" id="stage-area">
+        <canvas id="studio-canvas" class="studio-canvas" aria-label="لوحة دمج الصور"></canvas>
+
+        <!-- Empty State Upload Overlay (visible when no images loaded yet) -->
+        <section id="empty-state" class="empty-state" aria-label="رفع الصور">
+          <div class="empty-card">
+            <div class="empty-header">
+              <div class="empty-mark" aria-hidden="true">
+                <img src="./icons/icon.svg" alt="" width="48" height="48" />
+              </div>
+              <h2>ارفع صورتين للدمج بدقتهما الأصلية الكاملة</h2>
+              <p>يتم تحميل الصور مباشرة في الذاكرة عبر <code>ObjectURL</code> دون أي ضغط أو تقليل للأبعاد عند الإدخال أو التصدير.</p>
+            </div>
+
+            <div class="upload-slots">
+              <label class="upload-dropzone" id="dropzone-layer1" for="input-layer1">
+                <div class="dropzone-icon">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                </div>
+                <span class="dropzone-title">الصورة الأولى (الطبقة ١ — الأساسية)</span>
+                <span class="dropzone-hint">اضغط للاختيار أو اسحب الصورة هنا</span>
+              </label>
+
+              <label class="upload-dropzone upload-dropzone--accent" id="dropzone-layer2" for="input-layer2">
+                <div class="dropzone-icon">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </div>
+                <span class="dropzone-title">الصورة الثانية (الطبقة ٢ — العلوية)</span>
+                <span class="dropzone-hint">اضغط للاختيار أو اسحب الصورة هنا</span>
+              </label>
+            </div>
+
+            <div class="empty-guarantees">
+              <span>حفظ PNG غير مضغوط</span>
+              <span>قص وتحريك غير متلف</span>
+              <span>مسح واستعادة بفرشاة ناعمة</span>
+              <span>يعمل محلياً 100% دون رفع لخوادم</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Canvas Telemetry & Active Mode HUD -->
+        <div id="stage-hud-top" class="stage-hud-top" hidden>
+          <div class="hud-chip" id="hud-canvas-res" dir="ltr" title="الأبعاد النهائية للتصدير بالبكسل (1:1)">— × — px</div>
+          <div class="hud-chip hud-chip--mode" id="hud-active-info">الطبقة النشطة</div>
+          <div class="hud-chip hud-chip--compare" id="hud-compare-badge" hidden>عرض المقارنة (الأصل قبل المسح)</div>
+        </div>
+
+        <!-- Floating Bottom-Left Zoom Controls -->
+        <div id="stage-zoom-bar" class="stage-zoom-bar" hidden>
+          <button type="button" id="btn-zoom-out" class="zoom-btn" title="تصغير العرض" aria-label="تصغير العرض">−</button>
+          <button type="button" id="btn-zoom-fit" class="zoom-readout" dir="ltr" title="ملاءمة اللوحة للشاشة">100%</button>
+          <button type="button" id="btn-zoom-in" class="zoom-btn" title="تكبير العرض" aria-label="تكبير العرض">+</button>
+          <button type="button" id="btn-zoom-100" class="zoom-btn zoom-btn--text" dir="ltr" title="عرض بدقة البكسل الفعلية 1:1">1:1</button>
+        </div>
+
+        <!-- Floating Quick Upload Banner when only 1 image is uploaded -->
+        <div id="missing-layer-banner" class="missing-layer-banner" hidden>
+          <span id="missing-layer-text">أضف الصورة الثانية لبدء الدمج</span>
+          <button type="button" id="btn-add-missing-layer" class="pill-btn pill-btn--accent">رفع الصورة الثانية</button>
+        </div>
+
+        <!-- Toast Alert Container -->
+        <div id="toast-container" class="toast-container" aria-live="polite"></div>
+      </main>
+
+      <!-- Inspector Sidebar (Left on RTL desktop, Slide-up Sheet on mobile) -->
+      <aside id="inspector-panel" class="inspector-panel" aria-label="لوحة الطبقات والخصائص">
+        <div class="mobile-sheet-header mobile-only">
+          <div class="sheet-tabs" role="tablist">
+            <button type="button" class="sheet-tab is-active" data-tab="layers" role="tab" aria-selected="true">الطبقات</button>
+            <button type="button" class="sheet-tab" data-tab="tool" role="tab" aria-selected="false">أداة التحرير</button>
+          </div>
+          <button type="button" id="btn-close-inspector" class="icon-btn" aria-label="إغلاق اللوحة">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <!-- Layers Section -->
+        <section class="panel-section" id="section-layers" data-panel-tab="layers">
+          <div class="section-header">
+            <h2 class="section-title">الطبقات</h2>
+            <button type="button" id="btn-swap-layers" class="mini-btn" title="تبديل ترتيب الطبقتين (أعلى / أسفل)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+              <span>تبديل الترتيب</span>
+            </button>
+          </div>
+
+          <div id="layers-list" class="layers-list">
+            <!-- Dynamically ordered Layer Cards rendered by ui.js -->
+          </div>
+
+          <div class="base-res-row" id="base-res-row" hidden>
+            <label for="select-base-res" class="field-label-sm">دقة الإطار المرجعية:</label>
+            <select id="select-base-res" class="compact-select">
+              <option value="layer1">أبعاد الطبقة ١ الأصلية</option>
+              <option value="layer2">أبعاد الطبقة ٢ الأصلية</option>
+              <option value="max">الأكبر بين الصورتين</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Contextual Tool Properties Section -->
+        <section class="panel-section panel-section--grow" id="section-tool-props" data-panel-tab="tool">
+          <div class="section-header">
+            <h2 class="section-title" id="tool-panel-title">تحريك وتحويل الطبقة</h2>
+            <span id="tool-lock-pill" class="lock-pill" hidden>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              مقفلة
+            </span>
+          </div>
+
+          <!-- 1. Transform Controls -->
+          <div class="tool-pane" id="pane-transform">
+            <div class="control-group">
+              <div class="control-head">
+                <label for="range-scale">الحجم (التكبير / التصغير)</label>
+                <span class="mono-val" id="val-scale" dir="ltr">100%</span>
+              </div>
+              <input type="range" id="range-scale" min="5" max="400" step="1" value="100" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <label for="range-rotation">التدوير</label>
+                <span class="mono-val" id="val-rotation" dir="ltr">0°</span>
+              </div>
+              <input type="range" id="range-rotation" min="-180" max="180" step="0.5" value="0" />
+              <div class="btn-row-4">
+                <button type="button" class="chip-btn" id="btn-rot-m90" dir="ltr" title="تدوير 90 درجة يسار">-90°</button>
+                <button type="button" class="chip-btn" id="btn-rot-0" dir="ltr" title="تصفير الزاوية">0°</button>
+                <button type="button" class="chip-btn" id="btn-rot-p90" dir="ltr" title="تدوير 90 درجة يمين">+90°</button>
+                <button type="button" class="chip-btn" id="btn-center-layer" title="توسيط الطبقة في الإطار">توسيط</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <span>القلب والملاءمة</span>
+              </div>
+              <div class="btn-grid-2">
+                <button type="button" class="chip-btn" id="btn-flip-x">قلب أفقي</button>
+                <button type="button" class="chip-btn" id="btn-flip-y">قلب عمودي</button>
+                <button type="button" class="chip-btn" id="btn-fit-layer">ملاءمة الإطار</button>
+                <button type="button" class="chip-btn" id="btn-original-scale">الحجم الأصلي 1:1</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <span>تحريك دقيق (بكسل)</span>
+              </div>
+              <div class="nudge-grid">
+                <button type="button" class="chip-btn" data-nudge="0,-10" title="أعلى 10px">↑</button>
+                <button type="button" class="chip-btn" data-nudge="0,10" title="أسفل 10px">↓</button>
+                <button type="button" class="chip-btn" data-nudge="10,0" title="يمين 10px">→</button>
+                <button type="button" class="chip-btn" data-nudge="-10,0" title="يسار 10px">←</button>
+              </div>
+            </div>
+
+            <button type="button" class="secondary-btn full-width" id="btn-reset-transform">إعادة ضبط الموقع والحجم</button>
+          </div>
+
+          <!-- 2. Layer Crop Controls -->
+          <div class="tool-pane" id="pane-layer-crop" hidden>
+            <p class="helper-note">قص غير متلف محفوظ كإحداثيات على الصورة الأصلية — يمكنك تعديله أو إلغاؤه في أي وقت دون فقدان البكسلات.</p>
+
+            <div class="control-group">
+              <div class="control-head">
+                <span>نسبة الأبعاد</span>
+                <span class="mono-val" id="val-layer-crop-dims" dir="ltr">— × — px</span>
+              </div>
+              <div class="ratio-grid" id="layer-crop-ratios">
+                <button type="button" class="chip-btn is-active" data-ratio="free">حر</button>
+                <button type="button" class="chip-btn" data-ratio="1:1">1:1</button>
+                <button type="button" class="chip-btn" data-ratio="3:4">3:4</button>
+                <button type="button" class="chip-btn" data-ratio="4:5">4:5</button>
+                <button type="button" class="chip-btn" data-ratio="9:16">9:16</button>
+                <button type="button" class="chip-btn" data-ratio="16:9">16:9</button>
+              </div>
+            </div>
+
+            <div class="btn-grid-2">
+              <button type="button" class="secondary-btn" id="btn-reset-layer-crop">إلغاء القص</button>
+              <button type="button" class="primary-btn primary-btn--sm" id="btn-done-layer-crop">تم</button>
+            </div>
+          </div>
+
+          <!-- 3. Erase & Restore Brush Controls -->
+          <div class="tool-pane" id="pane-brush" hidden>
+            <div class="segmented-control" role="group" aria-label="وضع الفرشاة">
+              <button type="button" class="seg-btn is-active" id="btn-brush-erase" data-brush-mode="erase">مسح (Erase)</button>
+              <button type="button" class="seg-btn" id="btn-brush-restore" data-brush-mode="restore">استعادة (Restore)</button>
+            </div>
+
+            <div class="brush-preview-box">
+              <canvas id="brush-tip-preview" width="76" height="76" aria-label="معاينة طرف الفرشاة"></canvas>
+              <div class="brush-meta">
+                <div class="brush-meta-line">
+                  <span>عدد ضربات الطبقة:</span>
+                  <strong class="mono-val" id="val-stroke-count">0</strong>
+                </div>
+                <p class="brush-tip-hint">استخدم إصبعين على الجوال أو عجلة الماوس للتكبير وتحريك اللوحة أثناء المسح.</p>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <label for="range-brush-size">حجم الفرشاة</label>
+                <span class="mono-val" id="val-brush-size" dir="ltr">80 px</span>
+              </div>
+              <input type="range" id="range-brush-size" min="4" max="600" step="1" value="80" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <label for="range-brush-hardness">الصلابة / التلاشي (Hardness)</label>
+                <span class="mono-val" id="val-brush-hardness" dir="ltr">40%</span>
+              </div>
+              <input type="range" id="range-brush-hardness" min="0" max="100" step="1" value="40" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-head">
+                <label for="range-brush-opacity">الشفافية / القوة (Opacity)</label>
+                <span class="mono-val" id="val-brush-opacity" dir="ltr">100%</span>
+              </div>
+              <input type="range" id="range-brush-opacity" min="1" max="100" step="1" value="100" />
+            </div>
+
+            <div class="switch-row">
+              <label for="chk-touch-offset" class="switch-label">
+                <span>إزاحة مؤشر اللمس للأعلى (للجوال)</span>
+                <small>يرفع نقطة الفرشاة قليلاً فوق الإصبع لرؤية أوضح</small>
+              </label>
+              <input type="checkbox" id="chk-touch-offset" class="toggle-switch" checked />
+            </div>
+
+            <div class="control-group" id="group-touch-offset-px">
+              <div class="control-head">
+                <label for="range-touch-offset">مسافة الإزاحة</label>
+                <span class="mono-val" id="val-touch-offset" dir="ltr">56 px</span>
+              </div>
+              <input type="range" id="range-touch-offset" min="20" max="120" step="2" value="56" />
+            </div>
+
+            <div class="btn-grid-2">
+              <button type="button" class="secondary-btn" id="btn-compare-brush">مقارنة قبل/بعد</button>
+              <button type="button" class="danger-btn" id="btn-reset-erase">إعادة ضبط المسح</button>
+            </div>
+          </div>
+
+          <!-- 4. Canvas Pan & Zoom Controls -->
+          <div class="tool-pane" id="pane-pan" hidden>
+            <p class="helper-note">حرّك وكبّر شاشة العمل بحرية لفحص أدق تفاصيل الحواف دون التأثير على موقع أو دقة الصور.</p>
+
+            <div class="control-group">
+              <div class="control-head">
+                <label for="range-view-zoom">نسبة عرض اللوحة</label>
+                <span class="mono-val" id="val-view-zoom" dir="ltr">100%</span>
+              </div>
+              <input type="range" id="range-view-zoom" min="10" max="800" step="5" value="100" />
+            </div>
+
+            <div class="btn-grid-2">
+              <button type="button" class="chip-btn" id="btn-pan-fit">ملاءمة الشاشة</button>
+              <button type="button" class="chip-btn" id="btn-pan-100">دقة 1:1 (100%)</button>
+              <button type="button" class="chip-btn" id="btn-pan-200">تكبير 200%</button>
+              <button type="button" class="chip-btn" id="btn-pan-400">تكبير 400%</button>
+            </div>
+          </div>
+
+          <!-- 5. Canvas Final Crop Controls -->
+          <div class="tool-pane" id="pane-canvas-crop" hidden>
+            <p class="helper-note">قص اختياري لحدود التصميم النهائي قبل الحفظ — يتم التصدير بالدقة الحقيقية الكاملة (1:1) للجزء المقصوص دون أي تقليص.</p>
+
+            <div class="control-group">
+              <div class="control-head">
+                <span>الأبعاد النهائية للتصدير</span>
+                <span class="mono-val" id="val-canvas-crop-dims" dir="ltr">— × — px</span>
+              </div>
+              <div class="ratio-grid" id="canvas-crop-ratios">
+                <button type="button" class="chip-btn is-active" data-ratio="free">حر</button>
+                <button type="button" class="chip-btn" data-ratio="1:1">1:1</button>
+                <button type="button" class="chip-btn" data-ratio="3:4">3:4</button>
+                <button type="button" class="chip-btn" data-ratio="4:5">4:5</button>
+                <button type="button" class="chip-btn" data-ratio="9:16">9:16</button>
+                <button type="button" class="chip-btn" data-ratio="16:9">16:9</button>
+              </div>
+            </div>
+
+            <div class="btn-grid-2">
+              <button type="button" class="secondary-btn" id="btn-reset-canvas-crop">استعادة كامل الإطار</button>
+              <button type="button" class="primary-btn primary-btn--sm" id="btn-done-canvas-crop">تطبيق</button>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Hidden File Inputs (Zero Compression Raw File Access) -->
+    <input type="file" id="input-layer1" accept="image/*" hidden />
+    <input type="file" id="input-layer2" accept="image/*" hidden />
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="export-modal-title">تصدير الصورة بأعلى دقة أصلية</h2>
+          <button type="button" class="icon-btn" id="btn-close-export" aria-label="إغلاق">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="export-summary">
+            <div class="summary-item">
+              <span class="summary-label">الأبعاد النهائية (1:1 بدون تقليص)</span>
+              <strong class="mono-val" id="export-dims-text" dir="ltr">— × — px</strong>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">إجمالي البكسلات</span>
+              <strong class="mono-val" id="export-mp-text" dir="ltr">— MP</strong>
+            </div>
+          </div>
+
+          <div id="export-limit-warning" class="alert-box alert-box--danger" hidden>
+            <strong>تحذير تجاوز حد ذاكرة المتصفح</strong>
+            <p id="export-limit-warning-msg"></p>
+          </div>
+
+          <div class="control-group">
+            <label class="field-label">صيغة الحفظ:</label>
+            <div class="format-options" id="export-format-options">
+              <label class="format-card is-selected">
+                <input type="radio" name="export-format" value="image/png" checked />
+                <div class="format-card-body">
+                  <strong>PNG غير مضغوط (افتراضي)</strong>
+                  <span>جودة كاملة 100% بلا فقدان + حفظ الخلفية الشفافة للأجزاء الفارغة أو الممسوحة.</span>
+                </div>
+              </label>
+
+              <label class="format-card">
+                <input type="radio" name="export-format" value="image/webp" />
+                <div class="format-card-body">
+                  <strong>WebP بلا فقدان (جودة 1.0)</strong>
+                  <span>حجم أصغر مع جودة قصوى ودعم كامل للشفافية في المتصفحات الحديثة.</span>
+                </div>
+              </label>
+
+              <label class="format-card">
+                <input type="radio" name="export-format" value="image/jpeg" />
+                <div class="format-card-body">
+                  <strong>JPG بأقصى جودة (1.0)</strong>
+                  <span>مناسب للمشاركة السريعة (بدون شفافية — يتم تعبئة الفراغ بلون خلفية).</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group" id="export-jpg-bg-group" hidden>
+            <label for="export-jpg-bg" class="field-label">لون الخلفية لصيغة JPG:</label>
+            <div class="color-row">
+              <input type="color" id="export-jpg-bg" value="#ffffff" />
+              <button type="button" class="chip-btn" data-bg="#ffffff">أبيض</button>
+              <button type="button" class="chip-btn" data-bg="#000000">أسود</button>
+            </div>
+          </div>
+
+          <div id="export-result-box" class="alert-box alert-box--success" hidden>
+            <strong>تم إنشاء الملف بنجاح بدقته الأصلية</strong>
+            <div class="result-metrics">
+              <span>الأبعاد: <strong class="mono-val" id="export-result-dims" dir="ltr"></strong></span>
+              <span>حجم الملف: <strong class="mono-val" id="export-result-size" dir="ltr"></strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="secondary-btn" id="btn-cancel-export">إغلاق</button>
+          <button type="button" class="primary-btn" id="btn-run-export">
+            <span id="export-btn-label">حفظ وتنزيل الصورة</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PWA Install Guide Modal (Fallback when browser prompt is manual e.g. iOS Safari) -->
+    <div id="install-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+      <div class="modal-card modal-card--sm">
+        <div class="modal-header">
+          <h2 id="install-modal-title">تثبيت تطبيق دمج ستوديو</h2>
+          <button type="button" class="icon-btn" id="btn-close-install" aria-label="إغلاق">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="helper-note">يمكنك تثبيت التطبيق مباشرة على جوالك أو جهازك ليعمل كتطبيق مستقل وبدون إنترنت، دون الحاجة لأي رمز أو تسجيل دخول:</p>
+          <ul class="install-steps">
+            <li><strong>أندرويد (Chrome / Edge):</strong> اضغط قائمة المتصفح (⋮) ثم اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«الإضافة إلى الشاشة الرئيسية»</strong>.</li>
+            <li><strong>آيفون / آيباد (Safari):</strong> اضغط زر المشاركة في الأسفل ثم اختر <strong>«إضافة إلى الصفحة الرئيسية»</strong>.</li>
+            <li><strong>الكمبيوتر (Chrome / Edge):</strong> اضغط أيقونة التثبيت الموجودة في شريط العنوان بالأعلى.</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="primary-btn" id="btn-ok-install">حسناً</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
