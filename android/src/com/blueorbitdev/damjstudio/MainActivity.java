@@ -52,8 +52,8 @@ public class MainActivity extends Activity {
             window.setNavigationBarColor(Color.parseColor("#111316"));
         }
 
-        // Request legacy storage permission only on Android 7-9 (API 24-28)
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
+        // Request legacy storage permission only on Android 6-9 (API 23-28)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
             if (checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
                 requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, LEGACY_STORAGE_REQ);
             }

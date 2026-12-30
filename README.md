@@ -4,15 +4,15 @@
 
 ## تحميل وتثبيت تطبيق الأندرويد مباشرةً (APK — بدون كود أو تسجيل دخول)
 
-- **رابط التحميل المباشر لملف APK (أندرويد 7.0 فأحدث — 112 KB):**
-  **https://github.com/blueorbitdev/damj-studio/raw/main/releases/DamjStudio-v1.0.0.apk**
-- **صفحة الملف داخل GitHub:**
-  **https://github.com/blueorbitdev/damj-studio/blob/main/releases/DamjStudio-v1.0.0.apk**
+- **رابط التحميل المباشر لملف APK (أندرويد 5.0 فأحدث — ~112 KB):**
+  **https://raw.githubusercontent.com/blueorbitdev/damj-studio/main/releases/DamjStudio-v1.0.1.apk**
+- **صفحة الملف داخل GitHub (اضغط زر Download):**
+  **https://github.com/blueorbitdev/damj-studio/blob/main/releases/DamjStudio-v1.0.1.apk**
 - **صفحة الإصدارات (Releases):**
-  **https://github.com/blueorbitdev/damj-studio/releases/tag/v1.0.0**
+  **https://github.com/blueorbitdev/damj-studio/releases/tag/v1.0.1**
 
 **طريقة التثبيت على هاتف أندرويد:**
-1. اضغط على رابط التحميل المباشر أعلاه لتنزيل ملف `DamjStudio-v1.0.0.apk`.
+1. اضغط على رابط التحميل المباشر أعلاه لتنزيل ملف `DamjStudio-v1.0.1.apk` (تأكد أن حجم الملف بعد التحميل حوالي `112 KB`).
 2. افتح الملف من إشعارات التنزيل أو مدير الملفات واضغط **تثبيت (Install)**.
 3. افتح تطبيق **دمج ستوديو** مباشرةً — يعمل **100% بدون إنترنت** ويحفظ الصور النهائية بدقتها الأصلية الكاملة مباشرةً في معرض الصور (`Pictures/DamjStudio`).
 
