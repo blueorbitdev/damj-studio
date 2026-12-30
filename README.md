@@ -4,10 +4,12 @@
 
 ## تحميل وتثبيت تطبيق الأندرويد مباشرةً (APK — بدون كود أو تسجيل دخول)
 
-- **رابط التحميل المباشر لملف APK (أندرويد 7.0 فأحدث):**
-  **https://github.com/blueorbitdev/damj-studio/releases/latest/download/DamjStudio-v1.0.0.apk**
-- **صفحة الإصدارات على GitHub:**
-  **https://github.com/blueorbitdev/damj-studio/releases/latest**
+- **رابط التحميل المباشر لملف APK (أندرويد 7.0 فأحدث — 112 KB):**
+  **https://github.com/blueorbitdev/damj-studio/raw/main/releases/DamjStudio-v1.0.0.apk**
+- **صفحة الملف داخل GitHub:**
+  **https://github.com/blueorbitdev/damj-studio/blob/main/releases/DamjStudio-v1.0.0.apk**
+- **صفحة الإصدارات (Releases):**
+  **https://github.com/blueorbitdev/damj-studio/releases/tag/v1.0.0**
 
 **طريقة التثبيت على هاتف أندرويد:**
 1. اضغط على رابط التحميل المباشر أعلاه لتنزيل ملف `DamjStudio-v1.0.0.apk`.
