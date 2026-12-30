@@ -732,7 +732,8 @@ export function initUI(canvasEngine) {
       exportResultDims.textContent = `${res.width} × ${res.height} px`;
       exportResultSize.textContent = formatBytes(res.size);
       exportResultBox.hidden = false;
-      showToast(`تم تنزيل الصورة (${res.width} × ${res.height} px — ${formatBytes(res.size)})`, 'success');
+      const locNote = res.savedLocation ? ` في ${res.savedLocation}` : '';
+      showToast(`تم حفظ الصورة${locNote} (${res.width} × ${res.height} px — ${formatBytes(res.size)})`, 'success');
     } catch (err) {
       exportLimitWarning.hidden = false;
       exportLimitWarningMsg.textContent = err.message || 'تعذر تصدير الصورة.';

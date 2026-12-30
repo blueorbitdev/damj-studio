@@ -10,8 +10,10 @@ export function initPWA() {
 
   let deferredPrompt = null;
 
-  // Detect if already running as installed standalone PWA
+  // Detect if already running as installed standalone PWA or native Android APK
+  const isNativeAndroid = Boolean(window.AndroidExporter);
   const isStandalone =
+    isNativeAndroid ||
     window.matchMedia('(display-mode: standalone)').matches ||
     window.navigator.standalone === true;
 
@@ -19,8 +21,8 @@ export function initPWA() {
     btnInstall.hidden = true;
   }
 
-  // Register Service Worker for instant offline launch
-  if ('serviceWorker' in navigator) {
+  // Register Service Worker only on web (not needed inside native Android APK)
+  if (!isNativeAndroid && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {
         // Silent fallback if opened via file:// or restricted origin

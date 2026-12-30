@@ -255,7 +255,53 @@ export async function exportFullResolution({
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
   const fileName = `damj-studio-${width}x${height}-${timestamp}.${ext}`;
 
-  // Download strictly via URL.createObjectURL (zero toDataURL)
+  // Native Android APK lossless save directly into Android Pictures/DamjStudio (Gallery)
+  if (typeof window !== 'undefined' && window.AndroidExporter && typeof window.AndroidExporter.beginSave === 'function') {
+    const saveId = window.AndroidExporter.beginSave(fileName, actualMime);
+    if (!saveId) {
+      throw new Error('تعذّر فتح مسار الحفظ على جهاز أندرويد.');
+    }
+    try {
+      const CHUNK_SIZE = 256 * 1024; // 256 KB per IPC chunk to avoid Android Binder limits
+      for (let offset = 0; offset < blob.size; offset += CHUNK_SIZE) {
+        const slice = blob.slice(offset, Math.min(blob.size, offset + CHUNK_SIZE));
+        const buf = await slice.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        let binary = '';
+        const SUB = 0x8000;
+        for (let i = 0; i < bytes.length; i += SUB) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + SUB));
+        }
+        const ok = window.AndroidExporter.writeChunk(saveId, btoa(binary));
+        if (!ok) {
+          throw new Error('فشل كتابة جزء من الملف إلى ذاكرة الجهاز.');
+        }
+      }
+      const savedLocation = window.AndroidExporter.finishSave(saveId);
+      if (!savedLocation) {
+        throw new Error('تعذّر إتمام حفظ الصورة في معرض الصور.');
+      }
+      return {
+        blob,
+        width,
+        height,
+        size: blob.size,
+        fileName,
+        savedLocation,
+        actualMime,
+        requestedMime: mimeType,
+      };
+    } catch (err) {
+      try {
+        window.AndroidExporter.abortSave(saveId);
+      } catch {
+        // ignore cleanup errors
+      }
+      throw err;
+    }
+  }
+
+  // Standard web browser download strictly via URL.createObjectURL (zero toDataURL)
   const downloadUrl = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = downloadUrl;
