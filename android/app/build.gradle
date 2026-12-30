@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application'
+}
+
+def syncWebAssets = tasks.register('syncWebAssets', Copy) {
+    from("${rootDir}/..") {
+        include 'index.html'
+        include 'styles.css'
+        include 'js/*.js'
+        include 'icons/icon.svg'
+        include 'icons/icon-192.png'
+    }
+    into("${projectDir}/src/main/assets/www")
+}
+
+preBuild.dependsOn(syncWebAssets)
+
+android {
+    namespace 'com.blueorbitdev.damjstudio'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.blueorbitdev.damjstudio'
+        minSdk 21
+        targetSdk 34
+        versionCode 3
+        versionName '1.1.0'
+    }
+
+    signingConfigs {
+        release {
+            def ksPath = System.getenv('DAMJ_KEYSTORE') ?: "${System.getProperty('user.home')}/.android/damj-studio-v2.keystore"
+            storeFile file(ksPath)
+            storePassword 'damjstudio2026'
+            keyAlias 'damjstudio'
+            keyPassword 'damjstudio2026'
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
+            debuggable false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

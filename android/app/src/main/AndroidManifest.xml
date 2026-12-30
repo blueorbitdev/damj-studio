@@ -1,16 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.blueorbitdev.damjstudio"
-    android:versionCode="2"
-    android:versionName="1.0.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <uses-sdk
-        android:minSdkVersion="21"
-        android:targetSdkVersion="34" />
-
-    <!-- Optional for loading Cairo web font when online; app works 100% offline -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Only required on Android 5-9 (API 21-28); Android 10+ uses scoped MediaStore -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
@@ -25,7 +16,7 @@
         android:theme="@style/AppTheme">
 
         <activity
-            android:name="com.blueorbitdev.damjstudio.MainActivity"
+            android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
             android:exported="true"
             android:launchMode="singleTop"
