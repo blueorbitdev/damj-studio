@@ -19,7 +19,7 @@ export function getExportDimensions() {
   }
   const width = Math.max(1, Math.round(store.canvasCrop.w));
   const height = Math.max(1, Math.round(store.canvasCrop.h));
-  const megapixels = (width * height) / 1_000_000;
+  const megapixels = (width * height) / 1000000;
   return { width, height, megapixels };
 }
 
@@ -41,8 +41,8 @@ export function checkExportMemoryLimits(width, height) {
   }
 
   if (area > limits.maxArea) {
-    const mp = (area / 1_000_000).toFixed(1);
-    const maxMp = (limits.maxArea / 1_000_000).toFixed(1);
+    const mp = (area / 1000000).toFixed(1);
+    const maxMp = (limits.maxArea / 1000000).toFixed(1);
     return {
       ok: false,
       reason: `المساحة الكلية للتصميم (${mp} ميجابكسل، ${width} × ${height} بكسل) تتجاوز حد الذاكرة المتاح للرسم في متصفح هذا الجهاز (~${maxMp} ميجابكسل). لن نقوم بضغط أو تصغير الصورة تلقائياً.`,
@@ -311,7 +311,7 @@ export async function exportFullResolution({
   document.body.removeChild(link);
 
   // Clean up object URL safely after download begins
-  setTimeout(() => URL.revokeObjectURL(downloadUrl), 60_000);
+  setTimeout(() => URL.revokeObjectURL(downloadUrl), 60000);
 
   return {
     blob,

@@ -40,7 +40,7 @@
   --rail-w: 72px;
   --inspector-w: 344px;
 
-  --font-sans: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+  --font-sans: 'Noto Sans Arabic', 'Cairo', 'Droid Arabic Naskh', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -84,6 +84,16 @@ button:disabled {
   display: none !important;
 }
 
+.visually-hidden-input {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .mono-val {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -98,8 +108,10 @@ button:disabled {
 .app-shell {
   display: flex;
   flex-direction: column;
+  height: 100%;
+  height: 100vh;
   height: 100dvh;
-  width: 100vw;
+  width: 100%;
   overflow: hidden;
 }
 
@@ -1231,6 +1243,7 @@ input[type="range"]::-moz-range-thumb {
 .modal-card {
   width: 100%;
   max-width: 500px;
+  max-height: 90vh;
   max-height: 90dvh;
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
@@ -1521,8 +1534,10 @@ input[type="range"]::-moz-range-thumb {
     position: fixed;
     left: 0;
     right: 0;
+    bottom: 62px;
     bottom: calc(62px + env(safe-area-inset-bottom, 0px));
     width: 100%;
+    max-height: 62vh;
     max-height: 62dvh;
     border-right: none;
     border-top: 1px solid var(--border-strong);

@@ -51,7 +51,7 @@ export class StudioCanvasEngine {
     this.resize();
 
     store.subscribe((event, payload) => {
-      if (event === 'mask-dirty' && payload?.layerId) {
+      if (event === 'mask-dirty' && payload && payload.layerId) {
         maskManager.markDirty(payload.layerId);
       }
       if (event === 'fit-view') {
@@ -75,8 +75,12 @@ export class StudioCanvasEngine {
   }
 
   bindEvents() {
-    const ro = new ResizeObserver(() => this.resize());
-    ro.observe(this.stage);
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => this.resize());
+      ro.observe(this.stage);
+    }
+    window.addEventListener('resize', () => this.resize());
+    window.addEventListener('orientationchange', () => setTimeout(() => this.resize(), 120));
 
     this.canvas.addEventListener('pointerdown', (e) => this.onPointerDown(e));
     window.addEventListener('pointermove', (e) => this.onPointerMove(e));
@@ -183,7 +187,7 @@ export class StudioCanvasEngine {
 
   updateCursorStyle() {
     if (this.spaceDown || store.tool === 'pan') {
-      this.canvas.style.cursor = this.interaction?.type === 'pan' ? 'grabbing' : 'grab';
+      this.canvas.style.cursor = (this.interaction && this.interaction.type === 'pan') ? 'grabbing' : 'grab';
     } else if (store.tool === 'erase' || store.tool === 'restore') {
       this.canvas.style.cursor = 'none';
     } else if (store.tool === 'transform') {
@@ -202,7 +206,11 @@ export class StudioCanvasEngine {
     if (e.button === 2) return; // Ignore right click
 
     const pt = this.getLocalCoords(e);
-    this.canvas.setPointerCapture(e.pointerId);
+    try {
+      this.canvas.setPointerCapture(e.pointerId);
+    } catch (err) {
+      // Some older Android WebViews may reject pointer capture on synthetic pointers
+    }
     this.pointers.set(e.pointerId, { x: pt.x, y: pt.y, pointerType: e.pointerType });
 
     // Multi-touch (2 fingers)

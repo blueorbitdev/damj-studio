@@ -177,12 +177,12 @@ export function initUI(canvasEngine) {
   }
 
   inputLayer1.addEventListener('change', (e) => {
-    handleFileSelect('layer1', e.target.files?.[0]);
+    handleFileSelect('layer1', e.target.files && e.target.files[0]);
     inputLayer1.value = '';
   });
 
   inputLayer2.addEventListener('change', (e) => {
-    handleFileSelect('layer2', e.target.files?.[0]);
+    handleFileSelect('layer2', e.target.files && e.target.files[0]);
     inputLayer2.value = '';
   });
 
@@ -195,7 +195,7 @@ export function initUI(canvasEngine) {
     el.addEventListener('drop', (e) => {
       e.preventDefault();
       el.classList.remove('is-dragover');
-      const file = e.dataTransfer?.files?.[0];
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
       if (file) handleFileSelect(layerId, file);
     });
   }
@@ -799,8 +799,8 @@ export function initUI(canvasEngine) {
     if (hasAny) {
       const { width, height } = getExportDimensions();
       hudCanvasRes.textContent = formatDims(width, height);
-      const lockMark = active?.locked ? ' 🔒 مقفلة' : '';
-      hudActiveInfo.textContent = `${active?.name || ''} · ${TOOL_LABELS[store.tool] || ''}${lockMark}`;
+      const lockMark = (active && active.locked) ? ' 🔒 مقفلة' : '';
+      hudActiveInfo.textContent = `${(active && active.name) || ''} · ${TOOL_LABELS[store.tool] || ''}${lockMark}`;
     }
 
     // Show gentle prompt banner if only 1 of 2 images uploaded

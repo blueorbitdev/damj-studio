@@ -12,9 +12,6 @@
   
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNTE4MWQiLz4KICA8cmVjdCB4PSIxLjUiIHk9IjEuNSIgd2lkdGg9IjYxIiBoZWlnaHQ9IjYxIiByeD0iMTIuNSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHJlY3QgeD0iMTAiIHk9IjI1IiB3aWR0aD0iMjkiIGhlaWdodD0iMjkiIHJ4PSI1LjUiIGZpbGw9IiMyZTM1NDAiIHN0cm9rZT0iIzg3OTRhOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICA8cmVjdCB4PSIyNSIgeT0iMTAiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjUuNSIgZmlsbD0iI2U1YTkzYiIgZmlsbC1vcGFjaXR5PSIwLjk0IiBzdHJva2U9IiNmZmUxYTAiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgPHJlY3QgeD0iMjUiIHk9IjI1IiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHJ4PSIzIiBmaWxsPSIjMmVjMjdlIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMiIgZmlsbD0iIzE1MTgxZCIvPgo8L3N2Zz4K" />
   
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
 /* ==========================================================================
    Damj Studio — Precision Dark Studio Design System (Arabic RTL)
@@ -58,7 +55,7 @@
   --rail-w: 72px;
   --inspector-w: 344px;
 
-  --font-sans: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+  --font-sans: 'Noto Sans Arabic', 'Cairo', 'Droid Arabic Naskh', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -102,6 +99,16 @@ button:disabled {
   display: none !important;
 }
 
+.visually-hidden-input {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .mono-val {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -116,8 +123,10 @@ button:disabled {
 .app-shell {
   display: flex;
   flex-direction: column;
+  height: 100%;
+  height: 100vh;
   height: 100dvh;
-  width: 100vw;
+  width: 100%;
   overflow: hidden;
 }
 
@@ -1249,6 +1258,7 @@ input[type="range"]::-moz-range-thumb {
 .modal-card {
   width: 100%;
   max-width: 500px;
+  max-height: 90vh;
   max-height: 90dvh;
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
@@ -1539,8 +1549,10 @@ input[type="range"]::-moz-range-thumb {
     position: fixed;
     left: 0;
     right: 0;
+    bottom: 62px;
     bottom: calc(62px + env(safe-area-inset-bottom, 0px));
     width: 100%;
+    max-height: 62vh;
     max-height: 62dvh;
     border-right: none;
     border-top: 1px solid var(--border-strong);
@@ -1744,9 +1756,9 @@ input[type="range"]::-moz-range-thumb {
 
             <div class="empty-guarantees">
               <span>حفظ PNG غير مضغوط</span>
+              <span>دعم صور HEIC بدقة أصلية</span>
               <span>قص وتحريك غير متلف</span>
               <span>مسح واستعادة بفرشاة ناعمة</span>
-              <span>يعمل محلياً 100% دون رفع لخوادم</span>
             </div>
           </div>
         </section>
@@ -2010,9 +2022,9 @@ input[type="range"]::-moz-range-thumb {
       </aside>
     </div>
 
-    <!-- Hidden File Inputs (Zero Compression Raw File Access) -->
-    <input type="file" id="input-layer1" accept="image/*" hidden />
-    <input type="file" id="input-layer2" accept="image/*" hidden />
+    <!-- Hidden File Inputs (Zero Compression Raw File Access, including HEIC/HEIF) -->
+    <input type="file" id="input-layer1" class="visually-hidden-input" accept="image/*,.heic,.heif,image/heic,image/heif" />
+    <input type="file" id="input-layer2" class="visually-hidden-input" accept="image/*,.heic,.heif,image/heic,image/heif" />
 
     <!-- Export Modal -->
     <div id="export-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
@@ -2122,6 +2134,30 @@ input[type="range"]::-moz-range-thumb {
   </div>
 
   <script>
+window.__DAMJ_BUNDLED__ = true;
+
+(function() {
+  function showFatal(msg) {
+    try {
+      var box = document.getElementById('damj-fatal-banner');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'damj-fatal-banner';
+        box.style.cssText = 'position:fixed;bottom:70px;left:12px;right:12px;z-index:99999;background:#2b1414;color:#ffb4b4;border:1px solid #ef5b5b;border-radius:10px;padding:10px 12px;font-size:12px;direction:ltr;word-break:break-word;';
+        document.body.appendChild(box);
+      }
+      box.textContent = 'App Error: ' + msg;
+    } catch (e) {}
+  }
+  window.addEventListener('error', function(ev) {
+    showFatal((ev && ev.message) || 'Unknown script error');
+  });
+  window.addEventListener('unhandledrejection', function(ev) {
+    var r = ev && ev.reason;
+    showFatal((r && r.message) ? r.message : String(r || 'Promise rejection'));
+  });
+})();
+
 (function() {
 'use strict';
 // ===== js/utils.js =====
@@ -2480,8 +2516,10 @@ class StudioStore {
    * Zero-Downscale Image Import strictly via URL.createObjectURL
    */
   async loadLayerImage(layerId, file) {
-    if (!file || !file.type.startsWith('image/')) {
-      throw new Error('يرجى اختيار ملف صورة صالح.');
+    const isImageMime = Boolean(file && file.type && file.type.startsWith('image/'));
+    const isImageExt = Boolean(file && file.name && /\.(heic|heif|png|jpe?g|webp|gif|bmp|avif)$/i.test(file.name));
+    if (!file || (!isImageMime && !isImageExt)) {
+      throw new Error('يرجى اختيار ملف صورة صالح (PNG / JPG / WebP / HEIC).');
     }
 
     const objectUrl = URL.createObjectURL(file);
@@ -2491,7 +2529,14 @@ class StudioStore {
     try {
       await new Promise((resolve, reject) => {
         img.onload = () => resolve();
-        img.onerror = () => reject(new Error('تعذر قراءة ملف الصورة.'));
+        img.onerror = () => {
+          const isHeic = /\.(heic|heif)$/i.test(file.name || '') || /heic|heif/i.test(file.type || '');
+          reject(new Error(
+            isHeic
+              ? 'تعذّر فك ترميز صورة HEIC على هذا الجهاز. يرجى التأكد من تثبيت الإصدار v1.2.0 أو أن إصدار أندرويد يدعم HEIF (أندرويد 9 فأحدث).'
+              : 'تعذر قراءة ملف الصورة.'
+          ));
+        };
         img.src = objectUrl;
       });
       if (typeof img.decode === 'function') {
@@ -3328,7 +3373,7 @@ class StudioCanvasEngine {
     this.resize();
 
     store.subscribe((event, payload) => {
-      if (event === 'mask-dirty' && payload?.layerId) {
+      if (event === 'mask-dirty' && payload && payload.layerId) {
         maskManager.markDirty(payload.layerId);
       }
       if (event === 'fit-view') {
@@ -3352,8 +3397,12 @@ class StudioCanvasEngine {
   }
 
   bindEvents() {
-    const ro = new ResizeObserver(() => this.resize());
-    ro.observe(this.stage);
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => this.resize());
+      ro.observe(this.stage);
+    }
+    window.addEventListener('resize', () => this.resize());
+    window.addEventListener('orientationchange', () => setTimeout(() => this.resize(), 120));
 
     this.canvas.addEventListener('pointerdown', (e) => this.onPointerDown(e));
     window.addEventListener('pointermove', (e) => this.onPointerMove(e));
@@ -3460,7 +3509,7 @@ class StudioCanvasEngine {
 
   updateCursorStyle() {
     if (this.spaceDown || store.tool === 'pan') {
-      this.canvas.style.cursor = this.interaction?.type === 'pan' ? 'grabbing' : 'grab';
+      this.canvas.style.cursor = (this.interaction && this.interaction.type === 'pan') ? 'grabbing' : 'grab';
     } else if (store.tool === 'erase' || store.tool === 'restore') {
       this.canvas.style.cursor = 'none';
     } else if (store.tool === 'transform') {
@@ -3479,7 +3528,11 @@ class StudioCanvasEngine {
     if (e.button === 2) return; // Ignore right click
 
     const pt = this.getLocalCoords(e);
-    this.canvas.setPointerCapture(e.pointerId);
+    try {
+      this.canvas.setPointerCapture(e.pointerId);
+    } catch (err) {
+      // Some older Android WebViews may reject pointer capture on synthetic pointers
+    }
     this.pointers.set(e.pointerId, { x: pt.x, y: pt.y, pointerType: e.pointerType });
 
     // Multi-touch (2 fingers)
@@ -4580,7 +4633,7 @@ function getExportDimensions() {
   }
   const width = Math.max(1, Math.round(store.canvasCrop.w));
   const height = Math.max(1, Math.round(store.canvasCrop.h));
-  const megapixels = (width * height) / 1_000_000;
+  const megapixels = (width * height) / 1000000;
   return { width, height, megapixels };
 }
 function checkExportMemoryLimits(width, height) {
@@ -4601,8 +4654,8 @@ function checkExportMemoryLimits(width, height) {
   }
 
   if (area > limits.maxArea) {
-    const mp = (area / 1_000_000).toFixed(1);
-    const maxMp = (limits.maxArea / 1_000_000).toFixed(1);
+    const mp = (area / 1000000).toFixed(1);
+    const maxMp = (limits.maxArea / 1000000).toFixed(1);
     return {
       ok: false,
       reason: `المساحة الكلية للتصميم (${mp} ميجابكسل، ${width} × ${height} بكسل) تتجاوز حد الذاكرة المتاح للرسم في متصفح هذا الجهاز (~${maxMp} ميجابكسل). لن نقوم بضغط أو تصغير الصورة تلقائياً.`,
@@ -4815,7 +4868,53 @@ async function exportFullResolution({
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
   const fileName = `damj-studio-${width}x${height}-${timestamp}.${ext}`;
 
-  // Download strictly via URL.createObjectURL (zero toDataURL)
+  // Native Android APK lossless save directly into Android Pictures/DamjStudio (Gallery)
+  if (typeof window !== 'undefined' && window.AndroidExporter && typeof window.AndroidExporter.beginSave === 'function') {
+    const saveId = window.AndroidExporter.beginSave(fileName, actualMime);
+    if (!saveId) {
+      throw new Error('تعذّر فتح مسار الحفظ على جهاز أندرويد.');
+    }
+    try {
+      const CHUNK_SIZE = 256 * 1024; // 256 KB per IPC chunk to avoid Android Binder limits
+      for (let offset = 0; offset < blob.size; offset += CHUNK_SIZE) {
+        const slice = blob.slice(offset, Math.min(blob.size, offset + CHUNK_SIZE));
+        const buf = await slice.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        let binary = '';
+        const SUB = 0x8000;
+        for (let i = 0; i < bytes.length; i += SUB) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + SUB));
+        }
+        const ok = window.AndroidExporter.writeChunk(saveId, btoa(binary));
+        if (!ok) {
+          throw new Error('فشل كتابة جزء من الملف إلى ذاكرة الجهاز.');
+        }
+      }
+      const savedLocation = window.AndroidExporter.finishSave(saveId);
+      if (!savedLocation) {
+        throw new Error('تعذّر إتمام حفظ الصورة في معرض الصور.');
+      }
+      return {
+        blob,
+        width,
+        height,
+        size: blob.size,
+        fileName,
+        savedLocation,
+        actualMime,
+        requestedMime: mimeType,
+      };
+    } catch (err) {
+      try {
+        window.AndroidExporter.abortSave(saveId);
+      } catch {
+        // ignore cleanup errors
+      }
+      throw err;
+    }
+  }
+
+  // Standard web browser download strictly via URL.createObjectURL (zero toDataURL)
   const downloadUrl = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = downloadUrl;
@@ -4825,7 +4924,7 @@ async function exportFullResolution({
   document.body.removeChild(link);
 
   // Clean up object URL safely after download begins
-  setTimeout(() => URL.revokeObjectURL(downloadUrl), 60_000);
+  setTimeout(() => URL.revokeObjectURL(downloadUrl), 60000);
 
   return {
     blob,
@@ -5012,12 +5111,12 @@ function initUI(canvasEngine) {
   }
 
   inputLayer1.addEventListener('change', (e) => {
-    handleFileSelect('layer1', e.target.files?.[0]);
+    handleFileSelect('layer1', e.target.files && e.target.files[0]);
     inputLayer1.value = '';
   });
 
   inputLayer2.addEventListener('change', (e) => {
-    handleFileSelect('layer2', e.target.files?.[0]);
+    handleFileSelect('layer2', e.target.files && e.target.files[0]);
     inputLayer2.value = '';
   });
 
@@ -5030,7 +5129,7 @@ function initUI(canvasEngine) {
     el.addEventListener('drop', (e) => {
       e.preventDefault();
       el.classList.remove('is-dragover');
-      const file = e.dataTransfer?.files?.[0];
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
       if (file) handleFileSelect(layerId, file);
     });
   }
@@ -5567,7 +5666,8 @@ function initUI(canvasEngine) {
       exportResultDims.textContent = `${res.width} × ${res.height} px`;
       exportResultSize.textContent = formatBytes(res.size);
       exportResultBox.hidden = false;
-      showToast(`تم تنزيل الصورة (${res.width} × ${res.height} px — ${formatBytes(res.size)})`, 'success');
+      const locNote = res.savedLocation ? ` في ${res.savedLocation}` : '';
+      showToast(`تم حفظ الصورة${locNote} (${res.width} × ${res.height} px — ${formatBytes(res.size)})`, 'success');
     } catch (err) {
       exportLimitWarning.hidden = false;
       exportLimitWarningMsg.textContent = err.message || 'تعذر تصدير الصورة.';
@@ -5633,8 +5733,8 @@ function initUI(canvasEngine) {
     if (hasAny) {
       const { width, height } = getExportDimensions();
       hudCanvasRes.textContent = formatDims(width, height);
-      const lockMark = active?.locked ? ' 🔒 مقفلة' : '';
-      hudActiveInfo.textContent = `${active?.name || ''} · ${TOOL_LABELS[store.tool] || ''}${lockMark}`;
+      const lockMark = (active && active.locked) ? ' 🔒 مقفلة' : '';
+      hudActiveInfo.textContent = `${(active && active.name) || ''} · ${TOOL_LABELS[store.tool] || ''}${lockMark}`;
     }
 
     // Show gentle prompt banner if only 1 of 2 images uploaded
@@ -5756,17 +5856,19 @@ function initPWA() {
 
   let deferredPrompt = null;
 
-  // Detect if already running as installed standalone PWA
+  // Detect if already running as installed standalone PWA or native Android APK
+  const isNativeAndroid = Boolean(window.AndroidExporter || window.__DAMJ_BUNDLED__);
   const isStandalone =
-    window.matchMedia('(display-mode: standalone)').matches ||
+    isNativeAndroid ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
     window.navigator.standalone === true;
 
   if (isStandalone && btnInstall) {
     btnInstall.hidden = true;
   }
 
-  // Register Service Worker for instant offline launch
-  if ('serviceWorker' in navigator) {
+  // Register Service Worker only on hosted web (not inside native Android APK)
+  if (!isNativeAndroid && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {
         // Silent fallback if opened via file:// or restricted origin
@@ -5805,11 +5907,13 @@ function initPWA() {
   const closeModal = () => {
     if (installModal) installModal.hidden = true;
   };
-  btnCloseInstall?.addEventListener('click', closeModal);
-  btnOkInstall?.addEventListener('click', closeModal);
-  installModal?.addEventListener('click', (e) => {
-    if (e.target === installModal) closeModal();
-  });
+  if (btnCloseInstall) btnCloseInstall.addEventListener('click', closeModal);
+  if (btnOkInstall) btnOkInstall.addEventListener('click', closeModal);
+  if (installModal) {
+    installModal.addEventListener('click', (e) => {
+      if (e.target === installModal) closeModal();
+    });
+  }
 }
 
 
@@ -5828,8 +5932,26 @@ function bootstrap() {
   initUI(engine);
   initPWA();
 
-  // Expose cleanly for debugging/inspection if needed
+  // Expose cleanly for debugging and Android native back-button handling
   window.__damjStudio = { engine };
+  window.__damjHandleAndroidBack = () => {
+    const exportModal = document.getElementById('export-modal');
+    if (exportModal && !exportModal.hidden) {
+      exportModal.hidden = true;
+      return true;
+    }
+    const installModal = document.getElementById('install-modal');
+    if (installModal && !installModal.hidden) {
+      installModal.hidden = true;
+      return true;
+    }
+    const inspector = document.getElementById('inspector-panel');
+    if (inspector && inspector.classList.contains('is-open')) {
+      inspector.classList.remove('is-open');
+      return true;
+    }
+    return false;
+  };
 }
 
 if (document.readyState === 'loading') {

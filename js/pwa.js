@@ -11,17 +11,17 @@ export function initPWA() {
   let deferredPrompt = null;
 
   // Detect if already running as installed standalone PWA or native Android APK
-  const isNativeAndroid = Boolean(window.AndroidExporter);
+  const isNativeAndroid = Boolean(window.AndroidExporter || window.__DAMJ_BUNDLED__);
   const isStandalone =
     isNativeAndroid ||
-    window.matchMedia('(display-mode: standalone)').matches ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
     window.navigator.standalone === true;
 
   if (isStandalone && btnInstall) {
     btnInstall.hidden = true;
   }
 
-  // Register Service Worker only on web (not needed inside native Android APK)
+  // Register Service Worker only on hosted web (not inside native Android APK)
   if (!isNativeAndroid && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {
@@ -61,9 +61,11 @@ export function initPWA() {
   const closeModal = () => {
     if (installModal) installModal.hidden = true;
   };
-  btnCloseInstall?.addEventListener('click', closeModal);
-  btnOkInstall?.addEventListener('click', closeModal);
-  installModal?.addEventListener('click', (e) => {
-    if (e.target === installModal) closeModal();
-  });
+  if (btnCloseInstall) btnCloseInstall.addEventListener('click', closeModal);
+  if (btnOkInstall) btnOkInstall.addEventListener('click', closeModal);
+  if (installModal) {
+    installModal.addEventListener('click', (e) => {
+      if (e.target === installModal) closeModal();
+    });
+  }
 }

@@ -2,15 +2,8 @@ plugins {
     id 'com.android.application'
 }
 
-def syncWebAssets = tasks.register('syncWebAssets', Copy) {
-    from("${rootDir}/..") {
-        include 'index.html'
-        include 'styles.css'
-        include 'js/*.js'
-        include 'icons/icon.svg'
-        include 'icons/icon-192.png'
-    }
-    into("${projectDir}/src/main/assets/www")
+def syncWebAssets = tasks.register('syncWebAssets', Exec) {
+    commandLine 'python3', "${rootDir}/bundle-www.py"
 }
 
 preBuild.dependsOn(syncWebAssets)
@@ -23,8 +16,8 @@ android {
         applicationId 'com.blueorbitdev.damjstudio'
         minSdk 21
         targetSdk 34
-        versionCode 5
-        versionName '1.2.0'
+        versionCode 6
+        versionName '1.3.0'
     }
 
     dependenciesInfo {

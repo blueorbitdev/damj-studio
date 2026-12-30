@@ -10,7 +10,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -19,21 +19,25 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Damj Studio — Native Android Activity hosting the full-resolution offline studio engine
- * over a local HTTPS virtual origin so ES Modules and OffscreenCanvas work seamlessly offline.
+ * Damj Studio — Native Android Activity hosting the self-contained lossless studio engine.
+ * Loads pre-bundled HTML directly via loadDataWithBaseURL on a virtual HTTPS origin so startup
+ * is instant, 100% offline, immune to ES module / network / GPU layer blank-screen issues.
  */
 public class MainActivity extends Activity {
 
-    private static final String APP_ORIGIN = "https://appassets.androidplatform.net";
-    private static final String APP_ENTRY = APP_ORIGIN + "/index.html";
+    private static final String APP_ORIGIN = "https://appassets.androidplatform.net/";
     private static final int FILE_CHOOSER_REQ = 1001;
     private static final int LEGACY_STORAGE_REQ = 1002;
 
@@ -59,23 +63,37 @@ public class MainActivity extends Activity {
             }
         }
 
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.parseColor("#0f1114"));
+        root.setLayoutParams(new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+
         webView = new WebView(this);
         webView.setBackgroundColor(Color.parseColor("#0f1114"));
-        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
-        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        webView.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
+        webView.setLayoutParams(new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        ));
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
+        settings.setDatabaseEnabled(true);
         settings.setAllowFileAccess(true);
         settings.setAllowContentAccess(true);
         settings.setUseWideViewPort(true);
-        settings.setLoadWithOverviewMode(true);
+        settings.setLoadWithOverviewMode(false);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+        }
 
         webView.addJavascriptInterface(new AndroidExportBridge(this), "AndroidExporter");
 
@@ -117,7 +135,6 @@ public class MainActivity extends Activity {
                 filePathCallback = callback;
 
                 // ACTION_OPEN_DOCUMENT delivers original raw image files with ZERO gallery compression
-                // Include application/octet-stream so .HEIC files from Downloads/Chats with missing MIME remain selectable
                 Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType("*/*");
@@ -148,8 +165,36 @@ public class MainActivity extends Activity {
             }
         });
 
-        setContentView(webView);
-        webView.loadUrl(APP_ENTRY);
+        root.addView(webView);
+        setContentView(root);
+
+        loadBundledStudio();
+    }
+
+    private void loadBundledStudio() {
+        try {
+            String html = readAssetAsString("www/index.html");
+            webView.loadDataWithBaseURL(APP_ORIGIN, html, "text/html", "UTF-8", null);
+        } catch (IOException e) {
+            String errHtml = "<!DOCTYPE html><html lang=\"ar\" dir=\"rtl\"><body style=\"background:#0f1114;color:#ff9a9a;font-family:sans-serif;padding:24px\"><h2>تعذر تحميل واجهة التطبيق</h2><p>"
+                    + e.getMessage() + "</p></body></html>";
+            webView.loadDataWithBaseURL(APP_ORIGIN, errHtml, "text/html", "UTF-8", null);
+        }
+    }
+
+    private String readAssetAsString(String assetPath) throws IOException {
+        InputStream is = getAssets().open(assetPath);
+        try {
+            ByteArrayOutputStream out = new ByteArrayOutputStream(65536);
+            byte[] buf = new byte[16384];
+            int len;
+            while ((len = is.read(buf)) != -1) {
+                out.write(buf, 0, len);
+            }
+            return new String(out.toByteArray(), StandardCharsets.UTF_8);
+        } finally {
+            is.close();
+        }
     }
 
     private WebResourceResponse serveLocalAsset(String rawPath) {
@@ -157,9 +202,8 @@ public class MainActivity extends Activity {
                 ? "index.html"
                 : rawPath.startsWith("/") ? rawPath.substring(1) : rawPath;
 
-        // Prevent path traversal
         if (path.contains("..")) {
-            return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden", null, null);
+            return emptyResponse(403, "Forbidden");
         }
 
         try {
@@ -167,19 +211,30 @@ public class MainActivity extends Activity {
             String mime = guessMimeType(path);
             String encoding = isTextMime(mime) ? "UTF-8" : null;
             Map<String, String> headers = new HashMap<>();
-            headers.put("Access-Control-Allow-Origin", APP_ORIGIN);
+            headers.put("Access-Control-Allow-Origin", "https://appassets.androidplatform.net");
             headers.put("Cache-Control", "no-cache");
             return new WebResourceResponse(mime, encoding, 200, "OK", headers, stream);
         } catch (IOException e) {
-            return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", null, null);
+            return emptyResponse(404, "Not Found");
         }
+    }
+
+    private WebResourceResponse emptyResponse(int statusCode, String reason) {
+        return new WebResourceResponse(
+                "text/plain",
+                "UTF-8",
+                statusCode,
+                reason,
+                new HashMap<String, String>(),
+                new ByteArrayInputStream(new byte[0])
+        );
     }
 
     private String guessMimeType(String path) {
         String lower = path.toLowerCase();
         if (lower.endsWith(".html") || lower.endsWith(".htm")) return "text/html";
         if (lower.endsWith(".css")) return "text/css";
-        if (lower.endsWith(".js") || lower.endsWith(".mjs")) return "application/javascript";
+        if (lower.endsWith(".js") || lower.endsWith(".mjs")) return "text/javascript";
         if (lower.endsWith(".json") || lower.endsWith(".webmanifest")) return "application/json";
         if (lower.endsWith(".svg")) return "image/svg+xml";
         if (lower.endsWith(".png")) return "image/png";

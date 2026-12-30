@@ -21,12 +21,14 @@ if [ ! -f "$KEYSTORE" ]; then
     -dname "CN=Damj Studio, OU=Mobile, O=blueorbitdev, L=Sanaa, C=YE"
 fi
 
+python3 "$ANDROID_DIR/bundle-www.py"
+
 cd "$ANDROID_DIR"
 gradle --no-daemon clean assembleRelease
 
 APK_SRC="$ANDROID_DIR/app/build/outputs/apk/release/app-release.apk"
 mkdir -p "$ROOT_DIR/releases"
-OUT_APK="$ROOT_DIR/releases/DamjStudio-v1.2.0.apk"
+OUT_APK="$ROOT_DIR/releases/DamjStudio-v1.3.0.apk"
 cp "$APK_SRC" "$OUT_APK"
 
 # Remove unsigned AGP app-metadata.properties if AGP still injected it, then re-align & re-sign cleanly with apksigner
