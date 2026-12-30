@@ -4,16 +4,16 @@
 
 ## تحميل وتثبيت تطبيق الأندرويد مباشرةً (APK — بدون كود أو تسجيل دخول)
 
-- **صفحة تحميل الملف على GitHub (موصى به — افتحه في Chrome واضغط أيقونة التنزيل ⬇):**
-  **https://github.com/blueorbitdev/damj-studio/blob/main/releases/DamjStudio-v1.1.0.apk**
-- **رابط التحميل المباشر (`DamjStudio-v1.1.0.apk` — ~108 KB):**
-  **https://raw.githubusercontent.com/blueorbitdev/damj-studio/main/releases/DamjStudio-v1.1.0.apk**
+- **صفحة تحميل الملف على GitHub (افتحه في Chrome واضغط أيقونة التنزيل ⬇):**
+  **https://github.com/blueorbitdev/damj-studio/blob/main/releases/DamjStudio-v1.1.1.apk**
+- **رابط التحميل المباشر (`DamjStudio-v1.1.1.apk` — ~112 KB):**
+  **https://raw.githubusercontent.com/blueorbitdev/damj-studio/main/releases/DamjStudio-v1.1.1.apk**
 - **صفحة الإصدارات (Releases):**
-  **https://github.com/blueorbitdev/damj-studio/releases/tag/v1.1.0**
+  **https://github.com/blueorbitdev/damj-studio/releases/tag/v1.1.1**
 
 **طريقة التثبيت على هاتف أندرويد:**
-1. افتح الرابط في **متصفح Chrome** وحمّل ملف `DamjStudio-v1.1.0.apk` (تأكد أن حجمه بعد اكتمال التحميل حوالي `108 KB`).
-2. افتح تطبيق **الملفات (Files / مدير الملفات)** ← مجلد **التنزيلات (Downloads)** ثم اضغط على `DamjStudio-v1.1.0.apk` واضغط **تثبيت (Install)**.
+1. افتح الرابط في **متصفح Chrome** وحمّل ملف `DamjStudio-v1.1.1.apk`.
+2. افتح تطبيق **الملفات (Files / مدير الملفات)** ← مجلد **التنزيلات (Downloads)** ثم اضغط على `DamjStudio-v1.1.1.apk` واضغط **تثبيت (Install)**.
 3. افتح تطبيق **دمج ستوديو** مباشرةً — يعمل **100% بدون إنترنت** ويحفظ الصور النهائية بدقتها الأصلية الكاملة مباشرةً في معرض الصور (`Pictures/DamjStudio`).
 
 ## المزايا التقنية والوظيفية
